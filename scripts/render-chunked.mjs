@@ -23,6 +23,7 @@ Options:
   --concurrency <N>            Remotion concurrency (default: 1 for 8 GB RAM safety)
   --browser-executable <path>  Optional Chromium/Chrome binary path
   --gl <renderer>              Optional OpenGL backend (e.g. swangle, angle)
+  --chromium-flags <json>      Optional JSON object of Chrome flags
   --scale <float>              Render scale (default: 1)
   --x264-preset <preset>       x264 preset (default: medium)
   --timeout <ms>               Remotion delay/browser timeout ms (default: 90000)
@@ -45,6 +46,7 @@ function parseArgs(argv) {
     concurrency: 1,
     browserExecutable: null,
     gl: null,
+    chromiumFlags: null,
     scale: 1,
     x264Preset: 'medium',
     timeout: 90000,
@@ -84,6 +86,8 @@ function parseArgs(argv) {
     else if (arg.startsWith('--browser-executable=')) opts.browserExecutable = arg.slice('--browser-executable='.length);
     else if (arg === '--gl') opts.gl = readVal();
     else if (arg.startsWith('--gl=')) opts.gl = arg.slice('--gl='.length);
+    else if (arg === '--chromium-flags') opts.chromiumFlags = JSON.parse(readVal());
+    else if (arg.startsWith('--chromium-flags=')) opts.chromiumFlags = JSON.parse(arg.slice('--chromium-flags='.length));
     else if (arg === '--scale') opts.scale = Number(readVal());
     else if (arg.startsWith('--scale=')) opts.scale = Number(arg.slice('--scale='.length));
     else if (arg === '--x264-preset') opts.x264Preset = readVal();
@@ -100,6 +104,12 @@ function parseArgs(argv) {
     else throw new Error(`Unknown flag: ${arg}`);
   }
 
+  if (
+    opts.chromiumFlags !== null &&
+    (typeof opts.chromiumFlags !== 'object' || Array.isArray(opts.chromiumFlags))
+  ) {
+    throw new Error('--chromium-flags must be a JSON object.');
+  }
   if (!Number.isInteger(opts.chunkSize) || opts.chunkSize < 1) {
     throw new Error(`--chunk-size must be a positive integer, got ${opts.chunkSize}`);
   }
@@ -230,6 +240,16 @@ function isMasterAudioValid(ffprobe, wavPath, expectedDurationSec) {
   }
 }
 
+function appendChromiumFlagsArg(args, opts) {
+  const merged = {
+    ...(opts.gl === 'swangle' ? {'disable-gpu-rasterization': true} : {}),
+    ...(opts.chromiumFlags ?? {}),
+  };
+  if (Object.keys(merged).length > 0) {
+    args.push(`--chromium-flags=${JSON.stringify(merged)}`);
+  }
+}
+
 function parseCompositionSpec(cliPath, bundleDir, compId, opts) {
   const args = [
     'compositions',
@@ -239,6 +259,7 @@ function parseCompositionSpec(cliPath, bundleDir, compId, opts) {
   ];
   if (opts.browserExecutable) args.push(`--browser-executable=${opts.browserExecutable}`);
   if (opts.gl) args.push(`--gl=${opts.gl}`);
+  appendChromiumFlagsArg(args, opts);
 
   const raw = runNodeRemotion(cliPath, args, false);
   const line = raw
@@ -265,6 +286,7 @@ function appendBrowserFlags(args, opts) {
   args.push(`--timeout=${opts.timeout}`);
   if (opts.browserExecutable) args.push(`--browser-executable=${opts.browserExecutable}`);
   if (opts.gl) args.push(`--gl=${opts.gl}`);
+  appendChromiumFlagsArg(args, opts);
 }
 
 function stitchAndVerify(ffmpeg, ffprobe, opts, ranges, masterAudioPath, spec) {
@@ -334,10 +356,12 @@ function stitchAndVerify(ffmpeg, ffprobe, opts, ranges, masterAudioPath, spec) {
     throw new Error(`A/V duration delta ${(avDelta * 1000).toFixed(1)}ms exceeds 33ms threshold`);
   }
 
-  // Full decode integrity check
-  const decodeCheck = spawnSync(ffmpeg, ['-v', 'error', '-i', opts.out, '-f', 'null', '-'], {
-    encoding: 'utf8',
-  });
+  // Full decode integrity check (explicit codecs since slim bundled FFmpeg omits wrapped_avframe)
+  const decodeCheck = spawnSync(
+    ffmpeg,
+    ['-v', 'error', '-i', opts.out, '-c:v', 'rawvideo', '-c:a', 'pcm_s16le', '-f', 'null', '-'],
+    {encoding: 'utf8'}
+  );
   if (decodeCheck.status !== 0 || (decodeCheck.stderr ?? '').trim().length > 0) {
     throw new Error(`ffmpeg decode integrity check failed (exit ${decodeCheck.status}): ${decodeCheck.stderr}`);
   }

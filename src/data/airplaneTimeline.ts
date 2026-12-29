@@ -110,7 +110,7 @@ export const EXPLAINER_TIMELINE = {
     beat2Start: secToFrame(beat2StartSec),
     theyreNotStampFrame: secToFrame(theyreNotStampSec),
     beat3Start: secToFrame(beat3StartSec),
-    losingMoneyStampFrame: secToFrame(losingMoneyStampSec),
+    losingMoneyStampFrame: Math.max(secToFrame(beat3StartSec) + 36, secToFrame(losingMoneyStampSec) - 10),
 
     // Act 2
     wireframeStart: secToFrame(act2StartSec),
