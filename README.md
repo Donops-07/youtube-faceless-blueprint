@@ -4,7 +4,7 @@ Local code-driven YouTube explainer studio supporting two channels — **Drawn-L
 
 ## Channels
 
-- **Drawn-Logic** — Hand-drawn sketchbook payment-math explainers (`MoneyFlowTest`, `DrawnLogicSketchTest`) using `roughjs`, `@remotion/paths`, and `@remotion/google-fonts`.
+- **Drawn-Logic** — Hand-drawn sketchbook payment-math explainers (`MoneyFlowTest`, `DrawnLogicSketchTest`, `DrawnLogic-ChannelIntro`, `DrawnLogic-SubscribeOutro`) using `roughjs`, `@remotion/paths`, `@remotion/google-fonts`, and reusable brand intro/outro components.
 - **OpsSkill-AI** — Dark-charcoal blueprint AI workflow explainers (`OpsSkillEp01Starter`, `OpsSkill-ChannelIntro`, `OpsSkill-SubscribeOutro`, `OpsSkill-EP01-AIWriting`) with reusable brand intro/outro components, transcript-synced animations, speech-leveling utilities, and synthesized UI sound effects.
 
 ## Project Structure
@@ -55,6 +55,9 @@ npm install
 | `npm run render:test` | Render `MoneyFlowTest` test composition |
 | `npm run render:sketch-stills` | Render Drawn-Logic sketchbook verification stills |
 | `npm run render:sketch-test` | Render `DrawnLogicSketchTest` (10s @ 24 FPS) |
+| `npm run render:drawn-logic-brand` | Prepare brand SFX and render both standalone Drawn-Logic intro (`3.5s`) and subscribe outro (`5.5s`) MP4s |
+| `npm run render:drawn-logic-intro` | Render standalone `DrawnLogic-ChannelIntro` MP4 (`out/drawn-logic/brand/drawn_logic_intro_3.5s.mp4`) |
+| `npm run render:drawn-logic-outro` | Render standalone `DrawnLogic-SubscribeOutro` MP4 (`out/drawn-logic/brand/drawn_logic_subscribe_outro.mp4`) |
 | `npm run voice:clean -- --channel opsskill-ai --episode ep01` | Run local voiceover denoising, pause trimming, loudness leveling, and Whisper transcript generation |
 | `npm run render:opsskill-brand` | Prepare brand SFX and render both standalone OpsSkill-AI intro (`3.5s`) and subscribe outro (`5.5s`) MP4s |
 | `npm run render:opsskill-intro` | Render standalone `OpsSkill-ChannelIntro` MP4 (`out/opsskill-ai/brand/opsskill_intro_3.5s.mp4`) |
@@ -69,5 +72,5 @@ To keep the repository lightweight and free of runtime artifacts, the following 
 
 - `node_modules/`, `.venv/`, `whisper.cpp/`, `__pycache__/`, `*.pyc`, `*.pyo`
 - `out/` (rendered videos, previews, stills, cut logs, captions)
-- `public/opsskill-ai/` (staged media copies synced by render scripts)
+- `public/opsskill-ai/` and `public/drawn-logic/` (staged media copies synced by render scripts)
 - `**/_working_raw.wav` and `**/voiceover_clean.wav` (large intermediate/regenerable audio produced by `clean_voice.py`)

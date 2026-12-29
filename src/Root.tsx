@@ -1,5 +1,17 @@
 import React from 'react';
 import {Composition, Folder} from 'remotion';
+import {
+  DEFAULT_DRAWN_LOGIC_CHANNEL_INTRO_PROPS,
+  DRAWN_LOGIC_CHANNEL_INTRO_SPEC,
+  DrawnLogicChannelIntroComposition,
+  validateDrawnLogicChannelIntroProps,
+} from './channels/drawn-logic/components/DrawnLogicChannelIntro';
+import {
+  DEFAULT_DRAWN_LOGIC_SUBSCRIBE_OUTRO_PROPS,
+  DRAWN_LOGIC_SUBSCRIBE_OUTRO_SPEC,
+  DrawnLogicSubscribeOutroComposition,
+  validateDrawnLogicSubscribeOutroProps,
+} from './channels/drawn-logic/components/DrawnLogicSubscribeOutro';
 import {Episode01} from './channels/opsskill-ai/episodes/ep01/Episode01';
 import {
   EP01_DURATION_IN_FRAMES,
@@ -45,6 +57,8 @@ validateVideoSpec(VIDEO_SPEC);
 validateMoneyFlowProps(DEFAULT_MONEY_FLOW_PROPS);
 validateDrawnLogicVideoSpec(DRAWN_LOGIC_VIDEO_SPEC);
 validateDrawnLogicProps(DEFAULT_DRAWN_LOGIC_PROPS);
+validateDrawnLogicChannelIntroProps(DEFAULT_DRAWN_LOGIC_CHANNEL_INTRO_PROPS);
+validateDrawnLogicSubscribeOutroProps(DEFAULT_DRAWN_LOGIC_SUBSCRIBE_OUTRO_PROPS);
 validateOpsSkillStarterProps(DEFAULT_OPSSKILL_STARTER_PROPS);
 validateChannelIntroProps(DEFAULT_CHANNEL_INTRO_PROPS);
 validateSubscribeOutroProps(DEFAULT_SUBSCRIBE_OUTRO_PROPS);
@@ -70,6 +84,24 @@ export const RemotionRoot: React.FC = () => {
           width={DRAWN_LOGIC_VIDEO_SPEC.width}
           height={DRAWN_LOGIC_VIDEO_SPEC.height}
           defaultProps={DEFAULT_DRAWN_LOGIC_PROPS}
+        />
+        <Composition
+          id={DRAWN_LOGIC_CHANNEL_INTRO_SPEC.id}
+          component={DrawnLogicChannelIntroComposition}
+          durationInFrames={DRAWN_LOGIC_CHANNEL_INTRO_SPEC.durationInFrames}
+          fps={DRAWN_LOGIC_CHANNEL_INTRO_SPEC.fps}
+          width={DRAWN_LOGIC_CHANNEL_INTRO_SPEC.width}
+          height={DRAWN_LOGIC_CHANNEL_INTRO_SPEC.height}
+          defaultProps={DEFAULT_DRAWN_LOGIC_CHANNEL_INTRO_PROPS}
+        />
+        <Composition
+          id={DRAWN_LOGIC_SUBSCRIBE_OUTRO_SPEC.id}
+          component={DrawnLogicSubscribeOutroComposition}
+          durationInFrames={DRAWN_LOGIC_SUBSCRIBE_OUTRO_SPEC.durationInFrames}
+          fps={DRAWN_LOGIC_SUBSCRIBE_OUTRO_SPEC.fps}
+          width={DRAWN_LOGIC_SUBSCRIBE_OUTRO_SPEC.width}
+          height={DRAWN_LOGIC_SUBSCRIBE_OUTRO_SPEC.height}
+          defaultProps={DEFAULT_DRAWN_LOGIC_SUBSCRIBE_OUTRO_PROPS}
         />
       </Folder>
       <Folder name="OpsSkill-AI">

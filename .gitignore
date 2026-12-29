@@ -4,6 +4,7 @@ whisper.cpp/
 .venv/
 **/_working_raw.wav
 public/opsskill-ai/
+public/drawn-logic/
 *.log
 *.tmp
 *.tmp.*
