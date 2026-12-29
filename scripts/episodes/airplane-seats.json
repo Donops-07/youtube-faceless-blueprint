@@ -1,0 +1,128 @@
+{
+  "title": "Why Two Identical Airplane Seats Cost $140 and $680",
+  "voice": "Miles",
+  "lang": "en",
+  "seed": 140680,
+  "chunks": [
+    {
+      "act": 1,
+      "text": "You paid six hundred eighty dollars for seat fourteen B. The person right next to you in fourteen A paid one hundred forty dollars."
+    },
+    {
+      "act": 1,
+      "text": "Same legroom. Same flight."
+    },
+    {
+      "act": 1,
+      "text": "You'd swear the airline is cheating you. They're not."
+    },
+    {
+      "act": 1,
+      "text": "Remove just ten expensive tickets, and this packed plane loses money."
+    },
+    {
+      "act": 2,
+      "text": "To see why, forget ticket websites for a second and imagine running one flight yourself."
+    },
+    {
+      "act": 2,
+      "text": "Picture a single-aisle jet with one hundred eighty seats in an illustrative model."
+    },
+    {
+      "act": 2,
+      "text": "Before a single passenger boards, the bill is already locked in: fuel, crew, aircraft lease, maintenance, airport gates, insurance, and navigation."
+    },
+    {
+      "act": 2,
+      "text": "Call the total operating cost thirty-two thousand four hundred dollars."
+    },
+    {
+      "act": 2,
+      "text": "Divide that equally across every seat, and each one costs you one hundred eighty dollars just to leave the ground."
+    },
+    {
+      "act": 2,
+      "text": "So here is the first trap: why not sell all one hundred eighty seats for a flat fare of one hundred forty dollars?"
+    },
+    {
+      "act": 2,
+      "text": "Even if you pack every row to the door, you would collect twenty-five thousand two hundred dollars \u2014 a seven thousand two hundred dollar loss."
+    },
+    {
+      "act": 2,
+      "text": "And flights usually don't fill every seat. At a typical eighty-five percent load factor \u2014 one hundred fifty-three passengers and twenty-seven empty seats \u2014 selling everything at one hundred forty dollars loses ten thousand nine hundred eighty dollars. You would need two hundred eleven dollars and seventy-six cents flat just to break even."
+    },
+    {
+      "act": 2,
+      "text": "That forces airlines to balance two brutal enemies. An empty seat at pushback earns zero dollars \u2014 airlines call that spoilage."
+    },
+    {
+      "act": 2,
+      "text": "But selling a seat for one hundred forty dollars to someone who would gladly pay six hundred eighty dollars leaves five hundred forty dollars on the table \u2014 that's dilution."
+    },
+    {
+      "act": 3,
+      "text": "Here is how revenue management solves both problems at once. Airlines don't price seats by row \u2014 they price seats by bucket, and they open the cheapest bucket first."
+    },
+    {
+      "act": 3,
+      "text": "Walk forward ninety days before departure on our same one hundred eighty seat flight."
+    },
+    {
+      "act": 3,
+      "text": "Ninety to forty-five days out, Bucket Q opens with forty-five promo seats at one hundred forty dollars. Those bargains aren't trying to cover the whole plane \u2014 they knock six thousand three hundred dollars off that massive fixed bill."
+    },
+    {
+      "act": 3,
+      "text": "Forty-five days out, Bucket Q shuts off \u2014 not because the plane is full, but because those forty-five cheap tickets hit the cap."
+    },
+    {
+      "act": 3,
+      "text": "Next comes Bucket K: fifty seats at one hundred seventy-five dollars. Another eight thousand seven hundred fifty dollars in \u2014 still seventeen thousand three hundred fifty dollars in the red."
+    },
+    {
+      "act": 3,
+      "text": "Three weeks out, Bucket M opens: thirty seats at two hundred thirty dollars. That adds six thousand nine hundred dollars. Ten days out, we're at one hundred twenty-five passengers \u2014 almost seventy percent full \u2014 and the flight is still ten thousand four hundred fifty dollars underwater."
+    },
+    {
+      "act": 3,
+      "text": "Now Bucket B unlocks eighteen flexible seats at three hundred sixty dollars \u2014 six thousand four hundred eighty dollars more."
+    },
+    {
+      "act": 3,
+      "text": "Look at the scoreboard three days before takeoff: one hundred forty-three people have already bought tickets. The cabin looks packed. Yet the flight is still three thousand nine hundred seventy dollars in the red."
+    },
+    {
+      "act": 3,
+      "text": "Then the final ten buyers click book: Bucket Y, six hundred eighty dollars each. Five seats in \u2014 seat one hundred forty-eight \u2014 still five hundred seventy dollars short."
+    },
+    {
+      "act": 3,
+      "text": "Seat number one hundred forty-nine, the sixth last-minute buyer, finally flips this flight green by one hundred ten dollars."
+    },
+    {
+      "act": 3,
+      "text": "When the door closes with twenty-seven empty seats, total revenue is thirty-five thousand two hundred thirty dollars. Subtract the thirty-two thousand four hundred dollar cost, and this flight clears two thousand eight hundred thirty dollars \u2014 about an eight percent operating margin."
+    },
+    {
+      "act": 4,
+      "text": "Now look at one ridiculous side-by-side comparison. Forty-five early-bird passengers paid one hundred forty dollars each \u2014 combined, they brought in six thousand three hundred dollars."
+    },
+    {
+      "act": 4,
+      "text": "Just ten last-minute passengers paid six hundred eighty dollars each \u2014 combined, they brought in six thousand eight hundred dollars. Five hundred dollars more from thirty-five fewer people."
+    },
+    {
+      "act": 4,
+      "text": "So seat fourteen A isn't cheap out of kindness, and seat fourteen B isn't random greed. Early planners lock in the base so the plane can fly; urgent travelers absorb the empty-seat risk and push the flight into profit."
+    },
+    {
+      "act": 4,
+      "text": "Which leaves one bigger question: airlines aren't the only business charging totally different invisible prices for the exact same thing. Watch what happens when the zero-percent interest Buy Now Pay Later button runs the same quiet margin game on your checkout screen."
+    },
+    {
+      "act": 4,
+      "text": "Subscribe to Drawn Logic so you don't miss that breakdown \u2014 see you in the next sketch."
+    }
+  ]
+}

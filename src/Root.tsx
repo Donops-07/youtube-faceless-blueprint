@@ -52,6 +52,19 @@ import {
 } from './config/moneyFlow';
 import {DrawnLogicSketchTest} from './compositions/DrawnLogicSketchTest';
 import {MoneyFlowTest} from './compositions/MoneyFlowTest';
+import {AirplaneSeatExplainer} from './compositions/AirplaneSeatExplainer';
+import {AirplaneSeatShort} from './compositions/AirplaneSeatShort';
+import {
+  EXPLAINER_DURATION_IN_FRAMES,
+  EXPLAINER_FPS,
+  EXPLAINER_HEIGHT,
+  EXPLAINER_WIDTH,
+  SHORT_DURATION_IN_FRAMES,
+  SHORT_FPS,
+  SHORT_HEIGHT,
+  SHORT_WIDTH,
+} from './data/airplaneTimeline';
+import {assertFlightMathValid} from './data/flightMath';
 
 validateVideoSpec(VIDEO_SPEC);
 validateMoneyFlowProps(DEFAULT_MONEY_FLOW_PROPS);
@@ -62,11 +75,28 @@ validateDrawnLogicSubscribeOutroProps(DEFAULT_DRAWN_LOGIC_SUBSCRIBE_OUTRO_PROPS)
 validateOpsSkillStarterProps(DEFAULT_OPSSKILL_STARTER_PROPS);
 validateChannelIntroProps(DEFAULT_CHANNEL_INTRO_PROPS);
 validateSubscribeOutroProps(DEFAULT_SUBSCRIBE_OUTRO_PROPS);
+assertFlightMathValid();
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Folder name="Drawn-Logic">
+        <Composition
+          id="AirplaneSeatExplainer"
+          component={AirplaneSeatExplainer}
+          durationInFrames={EXPLAINER_DURATION_IN_FRAMES}
+          fps={EXPLAINER_FPS}
+          width={EXPLAINER_WIDTH}
+          height={EXPLAINER_HEIGHT}
+        />
+        <Composition
+          id="AirplaneSeatShort"
+          component={AirplaneSeatShort}
+          durationInFrames={SHORT_DURATION_IN_FRAMES}
+          fps={SHORT_FPS}
+          width={SHORT_WIDTH}
+          height={SHORT_HEIGHT}
+        />
         <Composition
           id={VIDEO_SPEC.id}
           component={MoneyFlowTest}

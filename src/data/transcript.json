@@ -1,0 +1,8926 @@
+{
+  "title": "Why Two Identical Airplane Seats Cost $140 and $680",
+  "fps": 30,
+  "durationSec": 245.08,
+  "durationInFrames": 7398,
+  "isFallbackTiming": false,
+  "hasAudio": true,
+  "audioFile": "voiceover.wav",
+  "whisperModel": "base.en",
+  "segments": [
+    {
+      "id": 1,
+      "act": 1,
+      "start": 0.1,
+      "end": 3.16,
+      "startFrame": 3,
+      "endFrame": 95,
+      "text": "You paid $680 for seat 14B.",
+      "words": [
+        {
+          "word": "You",
+          "start": 0.1,
+          "end": 0.3,
+          "startFrame": 3,
+          "endFrame": 9
+        },
+        {
+          "word": "paid",
+          "start": 0.3,
+          "end": 0.72,
+          "startFrame": 9,
+          "endFrame": 22
+        },
+        {
+          "word": "$680",
+          "start": 0.72,
+          "end": 1.7,
+          "startFrame": 22,
+          "endFrame": 51
+        },
+        {
+          "word": "for",
+          "start": 1.7,
+          "end": 2.01,
+          "startFrame": 51,
+          "endFrame": 60
+        },
+        {
+          "word": "seat",
+          "start": 2.01,
+          "end": 2.43,
+          "startFrame": 60,
+          "endFrame": 73
+        },
+        {
+          "word": "14B.",
+          "start": 2.43,
+          "end": 3.16,
+          "startFrame": 73,
+          "endFrame": 95
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "act": 1,
+      "start": 3.16,
+      "end": 6.64,
+      "startFrame": 95,
+      "endFrame": 199,
+      "text": "The person right next to you in 14A paid $140.",
+      "words": [
+        {
+          "word": "The",
+          "start": 3.16,
+          "end": 3.39,
+          "startFrame": 95,
+          "endFrame": 102
+        },
+        {
+          "word": "person",
+          "start": 3.39,
+          "end": 3.61,
+          "startFrame": 102,
+          "endFrame": 108
+        },
+        {
+          "word": "right",
+          "start": 3.61,
+          "end": 3.87,
+          "startFrame": 108,
+          "endFrame": 116
+        },
+        {
+          "word": "next",
+          "start": 3.87,
+          "end": 4.06,
+          "startFrame": 116,
+          "endFrame": 122
+        },
+        {
+          "word": "to",
+          "start": 4.06,
+          "end": 4.19,
+          "startFrame": 122,
+          "endFrame": 126
+        },
+        {
+          "word": "you",
+          "start": 4.19,
+          "end": 4.32,
+          "startFrame": 126,
+          "endFrame": 130
+        },
+        {
+          "word": "in",
+          "start": 4.32,
+          "end": 4.51,
+          "startFrame": 130,
+          "endFrame": 135
+        },
+        {
+          "word": "14A",
+          "start": 4.51,
+          "end": 5.16,
+          "startFrame": 135,
+          "endFrame": 155
+        },
+        {
+          "word": "paid",
+          "start": 5.16,
+          "end": 5.51,
+          "startFrame": 155,
+          "endFrame": 165
+        },
+        {
+          "word": "$140.",
+          "start": 5.51,
+          "end": 6.64,
+          "startFrame": 165,
+          "endFrame": 199
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "start": 6.64,
+      "end": 8.6,
+      "startFrame": 199,
+      "endFrame": 258,
+      "text": "Same legroom, same flight.",
+      "words": [
+        {
+          "word": "Same",
+          "start": 6.64,
+          "end": 6.99,
+          "startFrame": 199,
+          "endFrame": 210
+        },
+        {
+          "word": "legroom,",
+          "start": 6.99,
+          "end": 7.93,
+          "startFrame": 210,
+          "endFrame": 238
+        },
+        {
+          "word": "same",
+          "start": 7.93,
+          "end": 8.05,
+          "startFrame": 238,
+          "endFrame": 242
+        },
+        {
+          "word": "flight.",
+          "start": 8.05,
+          "end": 8.6,
+          "startFrame": 242,
+          "endFrame": 258
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "act": 1,
+      "start": 8.6,
+      "end": 10.68,
+      "startFrame": 258,
+      "endFrame": 320,
+      "text": "You'd swear the airline is cheating you.",
+      "words": [
+        {
+          "word": "You'd",
+          "start": 8.6,
+          "end": 8.88,
+          "startFrame": 258,
+          "endFrame": 266
+        },
+        {
+          "word": "swear",
+          "start": 8.88,
+          "end": 9.16,
+          "startFrame": 266,
+          "endFrame": 275
+        },
+        {
+          "word": "the",
+          "start": 9.16,
+          "end": 9.33,
+          "startFrame": 275,
+          "endFrame": 280
+        },
+        {
+          "word": "airline",
+          "start": 9.33,
+          "end": 9.73,
+          "startFrame": 280,
+          "endFrame": 292
+        },
+        {
+          "word": "is",
+          "start": 9.73,
+          "end": 9.89,
+          "startFrame": 292,
+          "endFrame": 297
+        },
+        {
+          "word": "cheating",
+          "start": 9.89,
+          "end": 10.29,
+          "startFrame": 297,
+          "endFrame": 309
+        },
+        {
+          "word": "you.",
+          "start": 10.29,
+          "end": 10.68,
+          "startFrame": 309,
+          "endFrame": 320
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "act": 1,
+      "start": 10.68,
+      "end": 15.28,
+      "startFrame": 320,
+      "endFrame": 458,
+      "text": "They're not. Remove just 10 expensive tickets, and this packed plane loses money.",
+      "words": [
+        {
+          "word": "They're",
+          "start": 10.68,
+          "end": 10.95,
+          "startFrame": 320,
+          "endFrame": 329
+        },
+        {
+          "word": "not.",
+          "start": 10.95,
+          "end": 11.2,
+          "startFrame": 329,
+          "endFrame": 336
+        },
+        {
+          "word": "Remove",
+          "start": 11.2,
+          "end": 11.6,
+          "startFrame": 336,
+          "endFrame": 348
+        },
+        {
+          "word": "just",
+          "start": 11.6,
+          "end": 11.86,
+          "startFrame": 348,
+          "endFrame": 356
+        },
+        {
+          "word": "10",
+          "start": 11.86,
+          "end": 12.29,
+          "startFrame": 356,
+          "endFrame": 369
+        },
+        {
+          "word": "expensive",
+          "start": 12.29,
+          "end": 12.88,
+          "startFrame": 369,
+          "endFrame": 386
+        },
+        {
+          "word": "tickets,",
+          "start": 12.88,
+          "end": 13.4,
+          "startFrame": 386,
+          "endFrame": 402
+        },
+        {
+          "word": "and",
+          "start": 13.4,
+          "end": 13.59,
+          "startFrame": 402,
+          "endFrame": 408
+        },
+        {
+          "word": "this",
+          "start": 13.59,
+          "end": 13.85,
+          "startFrame": 408,
+          "endFrame": 416
+        },
+        {
+          "word": "packed",
+          "start": 13.85,
+          "end": 14.24,
+          "startFrame": 416,
+          "endFrame": 427
+        },
+        {
+          "word": "plane",
+          "start": 14.24,
+          "end": 14.55,
+          "startFrame": 427,
+          "endFrame": 437
+        },
+        {
+          "word": "loses",
+          "start": 14.55,
+          "end": 14.87,
+          "startFrame": 437,
+          "endFrame": 446
+        },
+        {
+          "word": "money.",
+          "start": 14.87,
+          "end": 15.28,
+          "startFrame": 446,
+          "endFrame": 458
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "act": 1,
+      "start": 15.28,
+      "end": 19.88,
+      "startFrame": 458,
+      "endFrame": 596,
+      "text": "To see why, forget ticket websites for a second and imagine running one flight yourself.",
+      "words": [
+        {
+          "word": "To",
+          "start": 15.28,
+          "end": 15.46,
+          "startFrame": 458,
+          "endFrame": 464
+        },
+        {
+          "word": "see",
+          "start": 15.46,
+          "end": 15.73,
+          "startFrame": 464,
+          "endFrame": 472
+        },
+        {
+          "word": "why,",
+          "start": 15.73,
+          "end": 16.34,
+          "startFrame": 472,
+          "endFrame": 490
+        },
+        {
+          "word": "forget",
+          "start": 16.34,
+          "end": 16.63,
+          "startFrame": 490,
+          "endFrame": 499
+        },
+        {
+          "word": "ticket",
+          "start": 16.63,
+          "end": 16.92,
+          "startFrame": 499,
+          "endFrame": 508
+        },
+        {
+          "word": "websites",
+          "start": 16.92,
+          "end": 17.46,
+          "startFrame": 508,
+          "endFrame": 524
+        },
+        {
+          "word": "for",
+          "start": 17.46,
+          "end": 17.58,
+          "startFrame": 524,
+          "endFrame": 527
+        },
+        {
+          "word": "a",
+          "start": 17.58,
+          "end": 17.64,
+          "startFrame": 527,
+          "endFrame": 529
+        },
+        {
+          "word": "second",
+          "start": 17.63,
+          "end": 18,
+          "startFrame": 529,
+          "endFrame": 540
+        },
+        {
+          "word": "and",
+          "start": 18,
+          "end": 18.15,
+          "startFrame": 540,
+          "endFrame": 545
+        },
+        {
+          "word": "imagine",
+          "start": 18.15,
+          "end": 18.5,
+          "startFrame": 545,
+          "endFrame": 555
+        },
+        {
+          "word": "running",
+          "start": 18.5,
+          "end": 18.85,
+          "startFrame": 555,
+          "endFrame": 566
+        },
+        {
+          "word": "one",
+          "start": 18.85,
+          "end": 19,
+          "startFrame": 566,
+          "endFrame": 570
+        },
+        {
+          "word": "flight",
+          "start": 19,
+          "end": 19.3,
+          "startFrame": 570,
+          "endFrame": 579
+        },
+        {
+          "word": "yourself.",
+          "start": 19.3,
+          "end": 19.88,
+          "startFrame": 579,
+          "endFrame": 596
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "act": 2,
+      "start": 19.88,
+      "end": 23.92,
+      "startFrame": 596,
+      "endFrame": 718,
+      "text": "Picture a single asyl jet with 180 seats in an illustrative model.",
+      "words": [
+        {
+          "word": "Picture",
+          "start": 19.88,
+          "end": 20.39,
+          "startFrame": 596,
+          "endFrame": 612
+        },
+        {
+          "word": "a",
+          "start": 20.39,
+          "end": 20.48,
+          "startFrame": 612,
+          "endFrame": 614
+        },
+        {
+          "word": "single",
+          "start": 20.48,
+          "end": 20.88,
+          "startFrame": 614,
+          "endFrame": 626
+        },
+        {
+          "word": "asyl",
+          "start": 20.88,
+          "end": 21.15,
+          "startFrame": 626,
+          "endFrame": 635
+        },
+        {
+          "word": "jet",
+          "start": 21.15,
+          "end": 21.43,
+          "startFrame": 635,
+          "endFrame": 643
+        },
+        {
+          "word": "with",
+          "start": 21.43,
+          "end": 21.69,
+          "startFrame": 643,
+          "endFrame": 651
+        },
+        {
+          "word": "180",
+          "start": 21.69,
+          "end": 22.34,
+          "startFrame": 651,
+          "endFrame": 670
+        },
+        {
+          "word": "seats",
+          "start": 22.34,
+          "end": 22.72,
+          "startFrame": 670,
+          "endFrame": 682
+        },
+        {
+          "word": "in",
+          "start": 22.72,
+          "end": 22.82,
+          "startFrame": 682,
+          "endFrame": 685
+        },
+        {
+          "word": "an",
+          "start": 22.82,
+          "end": 22.95,
+          "startFrame": 685,
+          "endFrame": 689
+        },
+        {
+          "word": "illustrative",
+          "start": 22.95,
+          "end": 23.51,
+          "startFrame": 689,
+          "endFrame": 705
+        },
+        {
+          "word": "model.",
+          "start": 23.51,
+          "end": 23.92,
+          "startFrame": 705,
+          "endFrame": 718
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "act": 2,
+      "start": 23.92,
+      "end": 30.66,
+      "startFrame": 718,
+      "endFrame": 920,
+      "text": "Before a single passenger boards, the bill is already locked in, fuel, crew, aircraft lease, maintenance,",
+      "words": [
+        {
+          "word": "Before",
+          "start": 23.92,
+          "end": 24.33,
+          "startFrame": 718,
+          "endFrame": 730
+        },
+        {
+          "word": "a",
+          "start": 24.33,
+          "end": 24.4,
+          "startFrame": 730,
+          "endFrame": 732
+        },
+        {
+          "word": "single",
+          "start": 24.4,
+          "end": 24.81,
+          "startFrame": 732,
+          "endFrame": 744
+        },
+        {
+          "word": "passenger",
+          "start": 24.81,
+          "end": 25.43,
+          "startFrame": 744,
+          "endFrame": 763
+        },
+        {
+          "word": "boards,",
+          "start": 25.43,
+          "end": 25.88,
+          "startFrame": 763,
+          "endFrame": 776
+        },
+        {
+          "word": "the",
+          "start": 25.88,
+          "end": 26.08,
+          "startFrame": 776,
+          "endFrame": 782
+        },
+        {
+          "word": "bill",
+          "start": 26.08,
+          "end": 26.3,
+          "startFrame": 782,
+          "endFrame": 789
+        },
+        {
+          "word": "is",
+          "start": 26.3,
+          "end": 26.42,
+          "startFrame": 789,
+          "endFrame": 793
+        },
+        {
+          "word": "already",
+          "start": 26.42,
+          "end": 26.85,
+          "startFrame": 793,
+          "endFrame": 806
+        },
+        {
+          "word": "locked",
+          "start": 26.85,
+          "end": 27.21,
+          "startFrame": 806,
+          "endFrame": 816
+        },
+        {
+          "word": "in,",
+          "start": 27.21,
+          "end": 27.56,
+          "startFrame": 816,
+          "endFrame": 827
+        },
+        {
+          "word": "fuel,",
+          "start": 27.56,
+          "end": 28.19,
+          "startFrame": 827,
+          "endFrame": 846
+        },
+        {
+          "word": "crew,",
+          "start": 28.19,
+          "end": 28.68,
+          "startFrame": 846,
+          "endFrame": 860
+        },
+        {
+          "word": "aircraft",
+          "start": 28.68,
+          "end": 29.2,
+          "startFrame": 860,
+          "endFrame": 876
+        },
+        {
+          "word": "lease,",
+          "start": 29.2,
+          "end": 29.68,
+          "startFrame": 876,
+          "endFrame": 890
+        },
+        {
+          "word": "maintenance,",
+          "start": 29.76,
+          "end": 30.66,
+          "startFrame": 893,
+          "endFrame": 920
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "act": 2,
+      "start": 30.66,
+      "end": 33.4,
+      "startFrame": 920,
+      "endFrame": 1002,
+      "text": "airport gates, insurance, and navigation.",
+      "words": [
+        {
+          "word": "airport",
+          "start": 30.66,
+          "end": 31.14,
+          "startFrame": 920,
+          "endFrame": 934
+        },
+        {
+          "word": "gates,",
+          "start": 31.14,
+          "end": 31.67,
+          "startFrame": 934,
+          "endFrame": 950
+        },
+        {
+          "word": "insurance,",
+          "start": 31.67,
+          "end": 32.49,
+          "startFrame": 950,
+          "endFrame": 975
+        },
+        {
+          "word": "and",
+          "start": 32.49,
+          "end": 32.58,
+          "startFrame": 975,
+          "endFrame": 977
+        },
+        {
+          "word": "navigation.",
+          "start": 32.58,
+          "end": 33.4,
+          "startFrame": 977,
+          "endFrame": 1002
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "act": 2,
+      "start": 33.4,
+      "end": 37.24,
+      "startFrame": 1002,
+      "endFrame": 1117,
+      "text": "Call the total operating costs $32,400.",
+      "words": [
+        {
+          "word": "Call",
+          "start": 33.4,
+          "end": 33.72,
+          "startFrame": 1002,
+          "endFrame": 1012
+        },
+        {
+          "word": "the",
+          "start": 33.72,
+          "end": 33.96,
+          "startFrame": 1012,
+          "endFrame": 1019
+        },
+        {
+          "word": "total",
+          "start": 33.96,
+          "end": 34.36,
+          "startFrame": 1019,
+          "endFrame": 1031
+        },
+        {
+          "word": "operating",
+          "start": 34.36,
+          "end": 35.1,
+          "startFrame": 1031,
+          "endFrame": 1053
+        },
+        {
+          "word": "costs",
+          "start": 35.1,
+          "end": 35.49,
+          "startFrame": 1053,
+          "endFrame": 1065
+        },
+        {
+          "word": "$32,400.",
+          "start": 35.49,
+          "end": 37.24,
+          "startFrame": 1065,
+          "endFrame": 1117
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "act": 2,
+      "start": 37.24,
+      "end": 42.6,
+      "startFrame": 1117,
+      "endFrame": 1278,
+      "text": "Divide that equally across every seat, and each one costs you $180 just to leave the",
+      "words": [
+        {
+          "word": "Divide",
+          "start": 37.24,
+          "end": 37.68,
+          "startFrame": 1117,
+          "endFrame": 1130
+        },
+        {
+          "word": "that",
+          "start": 37.68,
+          "end": 37.97,
+          "startFrame": 1130,
+          "endFrame": 1139
+        },
+        {
+          "word": "equally",
+          "start": 37.97,
+          "end": 38.49,
+          "startFrame": 1139,
+          "endFrame": 1155
+        },
+        {
+          "word": "across",
+          "start": 38.49,
+          "end": 38.92,
+          "startFrame": 1155,
+          "endFrame": 1168
+        },
+        {
+          "word": "every",
+          "start": 38.92,
+          "end": 39.28,
+          "startFrame": 1168,
+          "endFrame": 1178
+        },
+        {
+          "word": "seat,",
+          "start": 39.28,
+          "end": 39.6,
+          "startFrame": 1178,
+          "endFrame": 1188
+        },
+        {
+          "word": "and",
+          "start": 39.6,
+          "end": 39.81,
+          "startFrame": 1188,
+          "endFrame": 1194
+        },
+        {
+          "word": "each",
+          "start": 39.81,
+          "end": 40.1,
+          "startFrame": 1194,
+          "endFrame": 1203
+        },
+        {
+          "word": "one",
+          "start": 40.1,
+          "end": 40.36,
+          "startFrame": 1203,
+          "endFrame": 1211
+        },
+        {
+          "word": "costs",
+          "start": 40.36,
+          "end": 40.67,
+          "startFrame": 1211,
+          "endFrame": 1220
+        },
+        {
+          "word": "you",
+          "start": 40.67,
+          "end": 40.88,
+          "startFrame": 1220,
+          "endFrame": 1226
+        },
+        {
+          "word": "$180",
+          "start": 40.88,
+          "end": 41.6,
+          "startFrame": 1226,
+          "endFrame": 1248
+        },
+        {
+          "word": "just",
+          "start": 41.6,
+          "end": 41.89,
+          "startFrame": 1248,
+          "endFrame": 1257
+        },
+        {
+          "word": "to",
+          "start": 41.89,
+          "end": 42.03,
+          "startFrame": 1257,
+          "endFrame": 1261
+        },
+        {
+          "word": "leave",
+          "start": 42.03,
+          "end": 42.5,
+          "startFrame": 1261,
+          "endFrame": 1275
+        },
+        {
+          "word": "the",
+          "start": 42.5,
+          "end": 42.6,
+          "startFrame": 1275,
+          "endFrame": 1278
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "act": 2,
+      "start": 42.6,
+      "end": 44.92,
+      "startFrame": 1278,
+      "endFrame": 1348,
+      "text": "ground. So here is the first trap.",
+      "words": [
+        {
+          "word": "ground.",
+          "start": 42.6,
+          "end": 43.32,
+          "startFrame": 1278,
+          "endFrame": 1300
+        },
+        {
+          "word": "So",
+          "start": 43.32,
+          "end": 43.46,
+          "startFrame": 1300,
+          "endFrame": 1304
+        },
+        {
+          "word": "here",
+          "start": 43.46,
+          "end": 43.72,
+          "startFrame": 1304,
+          "endFrame": 1312
+        },
+        {
+          "word": "is",
+          "start": 43.72,
+          "end": 43.85,
+          "startFrame": 1312,
+          "endFrame": 1316
+        },
+        {
+          "word": "the",
+          "start": 43.85,
+          "end": 44.09,
+          "startFrame": 1316,
+          "endFrame": 1323
+        },
+        {
+          "word": "first",
+          "start": 44.09,
+          "end": 44.36,
+          "startFrame": 1323,
+          "endFrame": 1331
+        },
+        {
+          "word": "trap.",
+          "start": 44.36,
+          "end": 44.92,
+          "startFrame": 1331,
+          "endFrame": 1348
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "act": 2,
+      "start": 44.92,
+      "end": 49.2,
+      "startFrame": 1348,
+      "endFrame": 1476,
+      "text": "Why not sell all 180 seats for a flat fare of $140?",
+      "words": [
+        {
+          "word": "Why",
+          "start": 44.92,
+          "end": 45.13,
+          "startFrame": 1348,
+          "endFrame": 1354
+        },
+        {
+          "word": "not",
+          "start": 45.13,
+          "end": 45.43,
+          "startFrame": 1354,
+          "endFrame": 1363
+        },
+        {
+          "word": "sell",
+          "start": 45.43,
+          "end": 45.63,
+          "startFrame": 1363,
+          "endFrame": 1369
+        },
+        {
+          "word": "all",
+          "start": 45.63,
+          "end": 45.84,
+          "startFrame": 1369,
+          "endFrame": 1375
+        },
+        {
+          "word": "180",
+          "start": 45.84,
+          "end": 46.49,
+          "startFrame": 1375,
+          "endFrame": 1395
+        },
+        {
+          "word": "seats",
+          "start": 46.49,
+          "end": 46.92,
+          "startFrame": 1395,
+          "endFrame": 1408
+        },
+        {
+          "word": "for",
+          "start": 46.92,
+          "end": 47.18,
+          "startFrame": 1408,
+          "endFrame": 1415
+        },
+        {
+          "word": "a",
+          "start": 47.18,
+          "end": 47.24,
+          "startFrame": 1415,
+          "endFrame": 1417
+        },
+        {
+          "word": "flat",
+          "start": 47.21,
+          "end": 47.55,
+          "startFrame": 1416,
+          "endFrame": 1427
+        },
+        {
+          "word": "fare",
+          "start": 47.55,
+          "end": 47.89,
+          "startFrame": 1427,
+          "endFrame": 1437
+        },
+        {
+          "word": "of",
+          "start": 47.89,
+          "end": 48.06,
+          "startFrame": 1437,
+          "endFrame": 1442
+        },
+        {
+          "word": "$140?",
+          "start": 48.06,
+          "end": 49.2,
+          "startFrame": 1442,
+          "endFrame": 1476
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "act": 2,
+      "start": 49.2,
+      "end": 56.12,
+      "startFrame": 1476,
+      "endFrame": 1684,
+      "text": "Even if you pack every row to the door, you would collect $25,200, a $7,200 loss.",
+      "words": [
+        {
+          "word": "Even",
+          "start": 49.2,
+          "end": 49.48,
+          "startFrame": 1476,
+          "endFrame": 1484
+        },
+        {
+          "word": "if",
+          "start": 49.48,
+          "end": 49.67,
+          "startFrame": 1484,
+          "endFrame": 1490
+        },
+        {
+          "word": "you",
+          "start": 49.67,
+          "end": 49.83,
+          "startFrame": 1490,
+          "endFrame": 1495
+        },
+        {
+          "word": "pack",
+          "start": 49.83,
+          "end": 50.11,
+          "startFrame": 1495,
+          "endFrame": 1503
+        },
+        {
+          "word": "every",
+          "start": 50.11,
+          "end": 50.46,
+          "startFrame": 1503,
+          "endFrame": 1514
+        },
+        {
+          "word": "row",
+          "start": 50.46,
+          "end": 50.67,
+          "startFrame": 1514,
+          "endFrame": 1520
+        },
+        {
+          "word": "to",
+          "start": 50.67,
+          "end": 50.83,
+          "startFrame": 1520,
+          "endFrame": 1525
+        },
+        {
+          "word": "the",
+          "start": 50.83,
+          "end": 51.02,
+          "startFrame": 1525,
+          "endFrame": 1531
+        },
+        {
+          "word": "door,",
+          "start": 51.02,
+          "end": 51.32,
+          "startFrame": 1531,
+          "endFrame": 1540
+        },
+        {
+          "word": "you",
+          "start": 51.32,
+          "end": 51.54,
+          "startFrame": 1540,
+          "endFrame": 1546
+        },
+        {
+          "word": "would",
+          "start": 51.54,
+          "end": 51.96,
+          "startFrame": 1546,
+          "endFrame": 1559
+        },
+        {
+          "word": "collect",
+          "start": 51.96,
+          "end": 52.52,
+          "startFrame": 1559,
+          "endFrame": 1576
+        },
+        {
+          "word": "$25,200,",
+          "start": 52.52,
+          "end": 53.88,
+          "startFrame": 1576,
+          "endFrame": 1616
+        },
+        {
+          "word": "a",
+          "start": 53.88,
+          "end": 53.99,
+          "startFrame": 1616,
+          "endFrame": 1620
+        },
+        {
+          "word": "$7,200",
+          "start": 53.99,
+          "end": 55.64,
+          "startFrame": 1620,
+          "endFrame": 1669
+        },
+        {
+          "word": "loss.",
+          "start": 55.64,
+          "end": 56.12,
+          "startFrame": 1669,
+          "endFrame": 1684
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "act": 2,
+      "start": 56.12,
+      "end": 58.68,
+      "startFrame": 1684,
+      "endFrame": 1760,
+      "text": "And flights usually don't fill every seat.",
+      "words": [
+        {
+          "word": "And",
+          "start": 56.12,
+          "end": 56.42,
+          "startFrame": 1684,
+          "endFrame": 1693
+        },
+        {
+          "word": "flights",
+          "start": 56.42,
+          "end": 56.79,
+          "startFrame": 1693,
+          "endFrame": 1704
+        },
+        {
+          "word": "usually",
+          "start": 56.79,
+          "end": 57.37,
+          "startFrame": 1704,
+          "endFrame": 1721
+        },
+        {
+          "word": "don't",
+          "start": 57.37,
+          "end": 57.58,
+          "startFrame": 1721,
+          "endFrame": 1727
+        },
+        {
+          "word": "fill",
+          "start": 57.58,
+          "end": 57.85,
+          "startFrame": 1727,
+          "endFrame": 1736
+        },
+        {
+          "word": "every",
+          "start": 57.85,
+          "end": 58.44,
+          "startFrame": 1736,
+          "endFrame": 1753
+        },
+        {
+          "word": "seat.",
+          "start": 58.44,
+          "end": 58.68,
+          "startFrame": 1753,
+          "endFrame": 1760
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "act": 2,
+      "start": 58.75,
+      "end": 66.64,
+      "startFrame": 1763,
+      "endFrame": 1999,
+      "text": "At a typical 85% load factor, 153 passengers and 27 empty seats, selling everything at $140",
+      "words": [
+        {
+          "word": "At",
+          "start": 58.75,
+          "end": 58.84,
+          "startFrame": 1763,
+          "endFrame": 1765
+        },
+        {
+          "word": "a",
+          "start": 58.84,
+          "end": 59.04,
+          "startFrame": 1765,
+          "endFrame": 1771
+        },
+        {
+          "word": "typical",
+          "start": 59.04,
+          "end": 59.47,
+          "startFrame": 1771,
+          "endFrame": 1784
+        },
+        {
+          "word": "85%",
+          "start": 59.47,
+          "end": 60.01,
+          "startFrame": 1784,
+          "endFrame": 1800
+        },
+        {
+          "word": "load",
+          "start": 60.01,
+          "end": 60.33,
+          "startFrame": 1800,
+          "endFrame": 1810
+        },
+        {
+          "word": "factor,",
+          "start": 60.33,
+          "end": 61,
+          "startFrame": 1810,
+          "endFrame": 1830
+        },
+        {
+          "word": "153",
+          "start": 61,
+          "end": 61.89,
+          "startFrame": 1830,
+          "endFrame": 1857
+        },
+        {
+          "word": "passengers",
+          "start": 61.89,
+          "end": 62.91,
+          "startFrame": 1857,
+          "endFrame": 1887
+        },
+        {
+          "word": "and",
+          "start": 62.91,
+          "end": 63.16,
+          "startFrame": 1887,
+          "endFrame": 1895
+        },
+        {
+          "word": "27",
+          "start": 63.16,
+          "end": 63.57,
+          "startFrame": 1895,
+          "endFrame": 1907
+        },
+        {
+          "word": "empty",
+          "start": 63.57,
+          "end": 63.95,
+          "startFrame": 1907,
+          "endFrame": 1919
+        },
+        {
+          "word": "seats,",
+          "start": 63.95,
+          "end": 64.36,
+          "startFrame": 1919,
+          "endFrame": 1931
+        },
+        {
+          "word": "selling",
+          "start": 64.36,
+          "end": 64.91,
+          "startFrame": 1931,
+          "endFrame": 1947
+        },
+        {
+          "word": "everything",
+          "start": 64.91,
+          "end": 65.69,
+          "startFrame": 1947,
+          "endFrame": 1971
+        },
+        {
+          "word": "at",
+          "start": 65.69,
+          "end": 65.91,
+          "startFrame": 1971,
+          "endFrame": 1977
+        },
+        {
+          "word": "$140",
+          "start": 65.91,
+          "end": 66.64,
+          "startFrame": 1977,
+          "endFrame": 1999
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "act": 2,
+      "start": 66.64,
+      "end": 74.32,
+      "startFrame": 1999,
+      "endFrame": 2230,
+      "text": "loses $10,980. You would need $211.76 flat just to break even.",
+      "words": [
+        {
+          "word": "loses",
+          "start": 66.64,
+          "end": 67.29,
+          "startFrame": 1999,
+          "endFrame": 2019
+        },
+        {
+          "word": "$10,980.",
+          "start": 67.29,
+          "end": 69.8,
+          "startFrame": 2019,
+          "endFrame": 2094
+        },
+        {
+          "word": "You",
+          "start": 69.8,
+          "end": 70.05,
+          "startFrame": 2094,
+          "endFrame": 2102
+        },
+        {
+          "word": "would",
+          "start": 70.05,
+          "end": 70.52,
+          "startFrame": 2102,
+          "endFrame": 2116
+        },
+        {
+          "word": "need",
+          "start": 70.52,
+          "end": 70.81,
+          "startFrame": 2116,
+          "endFrame": 2124
+        },
+        {
+          "word": "$211.76",
+          "start": 70.81,
+          "end": 72.41,
+          "startFrame": 2124,
+          "endFrame": 2172
+        },
+        {
+          "word": "flat",
+          "start": 72.41,
+          "end": 72.75,
+          "startFrame": 2172,
+          "endFrame": 2183
+        },
+        {
+          "word": "just",
+          "start": 72.75,
+          "end": 73.09,
+          "startFrame": 2183,
+          "endFrame": 2193
+        },
+        {
+          "word": "to",
+          "start": 73.09,
+          "end": 73.33,
+          "startFrame": 2193,
+          "endFrame": 2200
+        },
+        {
+          "word": "break",
+          "start": 73.33,
+          "end": 73.68,
+          "startFrame": 2200,
+          "endFrame": 2210
+        },
+        {
+          "word": "even.",
+          "start": 73.68,
+          "end": 74.32,
+          "startFrame": 2210,
+          "endFrame": 2230
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "act": 2,
+      "start": 74.32,
+      "end": 77.16,
+      "startFrame": 2230,
+      "endFrame": 2315,
+      "text": "That forces airlines to balance two brutal enemies.",
+      "words": [
+        {
+          "word": "That",
+          "start": 74.32,
+          "end": 74.56,
+          "startFrame": 2230,
+          "endFrame": 2237
+        },
+        {
+          "word": "forces",
+          "start": 74.56,
+          "end": 74.93,
+          "startFrame": 2237,
+          "endFrame": 2248
+        },
+        {
+          "word": "airlines",
+          "start": 74.93,
+          "end": 75.42,
+          "startFrame": 2248,
+          "endFrame": 2263
+        },
+        {
+          "word": "to",
+          "start": 75.42,
+          "end": 75.54,
+          "startFrame": 2263,
+          "endFrame": 2266
+        },
+        {
+          "word": "balance",
+          "start": 75.54,
+          "end": 76.02,
+          "startFrame": 2266,
+          "endFrame": 2281
+        },
+        {
+          "word": "two",
+          "start": 76.02,
+          "end": 76.15,
+          "startFrame": 2281,
+          "endFrame": 2285
+        },
+        {
+          "word": "brutal",
+          "start": 76.15,
+          "end": 76.51,
+          "startFrame": 2285,
+          "endFrame": 2295
+        },
+        {
+          "word": "enemies.",
+          "start": 76.51,
+          "end": 77.16,
+          "startFrame": 2295,
+          "endFrame": 2315
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "act": 2,
+      "start": 77.16,
+      "end": 81.16,
+      "startFrame": 2315,
+      "endFrame": 2435,
+      "text": "An empty seat at pushback earns $0.00 airlines call that spoilage.",
+      "words": [
+        {
+          "word": "An",
+          "start": 77.16,
+          "end": 77.29,
+          "startFrame": 2315,
+          "endFrame": 2319
+        },
+        {
+          "word": "empty",
+          "start": 77.29,
+          "end": 77.63,
+          "startFrame": 2319,
+          "endFrame": 2329
+        },
+        {
+          "word": "seat",
+          "start": 77.63,
+          "end": 77.9,
+          "startFrame": 2329,
+          "endFrame": 2337
+        },
+        {
+          "word": "at",
+          "start": 77.9,
+          "end": 78.03,
+          "startFrame": 2337,
+          "endFrame": 2341
+        },
+        {
+          "word": "pushback",
+          "start": 78.03,
+          "end": 78.63,
+          "startFrame": 2341,
+          "endFrame": 2359
+        },
+        {
+          "word": "earns",
+          "start": 78.63,
+          "end": 78.88,
+          "startFrame": 2359,
+          "endFrame": 2366
+        },
+        {
+          "word": "$0.00",
+          "start": 78.88,
+          "end": 79.8,
+          "startFrame": 2366,
+          "endFrame": 2394
+        },
+        {
+          "word": "airlines",
+          "start": 79.8,
+          "end": 80.04,
+          "startFrame": 2394,
+          "endFrame": 2401
+        },
+        {
+          "word": "call",
+          "start": 80.04,
+          "end": 80.27,
+          "startFrame": 2401,
+          "endFrame": 2408
+        },
+        {
+          "word": "that",
+          "start": 80.27,
+          "end": 80.49,
+          "startFrame": 2408,
+          "endFrame": 2415
+        },
+        {
+          "word": "spoilage.",
+          "start": 80.49,
+          "end": 81.16,
+          "startFrame": 2415,
+          "endFrame": 2435
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "act": 2,
+      "start": 81.16,
+      "end": 87.75,
+      "startFrame": 2435,
+      "endFrame": 2633,
+      "text": "But selling a seat for $140 to someone who would gladly pay $680 leaves $540 on",
+      "words": [
+        {
+          "word": "But",
+          "start": 81.16,
+          "end": 81.4,
+          "startFrame": 2435,
+          "endFrame": 2442
+        },
+        {
+          "word": "selling",
+          "start": 81.4,
+          "end": 81.95,
+          "startFrame": 2442,
+          "endFrame": 2459
+        },
+        {
+          "word": "a",
+          "start": 81.95,
+          "end": 82.09,
+          "startFrame": 2459,
+          "endFrame": 2463
+        },
+        {
+          "word": "seat",
+          "start": 82.09,
+          "end": 82.35,
+          "startFrame": 2463,
+          "endFrame": 2471
+        },
+        {
+          "word": "for",
+          "start": 82.35,
+          "end": 82.59,
+          "startFrame": 2471,
+          "endFrame": 2478
+        },
+        {
+          "word": "$140",
+          "start": 82.59,
+          "end": 83.43,
+          "startFrame": 2478,
+          "endFrame": 2503
+        },
+        {
+          "word": "to",
+          "start": 83.43,
+          "end": 83.5,
+          "startFrame": 2503,
+          "endFrame": 2505
+        },
+        {
+          "word": "someone",
+          "start": 83.5,
+          "end": 83.88,
+          "startFrame": 2505,
+          "endFrame": 2516
+        },
+        {
+          "word": "who",
+          "start": 83.88,
+          "end": 84.16,
+          "startFrame": 2516,
+          "endFrame": 2525
+        },
+        {
+          "word": "would",
+          "start": 84.16,
+          "end": 84.52,
+          "startFrame": 2525,
+          "endFrame": 2536
+        },
+        {
+          "word": "gladly",
+          "start": 84.52,
+          "end": 84.99,
+          "startFrame": 2536,
+          "endFrame": 2550
+        },
+        {
+          "word": "pay",
+          "start": 84.99,
+          "end": 85.23,
+          "startFrame": 2550,
+          "endFrame": 2557
+        },
+        {
+          "word": "$680",
+          "start": 85.23,
+          "end": 86.05,
+          "startFrame": 2557,
+          "endFrame": 2582
+        },
+        {
+          "word": "leaves",
+          "start": 86.05,
+          "end": 86.41,
+          "startFrame": 2582,
+          "endFrame": 2592
+        },
+        {
+          "word": "$540",
+          "start": 86.41,
+          "end": 87.64,
+          "startFrame": 2592,
+          "endFrame": 2629
+        },
+        {
+          "word": "on",
+          "start": 87.64,
+          "end": 87.75,
+          "startFrame": 2629,
+          "endFrame": 2633
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "act": 2,
+      "start": 87.75,
+      "end": 89.2,
+      "startFrame": 2633,
+      "endFrame": 2676,
+      "text": "the table that's dilution.",
+      "words": [
+        {
+          "word": "the",
+          "start": 87.75,
+          "end": 87.91,
+          "startFrame": 2633,
+          "endFrame": 2637
+        },
+        {
+          "word": "table",
+          "start": 87.91,
+          "end": 88.2,
+          "startFrame": 2637,
+          "endFrame": 2646
+        },
+        {
+          "word": "that's",
+          "start": 88.2,
+          "end": 88.54,
+          "startFrame": 2646,
+          "endFrame": 2656
+        },
+        {
+          "word": "dilution.",
+          "start": 88.54,
+          "end": 89.2,
+          "startFrame": 2656,
+          "endFrame": 2676
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "act": 2,
+      "start": 89.2,
+      "end": 92.68,
+      "startFrame": 2676,
+      "endFrame": 2780,
+      "text": "Here is how revenue management solves both problems at once.",
+      "words": [
+        {
+          "word": "Here",
+          "start": 89.2,
+          "end": 89.42,
+          "startFrame": 2676,
+          "endFrame": 2683
+        },
+        {
+          "word": "is",
+          "start": 89.42,
+          "end": 89.56,
+          "startFrame": 2683,
+          "endFrame": 2687
+        },
+        {
+          "word": "how",
+          "start": 89.56,
+          "end": 89.7,
+          "startFrame": 2687,
+          "endFrame": 2691
+        },
+        {
+          "word": "revenue",
+          "start": 89.7,
+          "end": 90.09,
+          "startFrame": 2691,
+          "endFrame": 2703
+        },
+        {
+          "word": "management",
+          "start": 90.09,
+          "end": 90.71,
+          "startFrame": 2703,
+          "endFrame": 2721
+        },
+        {
+          "word": "solves",
+          "start": 90.71,
+          "end": 91.08,
+          "startFrame": 2721,
+          "endFrame": 2732
+        },
+        {
+          "word": "both",
+          "start": 91.08,
+          "end": 91.37,
+          "startFrame": 2732,
+          "endFrame": 2741
+        },
+        {
+          "word": "problems",
+          "start": 91.37,
+          "end": 91.78,
+          "startFrame": 2741,
+          "endFrame": 2753
+        },
+        {
+          "word": "at",
+          "start": 91.78,
+          "end": 91.98,
+          "startFrame": 2753,
+          "endFrame": 2759
+        },
+        {
+          "word": "once.",
+          "start": 91.98,
+          "end": 92.68,
+          "startFrame": 2759,
+          "endFrame": 2780
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "act": 3,
+      "start": 92.68,
+      "end": 96.94,
+      "startFrame": 2780,
+      "endFrame": 2908,
+      "text": "Airlines don't price seats by row, they price seats by bucket, and they open the cheapest",
+      "words": [
+        {
+          "word": "Airlines",
+          "start": 92.68,
+          "end": 93.16,
+          "startFrame": 2780,
+          "endFrame": 2795
+        },
+        {
+          "word": "don't",
+          "start": 93.16,
+          "end": 93.44,
+          "startFrame": 2795,
+          "endFrame": 2803
+        },
+        {
+          "word": "price",
+          "start": 93.44,
+          "end": 93.73,
+          "startFrame": 2803,
+          "endFrame": 2812
+        },
+        {
+          "word": "seats",
+          "start": 93.73,
+          "end": 94.02,
+          "startFrame": 2812,
+          "endFrame": 2821
+        },
+        {
+          "word": "by",
+          "start": 94.02,
+          "end": 94.14,
+          "startFrame": 2821,
+          "endFrame": 2824
+        },
+        {
+          "word": "row,",
+          "start": 94.14,
+          "end": 94.36,
+          "startFrame": 2824,
+          "endFrame": 2831
+        },
+        {
+          "word": "they",
+          "start": 94.36,
+          "end": 94.62,
+          "startFrame": 2831,
+          "endFrame": 2839
+        },
+        {
+          "word": "price",
+          "start": 94.62,
+          "end": 94.94,
+          "startFrame": 2839,
+          "endFrame": 2848
+        },
+        {
+          "word": "seats",
+          "start": 94.94,
+          "end": 95.27,
+          "startFrame": 2848,
+          "endFrame": 2858
+        },
+        {
+          "word": "by",
+          "start": 95.27,
+          "end": 95.44,
+          "startFrame": 2858,
+          "endFrame": 2863
+        },
+        {
+          "word": "bucket,",
+          "start": 95.44,
+          "end": 95.84,
+          "startFrame": 2863,
+          "endFrame": 2875
+        },
+        {
+          "word": "and",
+          "start": 95.84,
+          "end": 95.99,
+          "startFrame": 2875,
+          "endFrame": 2880
+        },
+        {
+          "word": "they",
+          "start": 95.99,
+          "end": 96.21,
+          "startFrame": 2880,
+          "endFrame": 2886
+        },
+        {
+          "word": "open",
+          "start": 96.21,
+          "end": 96.41,
+          "startFrame": 2886,
+          "endFrame": 2892
+        },
+        {
+          "word": "the",
+          "start": 96.41,
+          "end": 96.54,
+          "startFrame": 2892,
+          "endFrame": 2896
+        },
+        {
+          "word": "cheapest",
+          "start": 96.54,
+          "end": 96.94,
+          "startFrame": 2896,
+          "endFrame": 2908
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "act": 3,
+      "start": 96.94,
+      "end": 101.92,
+      "startFrame": 2908,
+      "endFrame": 3058,
+      "text": "bucket first. Walk forward 90 days before departure on our same 180 seat flight.",
+      "words": [
+        {
+          "word": "bucket",
+          "start": 96.94,
+          "end": 97.26,
+          "startFrame": 2908,
+          "endFrame": 2918
+        },
+        {
+          "word": "first.",
+          "start": 97.26,
+          "end": 97.72,
+          "startFrame": 2918,
+          "endFrame": 2932
+        },
+        {
+          "word": "Walk",
+          "start": 97.72,
+          "end": 98.1,
+          "startFrame": 2932,
+          "endFrame": 2943
+        },
+        {
+          "word": "forward",
+          "start": 98.1,
+          "end": 98.4,
+          "startFrame": 2943,
+          "endFrame": 2952
+        },
+        {
+          "word": "90",
+          "start": 98.4,
+          "end": 98.77,
+          "startFrame": 2952,
+          "endFrame": 2963
+        },
+        {
+          "word": "days",
+          "start": 98.77,
+          "end": 99.05,
+          "startFrame": 2963,
+          "endFrame": 2972
+        },
+        {
+          "word": "before",
+          "start": 99.05,
+          "end": 99.36,
+          "startFrame": 2972,
+          "endFrame": 2981
+        },
+        {
+          "word": "departure",
+          "start": 99.36,
+          "end": 99.84,
+          "startFrame": 2981,
+          "endFrame": 2995
+        },
+        {
+          "word": "on",
+          "start": 99.84,
+          "end": 99.97,
+          "startFrame": 2995,
+          "endFrame": 2999
+        },
+        {
+          "word": "our",
+          "start": 99.97,
+          "end": 100.17,
+          "startFrame": 2999,
+          "endFrame": 3005
+        },
+        {
+          "word": "same",
+          "start": 100.17,
+          "end": 100.43,
+          "startFrame": 3005,
+          "endFrame": 3013
+        },
+        {
+          "word": "180",
+          "start": 100.43,
+          "end": 101.03,
+          "startFrame": 3013,
+          "endFrame": 3031
+        },
+        {
+          "word": "seat",
+          "start": 101.03,
+          "end": 101.29,
+          "startFrame": 3031,
+          "endFrame": 3039
+        },
+        {
+          "word": "flight.",
+          "start": 101.29,
+          "end": 101.92,
+          "startFrame": 3039,
+          "endFrame": 3058
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "act": 3,
+      "start": 101.92,
+      "end": 108.16,
+      "startFrame": 3058,
+      "endFrame": 3245,
+      "text": "90 to 45 days out, bucket queue opens with 45 promo seats at $140.",
+      "words": [
+        {
+          "word": "90",
+          "start": 101.92,
+          "end": 102.5,
+          "startFrame": 3058,
+          "endFrame": 3075
+        },
+        {
+          "word": "to",
+          "start": 102.5,
+          "end": 102.57,
+          "startFrame": 3075,
+          "endFrame": 3077
+        },
+        {
+          "word": "45",
+          "start": 102.57,
+          "end": 103.06,
+          "startFrame": 3077,
+          "endFrame": 3092
+        },
+        {
+          "word": "days",
+          "start": 103.06,
+          "end": 103.38,
+          "startFrame": 3092,
+          "endFrame": 3101
+        },
+        {
+          "word": "out,",
+          "start": 103.38,
+          "end": 103.82,
+          "startFrame": 3101,
+          "endFrame": 3115
+        },
+        {
+          "word": "bucket",
+          "start": 103.82,
+          "end": 104.19,
+          "startFrame": 3115,
+          "endFrame": 3126
+        },
+        {
+          "word": "queue",
+          "start": 104.19,
+          "end": 104.42,
+          "startFrame": 3126,
+          "endFrame": 3133
+        },
+        {
+          "word": "opens",
+          "start": 104.42,
+          "end": 104.72,
+          "startFrame": 3133,
+          "endFrame": 3142
+        },
+        {
+          "word": "with",
+          "start": 104.72,
+          "end": 105.11,
+          "startFrame": 3142,
+          "endFrame": 3153
+        },
+        {
+          "word": "45",
+          "start": 105.11,
+          "end": 105.69,
+          "startFrame": 3153,
+          "endFrame": 3171
+        },
+        {
+          "word": "promo",
+          "start": 105.69,
+          "end": 106.18,
+          "startFrame": 3171,
+          "endFrame": 3185
+        },
+        {
+          "word": "seats",
+          "start": 106.18,
+          "end": 106.78,
+          "startFrame": 3185,
+          "endFrame": 3203
+        },
+        {
+          "word": "at",
+          "start": 106.78,
+          "end": 106.86,
+          "startFrame": 3203,
+          "endFrame": 3206
+        },
+        {
+          "word": "$140.",
+          "start": 106.86,
+          "end": 108.16,
+          "startFrame": 3206,
+          "endFrame": 3245
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "act": 3,
+      "start": 108.16,
+      "end": 113.48,
+      "startFrame": 3245,
+      "endFrame": 3404,
+      "text": "Those bargains aren't trying to cover the whole plane, they knock $6,300 off that massive fixed",
+      "words": [
+        {
+          "word": "Those",
+          "start": 108.16,
+          "end": 108.4,
+          "startFrame": 3245,
+          "endFrame": 3252
+        },
+        {
+          "word": "bargains",
+          "start": 108.4,
+          "end": 108.78,
+          "startFrame": 3252,
+          "endFrame": 3263
+        },
+        {
+          "word": "aren't",
+          "start": 108.78,
+          "end": 109.11,
+          "startFrame": 3263,
+          "endFrame": 3273
+        },
+        {
+          "word": "trying",
+          "start": 109.11,
+          "end": 109.4,
+          "startFrame": 3273,
+          "endFrame": 3282
+        },
+        {
+          "word": "to",
+          "start": 109.4,
+          "end": 109.55,
+          "startFrame": 3282,
+          "endFrame": 3287
+        },
+        {
+          "word": "cover",
+          "start": 109.55,
+          "end": 109.76,
+          "startFrame": 3287,
+          "endFrame": 3293
+        },
+        {
+          "word": "the",
+          "start": 109.76,
+          "end": 109.92,
+          "startFrame": 3293,
+          "endFrame": 3298
+        },
+        {
+          "word": "whole",
+          "start": 109.92,
+          "end": 110.21,
+          "startFrame": 3298,
+          "endFrame": 3306
+        },
+        {
+          "word": "plane,",
+          "start": 110.21,
+          "end": 110.48,
+          "startFrame": 3306,
+          "endFrame": 3314
+        },
+        {
+          "word": "they",
+          "start": 110.48,
+          "end": 110.8,
+          "startFrame": 3314,
+          "endFrame": 3324
+        },
+        {
+          "word": "knock",
+          "start": 110.8,
+          "end": 111.12,
+          "startFrame": 3324,
+          "endFrame": 3334
+        },
+        {
+          "word": "$6,300",
+          "start": 111.12,
+          "end": 112.09,
+          "startFrame": 3334,
+          "endFrame": 3363
+        },
+        {
+          "word": "off",
+          "start": 112.09,
+          "end": 112.32,
+          "startFrame": 3363,
+          "endFrame": 3370
+        },
+        {
+          "word": "that",
+          "start": 112.32,
+          "end": 112.57,
+          "startFrame": 3370,
+          "endFrame": 3377
+        },
+        {
+          "word": "massive",
+          "start": 112.57,
+          "end": 113.04,
+          "startFrame": 3377,
+          "endFrame": 3391
+        },
+        {
+          "word": "fixed",
+          "start": 113.04,
+          "end": 113.48,
+          "startFrame": 3391,
+          "endFrame": 3404
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "act": 3,
+      "start": 113.48,
+      "end": 118.58,
+      "startFrame": 3404,
+      "endFrame": 3557,
+      "text": "bill. 45 days out, bucket queue shuts off not because the plane is full, but because",
+      "words": [
+        {
+          "word": "bill.",
+          "start": 113.48,
+          "end": 113.92,
+          "startFrame": 3404,
+          "endFrame": 3418
+        },
+        {
+          "word": "45",
+          "start": 113.92,
+          "end": 114.35,
+          "startFrame": 3418,
+          "endFrame": 3431
+        },
+        {
+          "word": "days",
+          "start": 114.35,
+          "end": 114.63,
+          "startFrame": 3431,
+          "endFrame": 3439
+        },
+        {
+          "word": "out,",
+          "start": 114.63,
+          "end": 115.33,
+          "startFrame": 3439,
+          "endFrame": 3460
+        },
+        {
+          "word": "bucket",
+          "start": 115.33,
+          "end": 115.41,
+          "startFrame": 3460,
+          "endFrame": 3462
+        },
+        {
+          "word": "queue",
+          "start": 115.41,
+          "end": 115.76,
+          "startFrame": 3462,
+          "endFrame": 3473
+        },
+        {
+          "word": "shuts",
+          "start": 115.76,
+          "end": 116.12,
+          "startFrame": 3473,
+          "endFrame": 3484
+        },
+        {
+          "word": "off",
+          "start": 116.12,
+          "end": 116.36,
+          "startFrame": 3484,
+          "endFrame": 3491
+        },
+        {
+          "word": "not",
+          "start": 116.36,
+          "end": 116.6,
+          "startFrame": 3491,
+          "endFrame": 3498
+        },
+        {
+          "word": "because",
+          "start": 116.6,
+          "end": 116.84,
+          "startFrame": 3498,
+          "endFrame": 3505
+        },
+        {
+          "word": "the",
+          "start": 116.84,
+          "end": 117.09,
+          "startFrame": 3505,
+          "endFrame": 3513
+        },
+        {
+          "word": "plane",
+          "start": 117.09,
+          "end": 117.51,
+          "startFrame": 3513,
+          "endFrame": 3525
+        },
+        {
+          "word": "is",
+          "start": 117.51,
+          "end": 118.04,
+          "startFrame": 3525,
+          "endFrame": 3541
+        },
+        {
+          "word": "full,",
+          "start": 118.04,
+          "end": 118.1,
+          "startFrame": 3541,
+          "endFrame": 3543
+        },
+        {
+          "word": "but",
+          "start": 118.04,
+          "end": 118.27,
+          "startFrame": 3541,
+          "endFrame": 3548
+        },
+        {
+          "word": "because",
+          "start": 118.27,
+          "end": 118.58,
+          "startFrame": 3548,
+          "endFrame": 3557
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "act": 3,
+      "start": 118.58,
+      "end": 120.52,
+      "startFrame": 3557,
+      "endFrame": 3616,
+      "text": "those 45 cheap tickets hit the cap.",
+      "words": [
+        {
+          "word": "those",
+          "start": 118.58,
+          "end": 118.85,
+          "startFrame": 3557,
+          "endFrame": 3566
+        },
+        {
+          "word": "45",
+          "start": 118.85,
+          "end": 119.18,
+          "startFrame": 3566,
+          "endFrame": 3575
+        },
+        {
+          "word": "cheap",
+          "start": 119.18,
+          "end": 119.53,
+          "startFrame": 3575,
+          "endFrame": 3586
+        },
+        {
+          "word": "tickets",
+          "start": 119.53,
+          "end": 119.86,
+          "startFrame": 3586,
+          "endFrame": 3596
+        },
+        {
+          "word": "hit",
+          "start": 119.86,
+          "end": 120,
+          "startFrame": 3596,
+          "endFrame": 3600
+        },
+        {
+          "word": "the",
+          "start": 120,
+          "end": 120.15,
+          "startFrame": 3600,
+          "endFrame": 3605
+        },
+        {
+          "word": "cap.",
+          "start": 120.15,
+          "end": 120.52,
+          "startFrame": 3605,
+          "endFrame": 3616
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "act": 3,
+      "start": 120.52,
+      "end": 125.32,
+      "startFrame": 3616,
+      "endFrame": 3760,
+      "text": "Next comes bucket K 50 seats at $175.",
+      "words": [
+        {
+          "word": "Next",
+          "start": 120.52,
+          "end": 120.95,
+          "startFrame": 3616,
+          "endFrame": 3629
+        },
+        {
+          "word": "comes",
+          "start": 120.95,
+          "end": 121.55,
+          "startFrame": 3629,
+          "endFrame": 3647
+        },
+        {
+          "word": "bucket",
+          "start": 121.55,
+          "end": 122.21,
+          "startFrame": 3647,
+          "endFrame": 3666
+        },
+        {
+          "word": "K",
+          "start": 122.21,
+          "end": 122.27,
+          "startFrame": 3666,
+          "endFrame": 3668
+        },
+        {
+          "word": "50",
+          "start": 122.25,
+          "end": 122.9,
+          "startFrame": 3668,
+          "endFrame": 3687
+        },
+        {
+          "word": "seats",
+          "start": 122.9,
+          "end": 123.44,
+          "startFrame": 3687,
+          "endFrame": 3703
+        },
+        {
+          "word": "at",
+          "start": 123.44,
+          "end": 123.66,
+          "startFrame": 3703,
+          "endFrame": 3710
+        },
+        {
+          "word": "$175.",
+          "start": 123.66,
+          "end": 125.32,
+          "startFrame": 3710,
+          "endFrame": 3760
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "act": 3,
+      "start": 125.32,
+      "end": 130.32,
+      "startFrame": 3760,
+      "endFrame": 3910,
+      "text": "Another $8,750 and still $17,350 in the red.",
+      "words": [
+        {
+          "word": "Another",
+          "start": 125.32,
+          "end": 126.14,
+          "startFrame": 3760,
+          "endFrame": 3784
+        },
+        {
+          "word": "$8,750",
+          "start": 126.14,
+          "end": 127.92,
+          "startFrame": 3784,
+          "endFrame": 3838
+        },
+        {
+          "word": "and",
+          "start": 127.92,
+          "end": 128.13,
+          "startFrame": 3838,
+          "endFrame": 3844
+        },
+        {
+          "word": "still",
+          "start": 128.13,
+          "end": 128.43,
+          "startFrame": 3844,
+          "endFrame": 3853
+        },
+        {
+          "word": "$17,350",
+          "start": 128.43,
+          "end": 129.57,
+          "startFrame": 3853,
+          "endFrame": 3887
+        },
+        {
+          "word": "in",
+          "start": 129.57,
+          "end": 129.7,
+          "startFrame": 3887,
+          "endFrame": 3891
+        },
+        {
+          "word": "the",
+          "start": 129.7,
+          "end": 129.99,
+          "startFrame": 3891,
+          "endFrame": 3900
+        },
+        {
+          "word": "red.",
+          "start": 129.99,
+          "end": 130.32,
+          "startFrame": 3900,
+          "endFrame": 3910
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "act": 3,
+      "start": 130.32,
+      "end": 136,
+      "startFrame": 3910,
+      "endFrame": 4080,
+      "text": "Three weeks out, bucket M opens 30 seats at $230.",
+      "words": [
+        {
+          "word": "Three",
+          "start": 130.32,
+          "end": 130.92,
+          "startFrame": 3910,
+          "endFrame": 3928
+        },
+        {
+          "word": "weeks",
+          "start": 130.92,
+          "end": 131.52,
+          "startFrame": 3928,
+          "endFrame": 3946
+        },
+        {
+          "word": "out,",
+          "start": 131.52,
+          "end": 132.41,
+          "startFrame": 3946,
+          "endFrame": 3972
+        },
+        {
+          "word": "bucket",
+          "start": 132.41,
+          "end": 132.84,
+          "startFrame": 3972,
+          "endFrame": 3985
+        },
+        {
+          "word": "M",
+          "start": 132.84,
+          "end": 132.96,
+          "startFrame": 3985,
+          "endFrame": 3989
+        },
+        {
+          "word": "opens",
+          "start": 132.96,
+          "end": 133.7,
+          "startFrame": 3989,
+          "endFrame": 4011
+        },
+        {
+          "word": "30",
+          "start": 133.7,
+          "end": 133.97,
+          "startFrame": 4011,
+          "endFrame": 4019
+        },
+        {
+          "word": "seats",
+          "start": 133.97,
+          "end": 134.28,
+          "startFrame": 4019,
+          "endFrame": 4028
+        },
+        {
+          "word": "at",
+          "start": 134.28,
+          "end": 134.56,
+          "startFrame": 4028,
+          "endFrame": 4037
+        },
+        {
+          "word": "$230.",
+          "start": 134.56,
+          "end": 136,
+          "startFrame": 4037,
+          "endFrame": 4080
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "act": 3,
+      "start": 136,
+      "end": 144.41,
+      "startFrame": 4080,
+      "endFrame": 4332,
+      "text": "That adds $6,900. 10 days out, we're at 125 passengers, almost 70% full, and the flight",
+      "words": [
+        {
+          "word": "That",
+          "start": 136,
+          "end": 136.44,
+          "startFrame": 4080,
+          "endFrame": 4093
+        },
+        {
+          "word": "adds",
+          "start": 136.44,
+          "end": 136.88,
+          "startFrame": 4093,
+          "endFrame": 4106
+        },
+        {
+          "word": "$6,900.",
+          "start": 136.88,
+          "end": 138.92,
+          "startFrame": 4106,
+          "endFrame": 4168
+        },
+        {
+          "word": "10",
+          "start": 138.92,
+          "end": 139.3,
+          "startFrame": 4168,
+          "endFrame": 4179
+        },
+        {
+          "word": "days",
+          "start": 139.3,
+          "end": 139.55,
+          "startFrame": 4179,
+          "endFrame": 4187
+        },
+        {
+          "word": "out,",
+          "start": 139.55,
+          "end": 139.89,
+          "startFrame": 4187,
+          "endFrame": 4197
+        },
+        {
+          "word": "we're",
+          "start": 139.89,
+          "end": 140.26,
+          "startFrame": 4197,
+          "endFrame": 4208
+        },
+        {
+          "word": "at",
+          "start": 140.26,
+          "end": 140.41,
+          "startFrame": 4208,
+          "endFrame": 4212
+        },
+        {
+          "word": "125",
+          "start": 140.41,
+          "end": 141.1,
+          "startFrame": 4212,
+          "endFrame": 4233
+        },
+        {
+          "word": "passengers,",
+          "start": 141.1,
+          "end": 141.88,
+          "startFrame": 4233,
+          "endFrame": 4256
+        },
+        {
+          "word": "almost",
+          "start": 141.88,
+          "end": 142.35,
+          "startFrame": 4256,
+          "endFrame": 4271
+        },
+        {
+          "word": "70%",
+          "start": 142.35,
+          "end": 142.89,
+          "startFrame": 4271,
+          "endFrame": 4287
+        },
+        {
+          "word": "full,",
+          "start": 142.89,
+          "end": 143.41,
+          "startFrame": 4287,
+          "endFrame": 4302
+        },
+        {
+          "word": "and",
+          "start": 143.41,
+          "end": 143.71,
+          "startFrame": 4302,
+          "endFrame": 4311
+        },
+        {
+          "word": "the",
+          "start": 143.71,
+          "end": 143.81,
+          "startFrame": 4311,
+          "endFrame": 4314
+        },
+        {
+          "word": "flight",
+          "start": 143.81,
+          "end": 144.41,
+          "startFrame": 4314,
+          "endFrame": 4332
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "act": 3,
+      "start": 144.41,
+      "end": 146.88,
+      "startFrame": 4332,
+      "endFrame": 4406,
+      "text": "is still $10,450 underwater.",
+      "words": [
+        {
+          "word": "is",
+          "start": 144.41,
+          "end": 144.47,
+          "startFrame": 4332,
+          "endFrame": 4334
+        },
+        {
+          "word": "still",
+          "start": 144.43,
+          "end": 144.82,
+          "startFrame": 4333,
+          "endFrame": 4345
+        },
+        {
+          "word": "$10,450",
+          "start": 144.82,
+          "end": 146.32,
+          "startFrame": 4345,
+          "endFrame": 4390
+        },
+        {
+          "word": "underwater.",
+          "start": 146.32,
+          "end": 146.88,
+          "startFrame": 4390,
+          "endFrame": 4406
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "act": 3,
+      "start": 146.88,
+      "end": 152,
+      "startFrame": 4406,
+      "endFrame": 4560,
+      "text": "Now bucket B unlocks 18 flexible seats at $360, $6,480 more.",
+      "words": [
+        {
+          "word": "Now",
+          "start": 146.88,
+          "end": 147.1,
+          "startFrame": 4406,
+          "endFrame": 4413
+        },
+        {
+          "word": "bucket",
+          "start": 147.1,
+          "end": 147.54,
+          "startFrame": 4413,
+          "endFrame": 4426
+        },
+        {
+          "word": "B",
+          "start": 147.54,
+          "end": 147.64,
+          "startFrame": 4426,
+          "endFrame": 4429
+        },
+        {
+          "word": "unlocks",
+          "start": 147.64,
+          "end": 148.17,
+          "startFrame": 4429,
+          "endFrame": 4445
+        },
+        {
+          "word": "18",
+          "start": 148.17,
+          "end": 148.57,
+          "startFrame": 4445,
+          "endFrame": 4457
+        },
+        {
+          "word": "flexible",
+          "start": 148.57,
+          "end": 149.16,
+          "startFrame": 4457,
+          "endFrame": 4475
+        },
+        {
+          "word": "seats",
+          "start": 149.16,
+          "end": 149.56,
+          "startFrame": 4475,
+          "endFrame": 4487
+        },
+        {
+          "word": "at",
+          "start": 149.56,
+          "end": 149.75,
+          "startFrame": 4487,
+          "endFrame": 4493
+        },
+        {
+          "word": "$360,",
+          "start": 149.75,
+          "end": 151.36,
+          "startFrame": 4493,
+          "endFrame": 4541
+        },
+        {
+          "word": "$6,480",
+          "start": 151.36,
+          "end": 151.77,
+          "startFrame": 4541,
+          "endFrame": 4553
+        },
+        {
+          "word": "more.",
+          "start": 151.77,
+          "end": 152,
+          "startFrame": 4553,
+          "endFrame": 4560
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "act": 3,
+      "start": 152,
+      "end": 155.92,
+      "startFrame": 4560,
+      "endFrame": 4678,
+      "text": "Look at the scoreboard three days before takeoff.",
+      "words": [
+        {
+          "word": "Look",
+          "start": 152,
+          "end": 152.35,
+          "startFrame": 4560,
+          "endFrame": 4571
+        },
+        {
+          "word": "at",
+          "start": 152.35,
+          "end": 152.52,
+          "startFrame": 4571,
+          "endFrame": 4576
+        },
+        {
+          "word": "the",
+          "start": 152.52,
+          "end": 152.78,
+          "startFrame": 4576,
+          "endFrame": 4583
+        },
+        {
+          "word": "scoreboard",
+          "start": 152.78,
+          "end": 153.67,
+          "startFrame": 4583,
+          "endFrame": 4610
+        },
+        {
+          "word": "three",
+          "start": 153.67,
+          "end": 154.11,
+          "startFrame": 4610,
+          "endFrame": 4623
+        },
+        {
+          "word": "days",
+          "start": 154.11,
+          "end": 154.46,
+          "startFrame": 4623,
+          "endFrame": 4634
+        },
+        {
+          "word": "before",
+          "start": 154.46,
+          "end": 154.99,
+          "startFrame": 4634,
+          "endFrame": 4650
+        },
+        {
+          "word": "takeoff.",
+          "start": 154.99,
+          "end": 155.92,
+          "startFrame": 4650,
+          "endFrame": 4678
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "act": 3,
+      "start": 155.92,
+      "end": 158.96,
+      "startFrame": 4678,
+      "endFrame": 4769,
+      "text": "143 people have already bought tickets.",
+      "words": [
+        {
+          "word": "143",
+          "start": 155.92,
+          "end": 156.57,
+          "startFrame": 4678,
+          "endFrame": 4697
+        },
+        {
+          "word": "people",
+          "start": 156.57,
+          "end": 157.09,
+          "startFrame": 4697,
+          "endFrame": 4713
+        },
+        {
+          "word": "have",
+          "start": 157.09,
+          "end": 157.28,
+          "startFrame": 4713,
+          "endFrame": 4718
+        },
+        {
+          "word": "already",
+          "start": 157.28,
+          "end": 157.78,
+          "startFrame": 4718,
+          "endFrame": 4733
+        },
+        {
+          "word": "bought",
+          "start": 157.78,
+          "end": 158.2,
+          "startFrame": 4733,
+          "endFrame": 4746
+        },
+        {
+          "word": "tickets.",
+          "start": 158.2,
+          "end": 158.96,
+          "startFrame": 4746,
+          "endFrame": 4769
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "act": 3,
+      "start": 158.96,
+      "end": 160.72,
+      "startFrame": 4769,
+      "endFrame": 4822,
+      "text": "The cabin looks packed.",
+      "words": [
+        {
+          "word": "The",
+          "start": 158.96,
+          "end": 159.2,
+          "startFrame": 4769,
+          "endFrame": 4776
+        },
+        {
+          "word": "cabin",
+          "start": 159.2,
+          "end": 159.65,
+          "startFrame": 4776,
+          "endFrame": 4790
+        },
+        {
+          "word": "looks",
+          "start": 159.65,
+          "end": 159.96,
+          "startFrame": 4790,
+          "endFrame": 4799
+        },
+        {
+          "word": "packed.",
+          "start": 159.96,
+          "end": 160.72,
+          "startFrame": 4799,
+          "endFrame": 4822
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "act": 3,
+      "start": 160.72,
+      "end": 164.48,
+      "startFrame": 4822,
+      "endFrame": 4934,
+      "text": "Yet the flight is still $3,970 in the red.",
+      "words": [
+        {
+          "word": "Yet",
+          "start": 160.72,
+          "end": 160.97,
+          "startFrame": 4822,
+          "endFrame": 4829
+        },
+        {
+          "word": "the",
+          "start": 160.97,
+          "end": 161.22,
+          "startFrame": 4829,
+          "endFrame": 4837
+        },
+        {
+          "word": "flight",
+          "start": 161.22,
+          "end": 161.72,
+          "startFrame": 4837,
+          "endFrame": 4852
+        },
+        {
+          "word": "is",
+          "start": 161.72,
+          "end": 161.89,
+          "startFrame": 4852,
+          "endFrame": 4857
+        },
+        {
+          "word": "still",
+          "start": 161.89,
+          "end": 162.29,
+          "startFrame": 4857,
+          "endFrame": 4869
+        },
+        {
+          "word": "$3,970",
+          "start": 162.29,
+          "end": 163.53,
+          "startFrame": 4869,
+          "endFrame": 4906
+        },
+        {
+          "word": "in",
+          "start": 163.53,
+          "end": 163.69,
+          "startFrame": 4906,
+          "endFrame": 4911
+        },
+        {
+          "word": "the",
+          "start": 163.69,
+          "end": 163.94,
+          "startFrame": 4911,
+          "endFrame": 4918
+        },
+        {
+          "word": "red.",
+          "start": 163.94,
+          "end": 164.48,
+          "startFrame": 4918,
+          "endFrame": 4934
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "act": 3,
+      "start": 164.48,
+      "end": 169.44,
+      "startFrame": 4934,
+      "endFrame": 5083,
+      "text": "Then the final 10 buyers click book, bucket Y, $680 each.",
+      "words": [
+        {
+          "word": "Then",
+          "start": 164.48,
+          "end": 164.75,
+          "startFrame": 4934,
+          "endFrame": 4943
+        },
+        {
+          "word": "the",
+          "start": 164.75,
+          "end": 164.95,
+          "startFrame": 4943,
+          "endFrame": 4949
+        },
+        {
+          "word": "final",
+          "start": 164.95,
+          "end": 165.28,
+          "startFrame": 4949,
+          "endFrame": 4958
+        },
+        {
+          "word": "10",
+          "start": 165.28,
+          "end": 165.68,
+          "startFrame": 4958,
+          "endFrame": 4970
+        },
+        {
+          "word": "buyers",
+          "start": 165.68,
+          "end": 166.14,
+          "startFrame": 4970,
+          "endFrame": 4984
+        },
+        {
+          "word": "click",
+          "start": 166.14,
+          "end": 166.72,
+          "startFrame": 4984,
+          "endFrame": 5002
+        },
+        {
+          "word": "book,",
+          "start": 166.72,
+          "end": 166.78,
+          "startFrame": 5002,
+          "endFrame": 5003
+        },
+        {
+          "word": "bucket",
+          "start": 166.76,
+          "end": 167.55,
+          "startFrame": 5003,
+          "endFrame": 5027
+        },
+        {
+          "word": "Y,",
+          "start": 167.55,
+          "end": 167.77,
+          "startFrame": 5027,
+          "endFrame": 5033
+        },
+        {
+          "word": "$680",
+          "start": 167.77,
+          "end": 168.67,
+          "startFrame": 5033,
+          "endFrame": 5060
+        },
+        {
+          "word": "each.",
+          "start": 168.67,
+          "end": 169.44,
+          "startFrame": 5060,
+          "endFrame": 5083
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "act": 3,
+      "start": 169.47,
+      "end": 173.4,
+      "startFrame": 5084,
+      "endFrame": 5202,
+      "text": "Five seats in seat, $148, still $570 short.",
+      "words": [
+        {
+          "word": "Five",
+          "start": 169.47,
+          "end": 169.72,
+          "startFrame": 5084,
+          "endFrame": 5092
+        },
+        {
+          "word": "seats",
+          "start": 169.72,
+          "end": 170.07,
+          "startFrame": 5092,
+          "endFrame": 5102
+        },
+        {
+          "word": "in",
+          "start": 170.07,
+          "end": 170.21,
+          "startFrame": 5102,
+          "endFrame": 5106
+        },
+        {
+          "word": "seat,",
+          "start": 170.21,
+          "end": 170.63,
+          "startFrame": 5106,
+          "endFrame": 5119
+        },
+        {
+          "word": "$148,",
+          "start": 170.63,
+          "end": 171.48,
+          "startFrame": 5119,
+          "endFrame": 5144
+        },
+        {
+          "word": "still",
+          "start": 171.48,
+          "end": 171.92,
+          "startFrame": 5144,
+          "endFrame": 5158
+        },
+        {
+          "word": "$570",
+          "start": 171.92,
+          "end": 172.72,
+          "startFrame": 5158,
+          "endFrame": 5182
+        },
+        {
+          "word": "short.",
+          "start": 172.72,
+          "end": 173.4,
+          "startFrame": 5182,
+          "endFrame": 5202
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "act": 3,
+      "start": 173.4,
+      "end": 180.04,
+      "startFrame": 5202,
+      "endFrame": 5401,
+      "text": "Seat number 149, the sixth last minute buyer, finally flips this flight green by $110.",
+      "words": [
+        {
+          "word": "Seat",
+          "start": 173.4,
+          "end": 173.79,
+          "startFrame": 5202,
+          "endFrame": 5214
+        },
+        {
+          "word": "number",
+          "start": 173.79,
+          "end": 174.38,
+          "startFrame": 5214,
+          "endFrame": 5231
+        },
+        {
+          "word": "149,",
+          "start": 174.38,
+          "end": 175.48,
+          "startFrame": 5231,
+          "endFrame": 5264
+        },
+        {
+          "word": "the",
+          "start": 175.48,
+          "end": 175.68,
+          "startFrame": 5264,
+          "endFrame": 5270
+        },
+        {
+          "word": "sixth",
+          "start": 175.68,
+          "end": 176.01,
+          "startFrame": 5270,
+          "endFrame": 5280
+        },
+        {
+          "word": "last",
+          "start": 176.01,
+          "end": 176.28,
+          "startFrame": 5280,
+          "endFrame": 5288
+        },
+        {
+          "word": "minute",
+          "start": 176.28,
+          "end": 176.67,
+          "startFrame": 5288,
+          "endFrame": 5300
+        },
+        {
+          "word": "buyer,",
+          "start": 176.67,
+          "end": 177.04,
+          "startFrame": 5300,
+          "endFrame": 5311
+        },
+        {
+          "word": "finally",
+          "start": 177.04,
+          "end": 177.53,
+          "startFrame": 5311,
+          "endFrame": 5326
+        },
+        {
+          "word": "flips",
+          "start": 177.53,
+          "end": 177.97,
+          "startFrame": 5326,
+          "endFrame": 5339
+        },
+        {
+          "word": "this",
+          "start": 177.97,
+          "end": 178.21,
+          "startFrame": 5339,
+          "endFrame": 5346
+        },
+        {
+          "word": "flight",
+          "start": 178.21,
+          "end": 178.58,
+          "startFrame": 5346,
+          "endFrame": 5357
+        },
+        {
+          "word": "green",
+          "start": 178.58,
+          "end": 178.93,
+          "startFrame": 5357,
+          "endFrame": 5368
+        },
+        {
+          "word": "by",
+          "start": 178.93,
+          "end": 179.07,
+          "startFrame": 5368,
+          "endFrame": 5372
+        },
+        {
+          "word": "$110.",
+          "start": 179.07,
+          "end": 180.04,
+          "startFrame": 5372,
+          "endFrame": 5401
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "act": 3,
+      "start": 180.04,
+      "end": 186.56,
+      "startFrame": 5401,
+      "endFrame": 5597,
+      "text": "When the door closes with 27 empty seats, total revenue is $35,230.",
+      "words": [
+        {
+          "word": "When",
+          "start": 180.04,
+          "end": 180.33,
+          "startFrame": 5401,
+          "endFrame": 5410
+        },
+        {
+          "word": "the",
+          "start": 180.33,
+          "end": 180.64,
+          "startFrame": 5410,
+          "endFrame": 5419
+        },
+        {
+          "word": "door",
+          "start": 180.64,
+          "end": 180.84,
+          "startFrame": 5419,
+          "endFrame": 5425
+        },
+        {
+          "word": "closes",
+          "start": 180.84,
+          "end": 181.28,
+          "startFrame": 5425,
+          "endFrame": 5438
+        },
+        {
+          "word": "with",
+          "start": 181.28,
+          "end": 181.57,
+          "startFrame": 5438,
+          "endFrame": 5447
+        },
+        {
+          "word": "27",
+          "start": 181.57,
+          "end": 182.01,
+          "startFrame": 5447,
+          "endFrame": 5460
+        },
+        {
+          "word": "empty",
+          "start": 182.01,
+          "end": 182.38,
+          "startFrame": 5460,
+          "endFrame": 5471
+        },
+        {
+          "word": "seats,",
+          "start": 182.38,
+          "end": 182.8,
+          "startFrame": 5471,
+          "endFrame": 5484
+        },
+        {
+          "word": "total",
+          "start": 182.8,
+          "end": 183.33,
+          "startFrame": 5484,
+          "endFrame": 5500
+        },
+        {
+          "word": "revenue",
+          "start": 183.33,
+          "end": 184.18,
+          "startFrame": 5500,
+          "endFrame": 5525
+        },
+        {
+          "word": "is",
+          "start": 184.18,
+          "end": 184.29,
+          "startFrame": 5525,
+          "endFrame": 5529
+        },
+        {
+          "word": "$35,230.",
+          "start": 184.29,
+          "end": 186.56,
+          "startFrame": 5529,
+          "endFrame": 5597
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "act": 3,
+      "start": 186.56,
+      "end": 194.52,
+      "startFrame": 5597,
+      "endFrame": 5836,
+      "text": "Subtract the $32,400 cost, and this flight clears $2830, about an 8% operating margin.",
+      "words": [
+        {
+          "word": "Subtract",
+          "start": 186.56,
+          "end": 187.3,
+          "startFrame": 5597,
+          "endFrame": 5619
+        },
+        {
+          "word": "the",
+          "start": 187.3,
+          "end": 187.58,
+          "startFrame": 5619,
+          "endFrame": 5627
+        },
+        {
+          "word": "$32,400",
+          "start": 187.58,
+          "end": 189.2,
+          "startFrame": 5627,
+          "endFrame": 5676
+        },
+        {
+          "word": "cost,",
+          "start": 189.2,
+          "end": 189.64,
+          "startFrame": 5676,
+          "endFrame": 5689
+        },
+        {
+          "word": "and",
+          "start": 189.64,
+          "end": 190.01,
+          "startFrame": 5689,
+          "endFrame": 5700
+        },
+        {
+          "word": "this",
+          "start": 190.01,
+          "end": 190.29,
+          "startFrame": 5700,
+          "endFrame": 5709
+        },
+        {
+          "word": "flight",
+          "start": 190.29,
+          "end": 190.81,
+          "startFrame": 5709,
+          "endFrame": 5724
+        },
+        {
+          "word": "clears",
+          "start": 190.81,
+          "end": 191.25,
+          "startFrame": 5724,
+          "endFrame": 5738
+        },
+        {
+          "word": "$2830,",
+          "start": 191.25,
+          "end": 192.4,
+          "startFrame": 5738,
+          "endFrame": 5772
+        },
+        {
+          "word": "about",
+          "start": 192.4,
+          "end": 192.76,
+          "startFrame": 5772,
+          "endFrame": 5783
+        },
+        {
+          "word": "an",
+          "start": 192.76,
+          "end": 192.94,
+          "startFrame": 5783,
+          "endFrame": 5788
+        },
+        {
+          "word": "8%",
+          "start": 192.94,
+          "end": 193.18,
+          "startFrame": 5788,
+          "endFrame": 5795
+        },
+        {
+          "word": "operating",
+          "start": 193.18,
+          "end": 193.83,
+          "startFrame": 5795,
+          "endFrame": 5815
+        },
+        {
+          "word": "margin.",
+          "start": 193.83,
+          "end": 194.52,
+          "startFrame": 5815,
+          "endFrame": 5836
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "act": 3,
+      "start": 194.52,
+      "end": 198.04,
+      "startFrame": 5836,
+      "endFrame": 5941,
+      "text": "Now look at one ridiculous side-by-side comparison.",
+      "words": [
+        {
+          "word": "Now",
+          "start": 194.52,
+          "end": 194.74,
+          "startFrame": 5836,
+          "endFrame": 5842
+        },
+        {
+          "word": "look",
+          "start": 194.74,
+          "end": 195.03,
+          "startFrame": 5842,
+          "endFrame": 5851
+        },
+        {
+          "word": "at",
+          "start": 195.03,
+          "end": 195.18,
+          "startFrame": 5851,
+          "endFrame": 5855
+        },
+        {
+          "word": "one",
+          "start": 195.18,
+          "end": 195.4,
+          "startFrame": 5855,
+          "endFrame": 5862
+        },
+        {
+          "word": "ridiculous",
+          "start": 195.4,
+          "end": 196.14,
+          "startFrame": 5862,
+          "endFrame": 5884
+        },
+        {
+          "word": "side-by-side",
+          "start": 196.14,
+          "end": 197,
+          "startFrame": 5884,
+          "endFrame": 5910
+        },
+        {
+          "word": "comparison.",
+          "start": 197,
+          "end": 198.04,
+          "startFrame": 5910,
+          "endFrame": 5941
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "act": 3,
+      "start": 198.11,
+      "end": 202.16,
+      "startFrame": 5943,
+      "endFrame": 6065,
+      "text": "45 early bird passengers paid $140 each combined.",
+      "words": [
+        {
+          "word": "45",
+          "start": 198.11,
+          "end": 198.52,
+          "startFrame": 5943,
+          "endFrame": 5956
+        },
+        {
+          "word": "early",
+          "start": 198.52,
+          "end": 198.92,
+          "startFrame": 5956,
+          "endFrame": 5968
+        },
+        {
+          "word": "bird",
+          "start": 198.92,
+          "end": 199.24,
+          "startFrame": 5968,
+          "endFrame": 5977
+        },
+        {
+          "word": "passengers",
+          "start": 199.24,
+          "end": 200.04,
+          "startFrame": 5977,
+          "endFrame": 6001
+        },
+        {
+          "word": "paid",
+          "start": 200.04,
+          "end": 200.36,
+          "startFrame": 6001,
+          "endFrame": 6011
+        },
+        {
+          "word": "$140",
+          "start": 200.36,
+          "end": 201.16,
+          "startFrame": 6011,
+          "endFrame": 6035
+        },
+        {
+          "word": "each",
+          "start": 201.16,
+          "end": 201.48,
+          "startFrame": 6035,
+          "endFrame": 6044
+        },
+        {
+          "word": "combined.",
+          "start": 201.48,
+          "end": 202.16,
+          "startFrame": 6044,
+          "endFrame": 6065
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "act": 3,
+      "start": 202.16,
+      "end": 204.48,
+      "startFrame": 6065,
+      "endFrame": 6134,
+      "text": "They brought in $6,300.",
+      "words": [
+        {
+          "word": "They",
+          "start": 202.16,
+          "end": 202.45,
+          "startFrame": 6065,
+          "endFrame": 6074
+        },
+        {
+          "word": "brought",
+          "start": 202.45,
+          "end": 202.97,
+          "startFrame": 6074,
+          "endFrame": 6089
+        },
+        {
+          "word": "in",
+          "start": 202.97,
+          "end": 203.12,
+          "startFrame": 6089,
+          "endFrame": 6094
+        },
+        {
+          "word": "$6,300.",
+          "start": 203.12,
+          "end": 204.48,
+          "startFrame": 6094,
+          "endFrame": 6134
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "act": 3,
+      "start": 204.48,
+      "end": 208.68,
+      "startFrame": 6134,
+      "endFrame": 6260,
+      "text": "Just 10 last minute passengers paid $680 each combined.",
+      "words": [
+        {
+          "word": "Just",
+          "start": 204.48,
+          "end": 204.85,
+          "startFrame": 6134,
+          "endFrame": 6146
+        },
+        {
+          "word": "10",
+          "start": 204.85,
+          "end": 205.01,
+          "startFrame": 6146,
+          "endFrame": 6150
+        },
+        {
+          "word": "last",
+          "start": 205.01,
+          "end": 205.23,
+          "startFrame": 6150,
+          "endFrame": 6157
+        },
+        {
+          "word": "minute",
+          "start": 205.23,
+          "end": 205.56,
+          "startFrame": 6157,
+          "endFrame": 6167
+        },
+        {
+          "word": "passengers",
+          "start": 205.56,
+          "end": 206.14,
+          "startFrame": 6167,
+          "endFrame": 6184
+        },
+        {
+          "word": "paid",
+          "start": 206.14,
+          "end": 206.38,
+          "startFrame": 6184,
+          "endFrame": 6191
+        },
+        {
+          "word": "$680",
+          "start": 206.38,
+          "end": 207.41,
+          "startFrame": 6191,
+          "endFrame": 6222
+        },
+        {
+          "word": "each",
+          "start": 207.41,
+          "end": 207.85,
+          "startFrame": 6222,
+          "endFrame": 6236
+        },
+        {
+          "word": "combined.",
+          "start": 207.85,
+          "end": 208.68,
+          "startFrame": 6236,
+          "endFrame": 6260
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "act": 3,
+      "start": 208.68,
+      "end": 211.52,
+      "startFrame": 6260,
+      "endFrame": 6346,
+      "text": "They brought in $6,800.",
+      "words": [
+        {
+          "word": "They",
+          "start": 208.68,
+          "end": 209.04,
+          "startFrame": 6260,
+          "endFrame": 6271
+        },
+        {
+          "word": "brought",
+          "start": 209.04,
+          "end": 209.68,
+          "startFrame": 6271,
+          "endFrame": 6290
+        },
+        {
+          "word": "in",
+          "start": 209.68,
+          "end": 209.89,
+          "startFrame": 6290,
+          "endFrame": 6297
+        },
+        {
+          "word": "$6,800.",
+          "start": 209.89,
+          "end": 211.52,
+          "startFrame": 6297,
+          "endFrame": 6346
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "act": 4,
+      "start": 211.52,
+      "end": 214.4,
+      "startFrame": 6346,
+      "endFrame": 6432,
+      "text": "$500 more from 35 fewer people.",
+      "words": [
+        {
+          "word": "$500",
+          "start": 211.52,
+          "end": 212.27,
+          "startFrame": 6346,
+          "endFrame": 6368
+        },
+        {
+          "word": "more",
+          "start": 212.27,
+          "end": 212.57,
+          "startFrame": 6368,
+          "endFrame": 6377
+        },
+        {
+          "word": "from",
+          "start": 212.57,
+          "end": 212.87,
+          "startFrame": 6377,
+          "endFrame": 6386
+        },
+        {
+          "word": "35",
+          "start": 212.87,
+          "end": 213.32,
+          "startFrame": 6386,
+          "endFrame": 6400
+        },
+        {
+          "word": "fewer",
+          "start": 213.32,
+          "end": 213.69,
+          "startFrame": 6400,
+          "endFrame": 6411
+        },
+        {
+          "word": "people.",
+          "start": 213.69,
+          "end": 214.4,
+          "startFrame": 6411,
+          "endFrame": 6432
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "act": 4,
+      "start": 214.4,
+      "end": 220,
+      "startFrame": 6432,
+      "endFrame": 6600,
+      "text": "So seat 14A isn't cheap out of kindness, and seat 14B isn't random greed.",
+      "words": [
+        {
+          "word": "So",
+          "start": 214.4,
+          "end": 214.55,
+          "startFrame": 6432,
+          "endFrame": 6437
+        },
+        {
+          "word": "seat",
+          "start": 214.55,
+          "end": 214.89,
+          "startFrame": 6437,
+          "endFrame": 6447
+        },
+        {
+          "word": "14A",
+          "start": 214.89,
+          "end": 215.37,
+          "startFrame": 6447,
+          "endFrame": 6461
+        },
+        {
+          "word": "isn't",
+          "start": 215.37,
+          "end": 215.78,
+          "startFrame": 6461,
+          "endFrame": 6473
+        },
+        {
+          "word": "cheap",
+          "start": 215.78,
+          "end": 216.13,
+          "startFrame": 6473,
+          "endFrame": 6484
+        },
+        {
+          "word": "out",
+          "start": 216.13,
+          "end": 216.36,
+          "startFrame": 6484,
+          "endFrame": 6491
+        },
+        {
+          "word": "of",
+          "start": 216.36,
+          "end": 216.51,
+          "startFrame": 6491,
+          "endFrame": 6495
+        },
+        {
+          "word": "kindness,",
+          "start": 216.51,
+          "end": 217.16,
+          "startFrame": 6495,
+          "endFrame": 6515
+        },
+        {
+          "word": "and",
+          "start": 217.16,
+          "end": 217.41,
+          "startFrame": 6515,
+          "endFrame": 6522
+        },
+        {
+          "word": "seat",
+          "start": 217.41,
+          "end": 217.85,
+          "startFrame": 6522,
+          "endFrame": 6536
+        },
+        {
+          "word": "14B",
+          "start": 217.85,
+          "end": 218.34,
+          "startFrame": 6536,
+          "endFrame": 6550
+        },
+        {
+          "word": "isn't",
+          "start": 218.34,
+          "end": 218.76,
+          "startFrame": 6550,
+          "endFrame": 6563
+        },
+        {
+          "word": "random",
+          "start": 218.76,
+          "end": 219.7,
+          "startFrame": 6563,
+          "endFrame": 6591
+        },
+        {
+          "word": "greed.",
+          "start": 219.7,
+          "end": 220,
+          "startFrame": 6591,
+          "endFrame": 6600
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "act": 4,
+      "start": 220,
+      "end": 222.88,
+      "startFrame": 6600,
+      "endFrame": 6686,
+      "text": "Early planners lock in the base so the plane can fly.",
+      "words": [
+        {
+          "word": "Early",
+          "start": 220,
+          "end": 220.35,
+          "startFrame": 6600,
+          "endFrame": 6611
+        },
+        {
+          "word": "planners",
+          "start": 220.35,
+          "end": 220.75,
+          "startFrame": 6611,
+          "endFrame": 6623
+        },
+        {
+          "word": "lock",
+          "start": 220.75,
+          "end": 220.98,
+          "startFrame": 6623,
+          "endFrame": 6629
+        },
+        {
+          "word": "in",
+          "start": 220.98,
+          "end": 221.09,
+          "startFrame": 6629,
+          "endFrame": 6633
+        },
+        {
+          "word": "the",
+          "start": 221.09,
+          "end": 221.26,
+          "startFrame": 6633,
+          "endFrame": 6638
+        },
+        {
+          "word": "base",
+          "start": 221.26,
+          "end": 221.52,
+          "startFrame": 6638,
+          "endFrame": 6646
+        },
+        {
+          "word": "so",
+          "start": 221.52,
+          "end": 221.79,
+          "startFrame": 6646,
+          "endFrame": 6654
+        },
+        {
+          "word": "the",
+          "start": 221.79,
+          "end": 221.87,
+          "startFrame": 6654,
+          "endFrame": 6656
+        },
+        {
+          "word": "plane",
+          "start": 221.87,
+          "end": 222.26,
+          "startFrame": 6656,
+          "endFrame": 6668
+        },
+        {
+          "word": "can",
+          "start": 222.26,
+          "end": 222.43,
+          "startFrame": 6668,
+          "endFrame": 6673
+        },
+        {
+          "word": "fly.",
+          "start": 222.43,
+          "end": 222.88,
+          "startFrame": 6673,
+          "endFrame": 6686
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "act": 4,
+      "start": 222.88,
+      "end": 226.68,
+      "startFrame": 6686,
+      "endFrame": 6800,
+      "text": "Urgent travelers absorb the empty seat risk and push the flight into profit.",
+      "words": [
+        {
+          "word": "Urgent",
+          "start": 222.88,
+          "end": 223.27,
+          "startFrame": 6686,
+          "endFrame": 6698
+        },
+        {
+          "word": "travelers",
+          "start": 223.27,
+          "end": 223.79,
+          "startFrame": 6698,
+          "endFrame": 6714
+        },
+        {
+          "word": "absorb",
+          "start": 223.79,
+          "end": 224.15,
+          "startFrame": 6714,
+          "endFrame": 6725
+        },
+        {
+          "word": "the",
+          "start": 224.15,
+          "end": 224.33,
+          "startFrame": 6725,
+          "endFrame": 6730
+        },
+        {
+          "word": "empty",
+          "start": 224.33,
+          "end": 224.63,
+          "startFrame": 6730,
+          "endFrame": 6739
+        },
+        {
+          "word": "seat",
+          "start": 224.63,
+          "end": 224.87,
+          "startFrame": 6739,
+          "endFrame": 6746
+        },
+        {
+          "word": "risk",
+          "start": 224.87,
+          "end": 225.16,
+          "startFrame": 6746,
+          "endFrame": 6755
+        },
+        {
+          "word": "and",
+          "start": 225.16,
+          "end": 225.34,
+          "startFrame": 6755,
+          "endFrame": 6760
+        },
+        {
+          "word": "push",
+          "start": 225.34,
+          "end": 225.56,
+          "startFrame": 6760,
+          "endFrame": 6767
+        },
+        {
+          "word": "the",
+          "start": 225.56,
+          "end": 225.73,
+          "startFrame": 6767,
+          "endFrame": 6772
+        },
+        {
+          "word": "flight",
+          "start": 225.73,
+          "end": 226.14,
+          "startFrame": 6772,
+          "endFrame": 6784
+        },
+        {
+          "word": "into",
+          "start": 226.14,
+          "end": 226.35,
+          "startFrame": 6784,
+          "endFrame": 6791
+        },
+        {
+          "word": "profit.",
+          "start": 226.35,
+          "end": 226.68,
+          "startFrame": 6791,
+          "endFrame": 6800
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "act": 4,
+      "start": 226.68,
+      "end": 228.6,
+      "startFrame": 6800,
+      "endFrame": 6858,
+      "text": "Which leaves one bigger question.",
+      "words": [
+        {
+          "word": "Which",
+          "start": 226.68,
+          "end": 226.98,
+          "startFrame": 6800,
+          "endFrame": 6809
+        },
+        {
+          "word": "leaves",
+          "start": 226.98,
+          "end": 227.35,
+          "startFrame": 6809,
+          "endFrame": 6821
+        },
+        {
+          "word": "one",
+          "start": 227.35,
+          "end": 227.53,
+          "startFrame": 6821,
+          "endFrame": 6826
+        },
+        {
+          "word": "bigger",
+          "start": 227.53,
+          "end": 227.9,
+          "startFrame": 6826,
+          "endFrame": 6837
+        },
+        {
+          "word": "question.",
+          "start": 227.9,
+          "end": 228.6,
+          "startFrame": 6837,
+          "endFrame": 6858
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "act": 4,
+      "start": 228.6,
+      "end": 234.12,
+      "startFrame": 6858,
+      "endFrame": 7024,
+      "text": "Airlines aren't the only business charging totally different invisible prices for the exact same thing.",
+      "words": [
+        {
+          "word": "Airlines",
+          "start": 228.6,
+          "end": 228.99,
+          "startFrame": 6858,
+          "endFrame": 6870
+        },
+        {
+          "word": "aren't",
+          "start": 228.99,
+          "end": 229.3,
+          "startFrame": 6870,
+          "endFrame": 6879
+        },
+        {
+          "word": "the",
+          "start": 229.3,
+          "end": 229.45,
+          "startFrame": 6879,
+          "endFrame": 6884
+        },
+        {
+          "word": "only",
+          "start": 229.45,
+          "end": 229.65,
+          "startFrame": 6884,
+          "endFrame": 6890
+        },
+        {
+          "word": "business",
+          "start": 229.65,
+          "end": 230.07,
+          "startFrame": 6890,
+          "endFrame": 6902
+        },
+        {
+          "word": "charging",
+          "start": 230.07,
+          "end": 230.52,
+          "startFrame": 6902,
+          "endFrame": 6916
+        },
+        {
+          "word": "totally",
+          "start": 230.52,
+          "end": 230.94,
+          "startFrame": 6916,
+          "endFrame": 6928
+        },
+        {
+          "word": "different",
+          "start": 230.94,
+          "end": 231.39,
+          "startFrame": 6928,
+          "endFrame": 6942
+        },
+        {
+          "word": "invisible",
+          "start": 231.39,
+          "end": 231.88,
+          "startFrame": 6942,
+          "endFrame": 6956
+        },
+        {
+          "word": "prices",
+          "start": 231.88,
+          "end": 232.24,
+          "startFrame": 6956,
+          "endFrame": 6967
+        },
+        {
+          "word": "for",
+          "start": 232.24,
+          "end": 232.48,
+          "startFrame": 6967,
+          "endFrame": 6974
+        },
+        {
+          "word": "the",
+          "start": 232.48,
+          "end": 232.72,
+          "startFrame": 6974,
+          "endFrame": 6982
+        },
+        {
+          "word": "exact",
+          "start": 232.72,
+          "end": 233.17,
+          "startFrame": 6982,
+          "endFrame": 6995
+        },
+        {
+          "word": "same",
+          "start": 233.17,
+          "end": 233.84,
+          "startFrame": 6995,
+          "endFrame": 7015
+        },
+        {
+          "word": "thing.",
+          "start": 233.84,
+          "end": 234.12,
+          "startFrame": 7015,
+          "endFrame": 7024
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "act": 4,
+      "start": 234.12,
+      "end": 238.54,
+      "startFrame": 7024,
+      "endFrame": 7156,
+      "text": "Watch what happens when the zero percent interest by now pay later button runs the same",
+      "words": [
+        {
+          "word": "Watch",
+          "start": 234.12,
+          "end": 234.42,
+          "startFrame": 7024,
+          "endFrame": 7033
+        },
+        {
+          "word": "what",
+          "start": 234.42,
+          "end": 234.63,
+          "startFrame": 7033,
+          "endFrame": 7039
+        },
+        {
+          "word": "happens",
+          "start": 234.63,
+          "end": 235.04,
+          "startFrame": 7039,
+          "endFrame": 7051
+        },
+        {
+          "word": "when",
+          "start": 235.04,
+          "end": 235.24,
+          "startFrame": 7051,
+          "endFrame": 7057
+        },
+        {
+          "word": "the",
+          "start": 235.24,
+          "end": 235.39,
+          "startFrame": 7057,
+          "endFrame": 7062
+        },
+        {
+          "word": "zero",
+          "start": 235.39,
+          "end": 235.59,
+          "startFrame": 7062,
+          "endFrame": 7068
+        },
+        {
+          "word": "percent",
+          "start": 235.59,
+          "end": 235.95,
+          "startFrame": 7068,
+          "endFrame": 7079
+        },
+        {
+          "word": "interest",
+          "start": 235.95,
+          "end": 236.4,
+          "startFrame": 7079,
+          "endFrame": 7092
+        },
+        {
+          "word": "by",
+          "start": 236.4,
+          "end": 236.53,
+          "startFrame": 7092,
+          "endFrame": 7096
+        },
+        {
+          "word": "now",
+          "start": 236.53,
+          "end": 236.73,
+          "startFrame": 7096,
+          "endFrame": 7102
+        },
+        {
+          "word": "pay",
+          "start": 236.73,
+          "end": 236.93,
+          "startFrame": 7102,
+          "endFrame": 7108
+        },
+        {
+          "word": "later",
+          "start": 236.93,
+          "end": 237.27,
+          "startFrame": 7108,
+          "endFrame": 7118
+        },
+        {
+          "word": "button",
+          "start": 237.27,
+          "end": 237.72,
+          "startFrame": 7118,
+          "endFrame": 7132
+        },
+        {
+          "word": "runs",
+          "start": 237.72,
+          "end": 238.04,
+          "startFrame": 7132,
+          "endFrame": 7141
+        },
+        {
+          "word": "the",
+          "start": 238.04,
+          "end": 238.22,
+          "startFrame": 7141,
+          "endFrame": 7147
+        },
+        {
+          "word": "same",
+          "start": 238.22,
+          "end": 238.54,
+          "startFrame": 7147,
+          "endFrame": 7156
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "act": 4,
+      "start": 238.54,
+      "end": 240.68,
+      "startFrame": 7156,
+      "endFrame": 7220,
+      "text": "quiet margin game on your checkout screen.",
+      "words": [
+        {
+          "word": "quiet",
+          "start": 238.54,
+          "end": 238.88,
+          "startFrame": 7156,
+          "endFrame": 7166
+        },
+        {
+          "word": "margin",
+          "start": 238.88,
+          "end": 239.28,
+          "startFrame": 7166,
+          "endFrame": 7178
+        },
+        {
+          "word": "game",
+          "start": 239.28,
+          "end": 239.52,
+          "startFrame": 7178,
+          "endFrame": 7186
+        },
+        {
+          "word": "on",
+          "start": 239.52,
+          "end": 239.62,
+          "startFrame": 7186,
+          "endFrame": 7189
+        },
+        {
+          "word": "your",
+          "start": 239.62,
+          "end": 239.82,
+          "startFrame": 7189,
+          "endFrame": 7195
+        },
+        {
+          "word": "checkout",
+          "start": 239.82,
+          "end": 240.22,
+          "startFrame": 7195,
+          "endFrame": 7207
+        },
+        {
+          "word": "screen.",
+          "start": 240.22,
+          "end": 240.68,
+          "startFrame": 7207,
+          "endFrame": 7220
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "act": 4,
+      "start": 240.68,
+      "end": 243.6,
+      "startFrame": 7220,
+      "endFrame": 7308,
+      "text": "Subscribe to Draw on Logic so you don't miss that breakdown.",
+      "words": [
+        {
+          "word": "Subscribe",
+          "start": 240.68,
+          "end": 241.33,
+          "startFrame": 7220,
+          "endFrame": 7240
+        },
+        {
+          "word": "to",
+          "start": 241.33,
+          "end": 241.47,
+          "startFrame": 7240,
+          "endFrame": 7244
+        },
+        {
+          "word": "Draw",
+          "start": 241.47,
+          "end": 241.76,
+          "startFrame": 7244,
+          "endFrame": 7253
+        },
+        {
+          "word": "on",
+          "start": 241.76,
+          "end": 241.9,
+          "startFrame": 7253,
+          "endFrame": 7257
+        },
+        {
+          "word": "Logic",
+          "start": 241.9,
+          "end": 242.28,
+          "startFrame": 7257,
+          "endFrame": 7268
+        },
+        {
+          "word": "so",
+          "start": 242.28,
+          "end": 242.36,
+          "startFrame": 7268,
+          "endFrame": 7271
+        },
+        {
+          "word": "you",
+          "start": 242.36,
+          "end": 242.49,
+          "startFrame": 7271,
+          "endFrame": 7275
+        },
+        {
+          "word": "don't",
+          "start": 242.49,
+          "end": 242.7,
+          "startFrame": 7275,
+          "endFrame": 7281
+        },
+        {
+          "word": "miss",
+          "start": 242.7,
+          "end": 242.88,
+          "startFrame": 7281,
+          "endFrame": 7286
+        },
+        {
+          "word": "that",
+          "start": 242.88,
+          "end": 243.11,
+          "startFrame": 7286,
+          "endFrame": 7293
+        },
+        {
+          "word": "breakdown.",
+          "start": 243.11,
+          "end": 243.6,
+          "startFrame": 7293,
+          "endFrame": 7308
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "act": 4,
+      "start": 243.6,
+      "end": 245,
+      "startFrame": 7308,
+      "endFrame": 7350,
+      "text": "See you in the next sketch.",
+      "words": [
+        {
+          "word": "See",
+          "start": 243.6,
+          "end": 243.77,
+          "startFrame": 7308,
+          "endFrame": 7313
+        },
+        {
+          "word": "you",
+          "start": 243.77,
+          "end": 243.94,
+          "startFrame": 7313,
+          "endFrame": 7318
+        },
+        {
+          "word": "in",
+          "start": 243.94,
+          "end": 244.05,
+          "startFrame": 7318,
+          "endFrame": 7322
+        },
+        {
+          "word": "the",
+          "start": 244.05,
+          "end": 244.22,
+          "startFrame": 7322,
+          "endFrame": 7327
+        },
+        {
+          "word": "next",
+          "start": 244.22,
+          "end": 244.45,
+          "startFrame": 7327,
+          "endFrame": 7334
+        },
+        {
+          "word": "sketch.",
+          "start": 244.45,
+          "end": 245,
+          "startFrame": 7334,
+          "endFrame": 7350
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": "You",
+      "start": 0.1,
+      "end": 0.3,
+      "startFrame": 3,
+      "endFrame": 9
+    },
+    {
+      "word": "paid",
+      "start": 0.3,
+      "end": 0.72,
+      "startFrame": 9,
+      "endFrame": 22
+    },
+    {
+      "word": "$680",
+      "start": 0.72,
+      "end": 1.7,
+      "startFrame": 22,
+      "endFrame": 51
+    },
+    {
+      "word": "for",
+      "start": 1.7,
+      "end": 2.01,
+      "startFrame": 51,
+      "endFrame": 60
+    },
+    {
+      "word": "seat",
+      "start": 2.01,
+      "end": 2.43,
+      "startFrame": 60,
+      "endFrame": 73
+    },
+    {
+      "word": "14B.",
+      "start": 2.43,
+      "end": 3.16,
+      "startFrame": 73,
+      "endFrame": 95
+    },
+    {
+      "word": "The",
+      "start": 3.16,
+      "end": 3.39,
+      "startFrame": 95,
+      "endFrame": 102
+    },
+    {
+      "word": "person",
+      "start": 3.39,
+      "end": 3.61,
+      "startFrame": 102,
+      "endFrame": 108
+    },
+    {
+      "word": "right",
+      "start": 3.61,
+      "end": 3.87,
+      "startFrame": 108,
+      "endFrame": 116
+    },
+    {
+      "word": "next",
+      "start": 3.87,
+      "end": 4.06,
+      "startFrame": 116,
+      "endFrame": 122
+    },
+    {
+      "word": "to",
+      "start": 4.06,
+      "end": 4.19,
+      "startFrame": 122,
+      "endFrame": 126
+    },
+    {
+      "word": "you",
+      "start": 4.19,
+      "end": 4.32,
+      "startFrame": 126,
+      "endFrame": 130
+    },
+    {
+      "word": "in",
+      "start": 4.32,
+      "end": 4.51,
+      "startFrame": 130,
+      "endFrame": 135
+    },
+    {
+      "word": "14A",
+      "start": 4.51,
+      "end": 5.16,
+      "startFrame": 135,
+      "endFrame": 155
+    },
+    {
+      "word": "paid",
+      "start": 5.16,
+      "end": 5.51,
+      "startFrame": 155,
+      "endFrame": 165
+    },
+    {
+      "word": "$140.",
+      "start": 5.51,
+      "end": 6.64,
+      "startFrame": 165,
+      "endFrame": 199
+    },
+    {
+      "word": "Same",
+      "start": 6.64,
+      "end": 6.99,
+      "startFrame": 199,
+      "endFrame": 210
+    },
+    {
+      "word": "legroom,",
+      "start": 6.99,
+      "end": 7.93,
+      "startFrame": 210,
+      "endFrame": 238
+    },
+    {
+      "word": "same",
+      "start": 7.93,
+      "end": 8.05,
+      "startFrame": 238,
+      "endFrame": 242
+    },
+    {
+      "word": "flight.",
+      "start": 8.05,
+      "end": 8.6,
+      "startFrame": 242,
+      "endFrame": 258
+    },
+    {
+      "word": "You'd",
+      "start": 8.6,
+      "end": 8.88,
+      "startFrame": 258,
+      "endFrame": 266
+    },
+    {
+      "word": "swear",
+      "start": 8.88,
+      "end": 9.16,
+      "startFrame": 266,
+      "endFrame": 275
+    },
+    {
+      "word": "the",
+      "start": 9.16,
+      "end": 9.33,
+      "startFrame": 275,
+      "endFrame": 280
+    },
+    {
+      "word": "airline",
+      "start": 9.33,
+      "end": 9.73,
+      "startFrame": 280,
+      "endFrame": 292
+    },
+    {
+      "word": "is",
+      "start": 9.73,
+      "end": 9.89,
+      "startFrame": 292,
+      "endFrame": 297
+    },
+    {
+      "word": "cheating",
+      "start": 9.89,
+      "end": 10.29,
+      "startFrame": 297,
+      "endFrame": 309
+    },
+    {
+      "word": "you.",
+      "start": 10.29,
+      "end": 10.68,
+      "startFrame": 309,
+      "endFrame": 320
+    },
+    {
+      "word": "They're",
+      "start": 10.68,
+      "end": 10.95,
+      "startFrame": 320,
+      "endFrame": 329
+    },
+    {
+      "word": "not.",
+      "start": 10.95,
+      "end": 11.2,
+      "startFrame": 329,
+      "endFrame": 336
+    },
+    {
+      "word": "Remove",
+      "start": 11.2,
+      "end": 11.6,
+      "startFrame": 336,
+      "endFrame": 348
+    },
+    {
+      "word": "just",
+      "start": 11.6,
+      "end": 11.86,
+      "startFrame": 348,
+      "endFrame": 356
+    },
+    {
+      "word": "10",
+      "start": 11.86,
+      "end": 12.29,
+      "startFrame": 356,
+      "endFrame": 369
+    },
+    {
+      "word": "expensive",
+      "start": 12.29,
+      "end": 12.88,
+      "startFrame": 369,
+      "endFrame": 386
+    },
+    {
+      "word": "tickets,",
+      "start": 12.88,
+      "end": 13.4,
+      "startFrame": 386,
+      "endFrame": 402
+    },
+    {
+      "word": "and",
+      "start": 13.4,
+      "end": 13.59,
+      "startFrame": 402,
+      "endFrame": 408
+    },
+    {
+      "word": "this",
+      "start": 13.59,
+      "end": 13.85,
+      "startFrame": 408,
+      "endFrame": 416
+    },
+    {
+      "word": "packed",
+      "start": 13.85,
+      "end": 14.24,
+      "startFrame": 416,
+      "endFrame": 427
+    },
+    {
+      "word": "plane",
+      "start": 14.24,
+      "end": 14.55,
+      "startFrame": 427,
+      "endFrame": 437
+    },
+    {
+      "word": "loses",
+      "start": 14.55,
+      "end": 14.87,
+      "startFrame": 437,
+      "endFrame": 446
+    },
+    {
+      "word": "money.",
+      "start": 14.87,
+      "end": 15.28,
+      "startFrame": 446,
+      "endFrame": 458
+    },
+    {
+      "word": "To",
+      "start": 15.28,
+      "end": 15.46,
+      "startFrame": 458,
+      "endFrame": 464
+    },
+    {
+      "word": "see",
+      "start": 15.46,
+      "end": 15.73,
+      "startFrame": 464,
+      "endFrame": 472
+    },
+    {
+      "word": "why,",
+      "start": 15.73,
+      "end": 16.34,
+      "startFrame": 472,
+      "endFrame": 490
+    },
+    {
+      "word": "forget",
+      "start": 16.34,
+      "end": 16.63,
+      "startFrame": 490,
+      "endFrame": 499
+    },
+    {
+      "word": "ticket",
+      "start": 16.63,
+      "end": 16.92,
+      "startFrame": 499,
+      "endFrame": 508
+    },
+    {
+      "word": "websites",
+      "start": 16.92,
+      "end": 17.46,
+      "startFrame": 508,
+      "endFrame": 524
+    },
+    {
+      "word": "for",
+      "start": 17.46,
+      "end": 17.58,
+      "startFrame": 524,
+      "endFrame": 527
+    },
+    {
+      "word": "a",
+      "start": 17.58,
+      "end": 17.64,
+      "startFrame": 527,
+      "endFrame": 529
+    },
+    {
+      "word": "second",
+      "start": 17.63,
+      "end": 18,
+      "startFrame": 529,
+      "endFrame": 540
+    },
+    {
+      "word": "and",
+      "start": 18,
+      "end": 18.15,
+      "startFrame": 540,
+      "endFrame": 545
+    },
+    {
+      "word": "imagine",
+      "start": 18.15,
+      "end": 18.5,
+      "startFrame": 545,
+      "endFrame": 555
+    },
+    {
+      "word": "running",
+      "start": 18.5,
+      "end": 18.85,
+      "startFrame": 555,
+      "endFrame": 566
+    },
+    {
+      "word": "one",
+      "start": 18.85,
+      "end": 19,
+      "startFrame": 566,
+      "endFrame": 570
+    },
+    {
+      "word": "flight",
+      "start": 19,
+      "end": 19.3,
+      "startFrame": 570,
+      "endFrame": 579
+    },
+    {
+      "word": "yourself.",
+      "start": 19.3,
+      "end": 19.88,
+      "startFrame": 579,
+      "endFrame": 596
+    },
+    {
+      "word": "Picture",
+      "start": 19.88,
+      "end": 20.39,
+      "startFrame": 596,
+      "endFrame": 612
+    },
+    {
+      "word": "a",
+      "start": 20.39,
+      "end": 20.48,
+      "startFrame": 612,
+      "endFrame": 614
+    },
+    {
+      "word": "single",
+      "start": 20.48,
+      "end": 20.88,
+      "startFrame": 614,
+      "endFrame": 626
+    },
+    {
+      "word": "asyl",
+      "start": 20.88,
+      "end": 21.15,
+      "startFrame": 626,
+      "endFrame": 635
+    },
+    {
+      "word": "jet",
+      "start": 21.15,
+      "end": 21.43,
+      "startFrame": 635,
+      "endFrame": 643
+    },
+    {
+      "word": "with",
+      "start": 21.43,
+      "end": 21.69,
+      "startFrame": 643,
+      "endFrame": 651
+    },
+    {
+      "word": "180",
+      "start": 21.69,
+      "end": 22.34,
+      "startFrame": 651,
+      "endFrame": 670
+    },
+    {
+      "word": "seats",
+      "start": 22.34,
+      "end": 22.72,
+      "startFrame": 670,
+      "endFrame": 682
+    },
+    {
+      "word": "in",
+      "start": 22.72,
+      "end": 22.82,
+      "startFrame": 682,
+      "endFrame": 685
+    },
+    {
+      "word": "an",
+      "start": 22.82,
+      "end": 22.95,
+      "startFrame": 685,
+      "endFrame": 689
+    },
+    {
+      "word": "illustrative",
+      "start": 22.95,
+      "end": 23.51,
+      "startFrame": 689,
+      "endFrame": 705
+    },
+    {
+      "word": "model.",
+      "start": 23.51,
+      "end": 23.92,
+      "startFrame": 705,
+      "endFrame": 718
+    },
+    {
+      "word": "Before",
+      "start": 23.92,
+      "end": 24.33,
+      "startFrame": 718,
+      "endFrame": 730
+    },
+    {
+      "word": "a",
+      "start": 24.33,
+      "end": 24.4,
+      "startFrame": 730,
+      "endFrame": 732
+    },
+    {
+      "word": "single",
+      "start": 24.4,
+      "end": 24.81,
+      "startFrame": 732,
+      "endFrame": 744
+    },
+    {
+      "word": "passenger",
+      "start": 24.81,
+      "end": 25.43,
+      "startFrame": 744,
+      "endFrame": 763
+    },
+    {
+      "word": "boards,",
+      "start": 25.43,
+      "end": 25.88,
+      "startFrame": 763,
+      "endFrame": 776
+    },
+    {
+      "word": "the",
+      "start": 25.88,
+      "end": 26.08,
+      "startFrame": 776,
+      "endFrame": 782
+    },
+    {
+      "word": "bill",
+      "start": 26.08,
+      "end": 26.3,
+      "startFrame": 782,
+      "endFrame": 789
+    },
+    {
+      "word": "is",
+      "start": 26.3,
+      "end": 26.42,
+      "startFrame": 789,
+      "endFrame": 793
+    },
+    {
+      "word": "already",
+      "start": 26.42,
+      "end": 26.85,
+      "startFrame": 793,
+      "endFrame": 806
+    },
+    {
+      "word": "locked",
+      "start": 26.85,
+      "end": 27.21,
+      "startFrame": 806,
+      "endFrame": 816
+    },
+    {
+      "word": "in,",
+      "start": 27.21,
+      "end": 27.56,
+      "startFrame": 816,
+      "endFrame": 827
+    },
+    {
+      "word": "fuel,",
+      "start": 27.56,
+      "end": 28.19,
+      "startFrame": 827,
+      "endFrame": 846
+    },
+    {
+      "word": "crew,",
+      "start": 28.19,
+      "end": 28.68,
+      "startFrame": 846,
+      "endFrame": 860
+    },
+    {
+      "word": "aircraft",
+      "start": 28.68,
+      "end": 29.2,
+      "startFrame": 860,
+      "endFrame": 876
+    },
+    {
+      "word": "lease,",
+      "start": 29.2,
+      "end": 29.68,
+      "startFrame": 876,
+      "endFrame": 890
+    },
+    {
+      "word": "maintenance,",
+      "start": 29.76,
+      "end": 30.66,
+      "startFrame": 893,
+      "endFrame": 920
+    },
+    {
+      "word": "airport",
+      "start": 30.66,
+      "end": 31.14,
+      "startFrame": 920,
+      "endFrame": 934
+    },
+    {
+      "word": "gates,",
+      "start": 31.14,
+      "end": 31.67,
+      "startFrame": 934,
+      "endFrame": 950
+    },
+    {
+      "word": "insurance,",
+      "start": 31.67,
+      "end": 32.49,
+      "startFrame": 950,
+      "endFrame": 975
+    },
+    {
+      "word": "and",
+      "start": 32.49,
+      "end": 32.58,
+      "startFrame": 975,
+      "endFrame": 977
+    },
+    {
+      "word": "navigation.",
+      "start": 32.58,
+      "end": 33.4,
+      "startFrame": 977,
+      "endFrame": 1002
+    },
+    {
+      "word": "Call",
+      "start": 33.4,
+      "end": 33.72,
+      "startFrame": 1002,
+      "endFrame": 1012
+    },
+    {
+      "word": "the",
+      "start": 33.72,
+      "end": 33.96,
+      "startFrame": 1012,
+      "endFrame": 1019
+    },
+    {
+      "word": "total",
+      "start": 33.96,
+      "end": 34.36,
+      "startFrame": 1019,
+      "endFrame": 1031
+    },
+    {
+      "word": "operating",
+      "start": 34.36,
+      "end": 35.1,
+      "startFrame": 1031,
+      "endFrame": 1053
+    },
+    {
+      "word": "costs",
+      "start": 35.1,
+      "end": 35.49,
+      "startFrame": 1053,
+      "endFrame": 1065
+    },
+    {
+      "word": "$32,400.",
+      "start": 35.49,
+      "end": 37.24,
+      "startFrame": 1065,
+      "endFrame": 1117
+    },
+    {
+      "word": "Divide",
+      "start": 37.24,
+      "end": 37.68,
+      "startFrame": 1117,
+      "endFrame": 1130
+    },
+    {
+      "word": "that",
+      "start": 37.68,
+      "end": 37.97,
+      "startFrame": 1130,
+      "endFrame": 1139
+    },
+    {
+      "word": "equally",
+      "start": 37.97,
+      "end": 38.49,
+      "startFrame": 1139,
+      "endFrame": 1155
+    },
+    {
+      "word": "across",
+      "start": 38.49,
+      "end": 38.92,
+      "startFrame": 1155,
+      "endFrame": 1168
+    },
+    {
+      "word": "every",
+      "start": 38.92,
+      "end": 39.28,
+      "startFrame": 1168,
+      "endFrame": 1178
+    },
+    {
+      "word": "seat,",
+      "start": 39.28,
+      "end": 39.6,
+      "startFrame": 1178,
+      "endFrame": 1188
+    },
+    {
+      "word": "and",
+      "start": 39.6,
+      "end": 39.81,
+      "startFrame": 1188,
+      "endFrame": 1194
+    },
+    {
+      "word": "each",
+      "start": 39.81,
+      "end": 40.1,
+      "startFrame": 1194,
+      "endFrame": 1203
+    },
+    {
+      "word": "one",
+      "start": 40.1,
+      "end": 40.36,
+      "startFrame": 1203,
+      "endFrame": 1211
+    },
+    {
+      "word": "costs",
+      "start": 40.36,
+      "end": 40.67,
+      "startFrame": 1211,
+      "endFrame": 1220
+    },
+    {
+      "word": "you",
+      "start": 40.67,
+      "end": 40.88,
+      "startFrame": 1220,
+      "endFrame": 1226
+    },
+    {
+      "word": "$180",
+      "start": 40.88,
+      "end": 41.6,
+      "startFrame": 1226,
+      "endFrame": 1248
+    },
+    {
+      "word": "just",
+      "start": 41.6,
+      "end": 41.89,
+      "startFrame": 1248,
+      "endFrame": 1257
+    },
+    {
+      "word": "to",
+      "start": 41.89,
+      "end": 42.03,
+      "startFrame": 1257,
+      "endFrame": 1261
+    },
+    {
+      "word": "leave",
+      "start": 42.03,
+      "end": 42.5,
+      "startFrame": 1261,
+      "endFrame": 1275
+    },
+    {
+      "word": "the",
+      "start": 42.5,
+      "end": 42.6,
+      "startFrame": 1275,
+      "endFrame": 1278
+    },
+    {
+      "word": "ground.",
+      "start": 42.6,
+      "end": 43.32,
+      "startFrame": 1278,
+      "endFrame": 1300
+    },
+    {
+      "word": "So",
+      "start": 43.32,
+      "end": 43.46,
+      "startFrame": 1300,
+      "endFrame": 1304
+    },
+    {
+      "word": "here",
+      "start": 43.46,
+      "end": 43.72,
+      "startFrame": 1304,
+      "endFrame": 1312
+    },
+    {
+      "word": "is",
+      "start": 43.72,
+      "end": 43.85,
+      "startFrame": 1312,
+      "endFrame": 1316
+    },
+    {
+      "word": "the",
+      "start": 43.85,
+      "end": 44.09,
+      "startFrame": 1316,
+      "endFrame": 1323
+    },
+    {
+      "word": "first",
+      "start": 44.09,
+      "end": 44.36,
+      "startFrame": 1323,
+      "endFrame": 1331
+    },
+    {
+      "word": "trap.",
+      "start": 44.36,
+      "end": 44.92,
+      "startFrame": 1331,
+      "endFrame": 1348
+    },
+    {
+      "word": "Why",
+      "start": 44.92,
+      "end": 45.13,
+      "startFrame": 1348,
+      "endFrame": 1354
+    },
+    {
+      "word": "not",
+      "start": 45.13,
+      "end": 45.43,
+      "startFrame": 1354,
+      "endFrame": 1363
+    },
+    {
+      "word": "sell",
+      "start": 45.43,
+      "end": 45.63,
+      "startFrame": 1363,
+      "endFrame": 1369
+    },
+    {
+      "word": "all",
+      "start": 45.63,
+      "end": 45.84,
+      "startFrame": 1369,
+      "endFrame": 1375
+    },
+    {
+      "word": "180",
+      "start": 45.84,
+      "end": 46.49,
+      "startFrame": 1375,
+      "endFrame": 1395
+    },
+    {
+      "word": "seats",
+      "start": 46.49,
+      "end": 46.92,
+      "startFrame": 1395,
+      "endFrame": 1408
+    },
+    {
+      "word": "for",
+      "start": 46.92,
+      "end": 47.18,
+      "startFrame": 1408,
+      "endFrame": 1415
+    },
+    {
+      "word": "a",
+      "start": 47.18,
+      "end": 47.24,
+      "startFrame": 1415,
+      "endFrame": 1417
+    },
+    {
+      "word": "flat",
+      "start": 47.21,
+      "end": 47.55,
+      "startFrame": 1416,
+      "endFrame": 1427
+    },
+    {
+      "word": "fare",
+      "start": 47.55,
+      "end": 47.89,
+      "startFrame": 1427,
+      "endFrame": 1437
+    },
+    {
+      "word": "of",
+      "start": 47.89,
+      "end": 48.06,
+      "startFrame": 1437,
+      "endFrame": 1442
+    },
+    {
+      "word": "$140?",
+      "start": 48.06,
+      "end": 49.2,
+      "startFrame": 1442,
+      "endFrame": 1476
+    },
+    {
+      "word": "Even",
+      "start": 49.2,
+      "end": 49.48,
+      "startFrame": 1476,
+      "endFrame": 1484
+    },
+    {
+      "word": "if",
+      "start": 49.48,
+      "end": 49.67,
+      "startFrame": 1484,
+      "endFrame": 1490
+    },
+    {
+      "word": "you",
+      "start": 49.67,
+      "end": 49.83,
+      "startFrame": 1490,
+      "endFrame": 1495
+    },
+    {
+      "word": "pack",
+      "start": 49.83,
+      "end": 50.11,
+      "startFrame": 1495,
+      "endFrame": 1503
+    },
+    {
+      "word": "every",
+      "start": 50.11,
+      "end": 50.46,
+      "startFrame": 1503,
+      "endFrame": 1514
+    },
+    {
+      "word": "row",
+      "start": 50.46,
+      "end": 50.67,
+      "startFrame": 1514,
+      "endFrame": 1520
+    },
+    {
+      "word": "to",
+      "start": 50.67,
+      "end": 50.83,
+      "startFrame": 1520,
+      "endFrame": 1525
+    },
+    {
+      "word": "the",
+      "start": 50.83,
+      "end": 51.02,
+      "startFrame": 1525,
+      "endFrame": 1531
+    },
+    {
+      "word": "door,",
+      "start": 51.02,
+      "end": 51.32,
+      "startFrame": 1531,
+      "endFrame": 1540
+    },
+    {
+      "word": "you",
+      "start": 51.32,
+      "end": 51.54,
+      "startFrame": 1540,
+      "endFrame": 1546
+    },
+    {
+      "word": "would",
+      "start": 51.54,
+      "end": 51.96,
+      "startFrame": 1546,
+      "endFrame": 1559
+    },
+    {
+      "word": "collect",
+      "start": 51.96,
+      "end": 52.52,
+      "startFrame": 1559,
+      "endFrame": 1576
+    },
+    {
+      "word": "$25,200,",
+      "start": 52.52,
+      "end": 53.88,
+      "startFrame": 1576,
+      "endFrame": 1616
+    },
+    {
+      "word": "a",
+      "start": 53.88,
+      "end": 53.99,
+      "startFrame": 1616,
+      "endFrame": 1620
+    },
+    {
+      "word": "$7,200",
+      "start": 53.99,
+      "end": 55.64,
+      "startFrame": 1620,
+      "endFrame": 1669
+    },
+    {
+      "word": "loss.",
+      "start": 55.64,
+      "end": 56.12,
+      "startFrame": 1669,
+      "endFrame": 1684
+    },
+    {
+      "word": "And",
+      "start": 56.12,
+      "end": 56.42,
+      "startFrame": 1684,
+      "endFrame": 1693
+    },
+    {
+      "word": "flights",
+      "start": 56.42,
+      "end": 56.79,
+      "startFrame": 1693,
+      "endFrame": 1704
+    },
+    {
+      "word": "usually",
+      "start": 56.79,
+      "end": 57.37,
+      "startFrame": 1704,
+      "endFrame": 1721
+    },
+    {
+      "word": "don't",
+      "start": 57.37,
+      "end": 57.58,
+      "startFrame": 1721,
+      "endFrame": 1727
+    },
+    {
+      "word": "fill",
+      "start": 57.58,
+      "end": 57.85,
+      "startFrame": 1727,
+      "endFrame": 1736
+    },
+    {
+      "word": "every",
+      "start": 57.85,
+      "end": 58.44,
+      "startFrame": 1736,
+      "endFrame": 1753
+    },
+    {
+      "word": "seat.",
+      "start": 58.44,
+      "end": 58.68,
+      "startFrame": 1753,
+      "endFrame": 1760
+    },
+    {
+      "word": "At",
+      "start": 58.75,
+      "end": 58.84,
+      "startFrame": 1763,
+      "endFrame": 1765
+    },
+    {
+      "word": "a",
+      "start": 58.84,
+      "end": 59.04,
+      "startFrame": 1765,
+      "endFrame": 1771
+    },
+    {
+      "word": "typical",
+      "start": 59.04,
+      "end": 59.47,
+      "startFrame": 1771,
+      "endFrame": 1784
+    },
+    {
+      "word": "85%",
+      "start": 59.47,
+      "end": 60.01,
+      "startFrame": 1784,
+      "endFrame": 1800
+    },
+    {
+      "word": "load",
+      "start": 60.01,
+      "end": 60.33,
+      "startFrame": 1800,
+      "endFrame": 1810
+    },
+    {
+      "word": "factor,",
+      "start": 60.33,
+      "end": 61,
+      "startFrame": 1810,
+      "endFrame": 1830
+    },
+    {
+      "word": "153",
+      "start": 61,
+      "end": 61.89,
+      "startFrame": 1830,
+      "endFrame": 1857
+    },
+    {
+      "word": "passengers",
+      "start": 61.89,
+      "end": 62.91,
+      "startFrame": 1857,
+      "endFrame": 1887
+    },
+    {
+      "word": "and",
+      "start": 62.91,
+      "end": 63.16,
+      "startFrame": 1887,
+      "endFrame": 1895
+    },
+    {
+      "word": "27",
+      "start": 63.16,
+      "end": 63.57,
+      "startFrame": 1895,
+      "endFrame": 1907
+    },
+    {
+      "word": "empty",
+      "start": 63.57,
+      "end": 63.95,
+      "startFrame": 1907,
+      "endFrame": 1919
+    },
+    {
+      "word": "seats,",
+      "start": 63.95,
+      "end": 64.36,
+      "startFrame": 1919,
+      "endFrame": 1931
+    },
+    {
+      "word": "selling",
+      "start": 64.36,
+      "end": 64.91,
+      "startFrame": 1931,
+      "endFrame": 1947
+    },
+    {
+      "word": "everything",
+      "start": 64.91,
+      "end": 65.69,
+      "startFrame": 1947,
+      "endFrame": 1971
+    },
+    {
+      "word": "at",
+      "start": 65.69,
+      "end": 65.91,
+      "startFrame": 1971,
+      "endFrame": 1977
+    },
+    {
+      "word": "$140",
+      "start": 65.91,
+      "end": 66.64,
+      "startFrame": 1977,
+      "endFrame": 1999
+    },
+    {
+      "word": "loses",
+      "start": 66.64,
+      "end": 67.29,
+      "startFrame": 1999,
+      "endFrame": 2019
+    },
+    {
+      "word": "$10,980.",
+      "start": 67.29,
+      "end": 69.8,
+      "startFrame": 2019,
+      "endFrame": 2094
+    },
+    {
+      "word": "You",
+      "start": 69.8,
+      "end": 70.05,
+      "startFrame": 2094,
+      "endFrame": 2102
+    },
+    {
+      "word": "would",
+      "start": 70.05,
+      "end": 70.52,
+      "startFrame": 2102,
+      "endFrame": 2116
+    },
+    {
+      "word": "need",
+      "start": 70.52,
+      "end": 70.81,
+      "startFrame": 2116,
+      "endFrame": 2124
+    },
+    {
+      "word": "$211.76",
+      "start": 70.81,
+      "end": 72.41,
+      "startFrame": 2124,
+      "endFrame": 2172
+    },
+    {
+      "word": "flat",
+      "start": 72.41,
+      "end": 72.75,
+      "startFrame": 2172,
+      "endFrame": 2183
+    },
+    {
+      "word": "just",
+      "start": 72.75,
+      "end": 73.09,
+      "startFrame": 2183,
+      "endFrame": 2193
+    },
+    {
+      "word": "to",
+      "start": 73.09,
+      "end": 73.33,
+      "startFrame": 2193,
+      "endFrame": 2200
+    },
+    {
+      "word": "break",
+      "start": 73.33,
+      "end": 73.68,
+      "startFrame": 2200,
+      "endFrame": 2210
+    },
+    {
+      "word": "even.",
+      "start": 73.68,
+      "end": 74.32,
+      "startFrame": 2210,
+      "endFrame": 2230
+    },
+    {
+      "word": "That",
+      "start": 74.32,
+      "end": 74.56,
+      "startFrame": 2230,
+      "endFrame": 2237
+    },
+    {
+      "word": "forces",
+      "start": 74.56,
+      "end": 74.93,
+      "startFrame": 2237,
+      "endFrame": 2248
+    },
+    {
+      "word": "airlines",
+      "start": 74.93,
+      "end": 75.42,
+      "startFrame": 2248,
+      "endFrame": 2263
+    },
+    {
+      "word": "to",
+      "start": 75.42,
+      "end": 75.54,
+      "startFrame": 2263,
+      "endFrame": 2266
+    },
+    {
+      "word": "balance",
+      "start": 75.54,
+      "end": 76.02,
+      "startFrame": 2266,
+      "endFrame": 2281
+    },
+    {
+      "word": "two",
+      "start": 76.02,
+      "end": 76.15,
+      "startFrame": 2281,
+      "endFrame": 2285
+    },
+    {
+      "word": "brutal",
+      "start": 76.15,
+      "end": 76.51,
+      "startFrame": 2285,
+      "endFrame": 2295
+    },
+    {
+      "word": "enemies.",
+      "start": 76.51,
+      "end": 77.16,
+      "startFrame": 2295,
+      "endFrame": 2315
+    },
+    {
+      "word": "An",
+      "start": 77.16,
+      "end": 77.29,
+      "startFrame": 2315,
+      "endFrame": 2319
+    },
+    {
+      "word": "empty",
+      "start": 77.29,
+      "end": 77.63,
+      "startFrame": 2319,
+      "endFrame": 2329
+    },
+    {
+      "word": "seat",
+      "start": 77.63,
+      "end": 77.9,
+      "startFrame": 2329,
+      "endFrame": 2337
+    },
+    {
+      "word": "at",
+      "start": 77.9,
+      "end": 78.03,
+      "startFrame": 2337,
+      "endFrame": 2341
+    },
+    {
+      "word": "pushback",
+      "start": 78.03,
+      "end": 78.63,
+      "startFrame": 2341,
+      "endFrame": 2359
+    },
+    {
+      "word": "earns",
+      "start": 78.63,
+      "end": 78.88,
+      "startFrame": 2359,
+      "endFrame": 2366
+    },
+    {
+      "word": "$0.00",
+      "start": 78.88,
+      "end": 79.8,
+      "startFrame": 2366,
+      "endFrame": 2394
+    },
+    {
+      "word": "airlines",
+      "start": 79.8,
+      "end": 80.04,
+      "startFrame": 2394,
+      "endFrame": 2401
+    },
+    {
+      "word": "call",
+      "start": 80.04,
+      "end": 80.27,
+      "startFrame": 2401,
+      "endFrame": 2408
+    },
+    {
+      "word": "that",
+      "start": 80.27,
+      "end": 80.49,
+      "startFrame": 2408,
+      "endFrame": 2415
+    },
+    {
+      "word": "spoilage.",
+      "start": 80.49,
+      "end": 81.16,
+      "startFrame": 2415,
+      "endFrame": 2435
+    },
+    {
+      "word": "But",
+      "start": 81.16,
+      "end": 81.4,
+      "startFrame": 2435,
+      "endFrame": 2442
+    },
+    {
+      "word": "selling",
+      "start": 81.4,
+      "end": 81.95,
+      "startFrame": 2442,
+      "endFrame": 2459
+    },
+    {
+      "word": "a",
+      "start": 81.95,
+      "end": 82.09,
+      "startFrame": 2459,
+      "endFrame": 2463
+    },
+    {
+      "word": "seat",
+      "start": 82.09,
+      "end": 82.35,
+      "startFrame": 2463,
+      "endFrame": 2471
+    },
+    {
+      "word": "for",
+      "start": 82.35,
+      "end": 82.59,
+      "startFrame": 2471,
+      "endFrame": 2478
+    },
+    {
+      "word": "$140",
+      "start": 82.59,
+      "end": 83.43,
+      "startFrame": 2478,
+      "endFrame": 2503
+    },
+    {
+      "word": "to",
+      "start": 83.43,
+      "end": 83.5,
+      "startFrame": 2503,
+      "endFrame": 2505
+    },
+    {
+      "word": "someone",
+      "start": 83.5,
+      "end": 83.88,
+      "startFrame": 2505,
+      "endFrame": 2516
+    },
+    {
+      "word": "who",
+      "start": 83.88,
+      "end": 84.16,
+      "startFrame": 2516,
+      "endFrame": 2525
+    },
+    {
+      "word": "would",
+      "start": 84.16,
+      "end": 84.52,
+      "startFrame": 2525,
+      "endFrame": 2536
+    },
+    {
+      "word": "gladly",
+      "start": 84.52,
+      "end": 84.99,
+      "startFrame": 2536,
+      "endFrame": 2550
+    },
+    {
+      "word": "pay",
+      "start": 84.99,
+      "end": 85.23,
+      "startFrame": 2550,
+      "endFrame": 2557
+    },
+    {
+      "word": "$680",
+      "start": 85.23,
+      "end": 86.05,
+      "startFrame": 2557,
+      "endFrame": 2582
+    },
+    {
+      "word": "leaves",
+      "start": 86.05,
+      "end": 86.41,
+      "startFrame": 2582,
+      "endFrame": 2592
+    },
+    {
+      "word": "$540",
+      "start": 86.41,
+      "end": 87.64,
+      "startFrame": 2592,
+      "endFrame": 2629
+    },
+    {
+      "word": "on",
+      "start": 87.64,
+      "end": 87.75,
+      "startFrame": 2629,
+      "endFrame": 2633
+    },
+    {
+      "word": "the",
+      "start": 87.75,
+      "end": 87.91,
+      "startFrame": 2633,
+      "endFrame": 2637
+    },
+    {
+      "word": "table",
+      "start": 87.91,
+      "end": 88.2,
+      "startFrame": 2637,
+      "endFrame": 2646
+    },
+    {
+      "word": "that's",
+      "start": 88.2,
+      "end": 88.54,
+      "startFrame": 2646,
+      "endFrame": 2656
+    },
+    {
+      "word": "dilution.",
+      "start": 88.54,
+      "end": 89.2,
+      "startFrame": 2656,
+      "endFrame": 2676
+    },
+    {
+      "word": "Here",
+      "start": 89.2,
+      "end": 89.42,
+      "startFrame": 2676,
+      "endFrame": 2683
+    },
+    {
+      "word": "is",
+      "start": 89.42,
+      "end": 89.56,
+      "startFrame": 2683,
+      "endFrame": 2687
+    },
+    {
+      "word": "how",
+      "start": 89.56,
+      "end": 89.7,
+      "startFrame": 2687,
+      "endFrame": 2691
+    },
+    {
+      "word": "revenue",
+      "start": 89.7,
+      "end": 90.09,
+      "startFrame": 2691,
+      "endFrame": 2703
+    },
+    {
+      "word": "management",
+      "start": 90.09,
+      "end": 90.71,
+      "startFrame": 2703,
+      "endFrame": 2721
+    },
+    {
+      "word": "solves",
+      "start": 90.71,
+      "end": 91.08,
+      "startFrame": 2721,
+      "endFrame": 2732
+    },
+    {
+      "word": "both",
+      "start": 91.08,
+      "end": 91.37,
+      "startFrame": 2732,
+      "endFrame": 2741
+    },
+    {
+      "word": "problems",
+      "start": 91.37,
+      "end": 91.78,
+      "startFrame": 2741,
+      "endFrame": 2753
+    },
+    {
+      "word": "at",
+      "start": 91.78,
+      "end": 91.98,
+      "startFrame": 2753,
+      "endFrame": 2759
+    },
+    {
+      "word": "once.",
+      "start": 91.98,
+      "end": 92.68,
+      "startFrame": 2759,
+      "endFrame": 2780
+    },
+    {
+      "word": "Airlines",
+      "start": 92.68,
+      "end": 93.16,
+      "startFrame": 2780,
+      "endFrame": 2795
+    },
+    {
+      "word": "don't",
+      "start": 93.16,
+      "end": 93.44,
+      "startFrame": 2795,
+      "endFrame": 2803
+    },
+    {
+      "word": "price",
+      "start": 93.44,
+      "end": 93.73,
+      "startFrame": 2803,
+      "endFrame": 2812
+    },
+    {
+      "word": "seats",
+      "start": 93.73,
+      "end": 94.02,
+      "startFrame": 2812,
+      "endFrame": 2821
+    },
+    {
+      "word": "by",
+      "start": 94.02,
+      "end": 94.14,
+      "startFrame": 2821,
+      "endFrame": 2824
+    },
+    {
+      "word": "row,",
+      "start": 94.14,
+      "end": 94.36,
+      "startFrame": 2824,
+      "endFrame": 2831
+    },
+    {
+      "word": "they",
+      "start": 94.36,
+      "end": 94.62,
+      "startFrame": 2831,
+      "endFrame": 2839
+    },
+    {
+      "word": "price",
+      "start": 94.62,
+      "end": 94.94,
+      "startFrame": 2839,
+      "endFrame": 2848
+    },
+    {
+      "word": "seats",
+      "start": 94.94,
+      "end": 95.27,
+      "startFrame": 2848,
+      "endFrame": 2858
+    },
+    {
+      "word": "by",
+      "start": 95.27,
+      "end": 95.44,
+      "startFrame": 2858,
+      "endFrame": 2863
+    },
+    {
+      "word": "bucket,",
+      "start": 95.44,
+      "end": 95.84,
+      "startFrame": 2863,
+      "endFrame": 2875
+    },
+    {
+      "word": "and",
+      "start": 95.84,
+      "end": 95.99,
+      "startFrame": 2875,
+      "endFrame": 2880
+    },
+    {
+      "word": "they",
+      "start": 95.99,
+      "end": 96.21,
+      "startFrame": 2880,
+      "endFrame": 2886
+    },
+    {
+      "word": "open",
+      "start": 96.21,
+      "end": 96.41,
+      "startFrame": 2886,
+      "endFrame": 2892
+    },
+    {
+      "word": "the",
+      "start": 96.41,
+      "end": 96.54,
+      "startFrame": 2892,
+      "endFrame": 2896
+    },
+    {
+      "word": "cheapest",
+      "start": 96.54,
+      "end": 96.94,
+      "startFrame": 2896,
+      "endFrame": 2908
+    },
+    {
+      "word": "bucket",
+      "start": 96.94,
+      "end": 97.26,
+      "startFrame": 2908,
+      "endFrame": 2918
+    },
+    {
+      "word": "first.",
+      "start": 97.26,
+      "end": 97.72,
+      "startFrame": 2918,
+      "endFrame": 2932
+    },
+    {
+      "word": "Walk",
+      "start": 97.72,
+      "end": 98.1,
+      "startFrame": 2932,
+      "endFrame": 2943
+    },
+    {
+      "word": "forward",
+      "start": 98.1,
+      "end": 98.4,
+      "startFrame": 2943,
+      "endFrame": 2952
+    },
+    {
+      "word": "90",
+      "start": 98.4,
+      "end": 98.77,
+      "startFrame": 2952,
+      "endFrame": 2963
+    },
+    {
+      "word": "days",
+      "start": 98.77,
+      "end": 99.05,
+      "startFrame": 2963,
+      "endFrame": 2972
+    },
+    {
+      "word": "before",
+      "start": 99.05,
+      "end": 99.36,
+      "startFrame": 2972,
+      "endFrame": 2981
+    },
+    {
+      "word": "departure",
+      "start": 99.36,
+      "end": 99.84,
+      "startFrame": 2981,
+      "endFrame": 2995
+    },
+    {
+      "word": "on",
+      "start": 99.84,
+      "end": 99.97,
+      "startFrame": 2995,
+      "endFrame": 2999
+    },
+    {
+      "word": "our",
+      "start": 99.97,
+      "end": 100.17,
+      "startFrame": 2999,
+      "endFrame": 3005
+    },
+    {
+      "word": "same",
+      "start": 100.17,
+      "end": 100.43,
+      "startFrame": 3005,
+      "endFrame": 3013
+    },
+    {
+      "word": "180",
+      "start": 100.43,
+      "end": 101.03,
+      "startFrame": 3013,
+      "endFrame": 3031
+    },
+    {
+      "word": "seat",
+      "start": 101.03,
+      "end": 101.29,
+      "startFrame": 3031,
+      "endFrame": 3039
+    },
+    {
+      "word": "flight.",
+      "start": 101.29,
+      "end": 101.92,
+      "startFrame": 3039,
+      "endFrame": 3058
+    },
+    {
+      "word": "90",
+      "start": 101.92,
+      "end": 102.5,
+      "startFrame": 3058,
+      "endFrame": 3075
+    },
+    {
+      "word": "to",
+      "start": 102.5,
+      "end": 102.57,
+      "startFrame": 3075,
+      "endFrame": 3077
+    },
+    {
+      "word": "45",
+      "start": 102.57,
+      "end": 103.06,
+      "startFrame": 3077,
+      "endFrame": 3092
+    },
+    {
+      "word": "days",
+      "start": 103.06,
+      "end": 103.38,
+      "startFrame": 3092,
+      "endFrame": 3101
+    },
+    {
+      "word": "out,",
+      "start": 103.38,
+      "end": 103.82,
+      "startFrame": 3101,
+      "endFrame": 3115
+    },
+    {
+      "word": "bucket",
+      "start": 103.82,
+      "end": 104.19,
+      "startFrame": 3115,
+      "endFrame": 3126
+    },
+    {
+      "word": "queue",
+      "start": 104.19,
+      "end": 104.42,
+      "startFrame": 3126,
+      "endFrame": 3133
+    },
+    {
+      "word": "opens",
+      "start": 104.42,
+      "end": 104.72,
+      "startFrame": 3133,
+      "endFrame": 3142
+    },
+    {
+      "word": "with",
+      "start": 104.72,
+      "end": 105.11,
+      "startFrame": 3142,
+      "endFrame": 3153
+    },
+    {
+      "word": "45",
+      "start": 105.11,
+      "end": 105.69,
+      "startFrame": 3153,
+      "endFrame": 3171
+    },
+    {
+      "word": "promo",
+      "start": 105.69,
+      "end": 106.18,
+      "startFrame": 3171,
+      "endFrame": 3185
+    },
+    {
+      "word": "seats",
+      "start": 106.18,
+      "end": 106.78,
+      "startFrame": 3185,
+      "endFrame": 3203
+    },
+    {
+      "word": "at",
+      "start": 106.78,
+      "end": 106.86,
+      "startFrame": 3203,
+      "endFrame": 3206
+    },
+    {
+      "word": "$140.",
+      "start": 106.86,
+      "end": 108.16,
+      "startFrame": 3206,
+      "endFrame": 3245
+    },
+    {
+      "word": "Those",
+      "start": 108.16,
+      "end": 108.4,
+      "startFrame": 3245,
+      "endFrame": 3252
+    },
+    {
+      "word": "bargains",
+      "start": 108.4,
+      "end": 108.78,
+      "startFrame": 3252,
+      "endFrame": 3263
+    },
+    {
+      "word": "aren't",
+      "start": 108.78,
+      "end": 109.11,
+      "startFrame": 3263,
+      "endFrame": 3273
+    },
+    {
+      "word": "trying",
+      "start": 109.11,
+      "end": 109.4,
+      "startFrame": 3273,
+      "endFrame": 3282
+    },
+    {
+      "word": "to",
+      "start": 109.4,
+      "end": 109.55,
+      "startFrame": 3282,
+      "endFrame": 3287
+    },
+    {
+      "word": "cover",
+      "start": 109.55,
+      "end": 109.76,
+      "startFrame": 3287,
+      "endFrame": 3293
+    },
+    {
+      "word": "the",
+      "start": 109.76,
+      "end": 109.92,
+      "startFrame": 3293,
+      "endFrame": 3298
+    },
+    {
+      "word": "whole",
+      "start": 109.92,
+      "end": 110.21,
+      "startFrame": 3298,
+      "endFrame": 3306
+    },
+    {
+      "word": "plane,",
+      "start": 110.21,
+      "end": 110.48,
+      "startFrame": 3306,
+      "endFrame": 3314
+    },
+    {
+      "word": "they",
+      "start": 110.48,
+      "end": 110.8,
+      "startFrame": 3314,
+      "endFrame": 3324
+    },
+    {
+      "word": "knock",
+      "start": 110.8,
+      "end": 111.12,
+      "startFrame": 3324,
+      "endFrame": 3334
+    },
+    {
+      "word": "$6,300",
+      "start": 111.12,
+      "end": 112.09,
+      "startFrame": 3334,
+      "endFrame": 3363
+    },
+    {
+      "word": "off",
+      "start": 112.09,
+      "end": 112.32,
+      "startFrame": 3363,
+      "endFrame": 3370
+    },
+    {
+      "word": "that",
+      "start": 112.32,
+      "end": 112.57,
+      "startFrame": 3370,
+      "endFrame": 3377
+    },
+    {
+      "word": "massive",
+      "start": 112.57,
+      "end": 113.04,
+      "startFrame": 3377,
+      "endFrame": 3391
+    },
+    {
+      "word": "fixed",
+      "start": 113.04,
+      "end": 113.48,
+      "startFrame": 3391,
+      "endFrame": 3404
+    },
+    {
+      "word": "bill.",
+      "start": 113.48,
+      "end": 113.92,
+      "startFrame": 3404,
+      "endFrame": 3418
+    },
+    {
+      "word": "45",
+      "start": 113.92,
+      "end": 114.35,
+      "startFrame": 3418,
+      "endFrame": 3431
+    },
+    {
+      "word": "days",
+      "start": 114.35,
+      "end": 114.63,
+      "startFrame": 3431,
+      "endFrame": 3439
+    },
+    {
+      "word": "out,",
+      "start": 114.63,
+      "end": 115.33,
+      "startFrame": 3439,
+      "endFrame": 3460
+    },
+    {
+      "word": "bucket",
+      "start": 115.33,
+      "end": 115.41,
+      "startFrame": 3460,
+      "endFrame": 3462
+    },
+    {
+      "word": "queue",
+      "start": 115.41,
+      "end": 115.76,
+      "startFrame": 3462,
+      "endFrame": 3473
+    },
+    {
+      "word": "shuts",
+      "start": 115.76,
+      "end": 116.12,
+      "startFrame": 3473,
+      "endFrame": 3484
+    },
+    {
+      "word": "off",
+      "start": 116.12,
+      "end": 116.36,
+      "startFrame": 3484,
+      "endFrame": 3491
+    },
+    {
+      "word": "not",
+      "start": 116.36,
+      "end": 116.6,
+      "startFrame": 3491,
+      "endFrame": 3498
+    },
+    {
+      "word": "because",
+      "start": 116.6,
+      "end": 116.84,
+      "startFrame": 3498,
+      "endFrame": 3505
+    },
+    {
+      "word": "the",
+      "start": 116.84,
+      "end": 117.09,
+      "startFrame": 3505,
+      "endFrame": 3513
+    },
+    {
+      "word": "plane",
+      "start": 117.09,
+      "end": 117.51,
+      "startFrame": 3513,
+      "endFrame": 3525
+    },
+    {
+      "word": "is",
+      "start": 117.51,
+      "end": 118.04,
+      "startFrame": 3525,
+      "endFrame": 3541
+    },
+    {
+      "word": "full,",
+      "start": 118.04,
+      "end": 118.1,
+      "startFrame": 3541,
+      "endFrame": 3543
+    },
+    {
+      "word": "but",
+      "start": 118.04,
+      "end": 118.27,
+      "startFrame": 3541,
+      "endFrame": 3548
+    },
+    {
+      "word": "because",
+      "start": 118.27,
+      "end": 118.58,
+      "startFrame": 3548,
+      "endFrame": 3557
+    },
+    {
+      "word": "those",
+      "start": 118.58,
+      "end": 118.85,
+      "startFrame": 3557,
+      "endFrame": 3566
+    },
+    {
+      "word": "45",
+      "start": 118.85,
+      "end": 119.18,
+      "startFrame": 3566,
+      "endFrame": 3575
+    },
+    {
+      "word": "cheap",
+      "start": 119.18,
+      "end": 119.53,
+      "startFrame": 3575,
+      "endFrame": 3586
+    },
+    {
+      "word": "tickets",
+      "start": 119.53,
+      "end": 119.86,
+      "startFrame": 3586,
+      "endFrame": 3596
+    },
+    {
+      "word": "hit",
+      "start": 119.86,
+      "end": 120,
+      "startFrame": 3596,
+      "endFrame": 3600
+    },
+    {
+      "word": "the",
+      "start": 120,
+      "end": 120.15,
+      "startFrame": 3600,
+      "endFrame": 3605
+    },
+    {
+      "word": "cap.",
+      "start": 120.15,
+      "end": 120.52,
+      "startFrame": 3605,
+      "endFrame": 3616
+    },
+    {
+      "word": "Next",
+      "start": 120.52,
+      "end": 120.95,
+      "startFrame": 3616,
+      "endFrame": 3629
+    },
+    {
+      "word": "comes",
+      "start": 120.95,
+      "end": 121.55,
+      "startFrame": 3629,
+      "endFrame": 3647
+    },
+    {
+      "word": "bucket",
+      "start": 121.55,
+      "end": 122.21,
+      "startFrame": 3647,
+      "endFrame": 3666
+    },
+    {
+      "word": "K",
+      "start": 122.21,
+      "end": 122.27,
+      "startFrame": 3666,
+      "endFrame": 3668
+    },
+    {
+      "word": "50",
+      "start": 122.25,
+      "end": 122.9,
+      "startFrame": 3668,
+      "endFrame": 3687
+    },
+    {
+      "word": "seats",
+      "start": 122.9,
+      "end": 123.44,
+      "startFrame": 3687,
+      "endFrame": 3703
+    },
+    {
+      "word": "at",
+      "start": 123.44,
+      "end": 123.66,
+      "startFrame": 3703,
+      "endFrame": 3710
+    },
+    {
+      "word": "$175.",
+      "start": 123.66,
+      "end": 125.32,
+      "startFrame": 3710,
+      "endFrame": 3760
+    },
+    {
+      "word": "Another",
+      "start": 125.32,
+      "end": 126.14,
+      "startFrame": 3760,
+      "endFrame": 3784
+    },
+    {
+      "word": "$8,750",
+      "start": 126.14,
+      "end": 127.92,
+      "startFrame": 3784,
+      "endFrame": 3838
+    },
+    {
+      "word": "and",
+      "start": 127.92,
+      "end": 128.13,
+      "startFrame": 3838,
+      "endFrame": 3844
+    },
+    {
+      "word": "still",
+      "start": 128.13,
+      "end": 128.43,
+      "startFrame": 3844,
+      "endFrame": 3853
+    },
+    {
+      "word": "$17,350",
+      "start": 128.43,
+      "end": 129.57,
+      "startFrame": 3853,
+      "endFrame": 3887
+    },
+    {
+      "word": "in",
+      "start": 129.57,
+      "end": 129.7,
+      "startFrame": 3887,
+      "endFrame": 3891
+    },
+    {
+      "word": "the",
+      "start": 129.7,
+      "end": 129.99,
+      "startFrame": 3891,
+      "endFrame": 3900
+    },
+    {
+      "word": "red.",
+      "start": 129.99,
+      "end": 130.32,
+      "startFrame": 3900,
+      "endFrame": 3910
+    },
+    {
+      "word": "Three",
+      "start": 130.32,
+      "end": 130.92,
+      "startFrame": 3910,
+      "endFrame": 3928
+    },
+    {
+      "word": "weeks",
+      "start": 130.92,
+      "end": 131.52,
+      "startFrame": 3928,
+      "endFrame": 3946
+    },
+    {
+      "word": "out,",
+      "start": 131.52,
+      "end": 132.41,
+      "startFrame": 3946,
+      "endFrame": 3972
+    },
+    {
+      "word": "bucket",
+      "start": 132.41,
+      "end": 132.84,
+      "startFrame": 3972,
+      "endFrame": 3985
+    },
+    {
+      "word": "M",
+      "start": 132.84,
+      "end": 132.96,
+      "startFrame": 3985,
+      "endFrame": 3989
+    },
+    {
+      "word": "opens",
+      "start": 132.96,
+      "end": 133.7,
+      "startFrame": 3989,
+      "endFrame": 4011
+    },
+    {
+      "word": "30",
+      "start": 133.7,
+      "end": 133.97,
+      "startFrame": 4011,
+      "endFrame": 4019
+    },
+    {
+      "word": "seats",
+      "start": 133.97,
+      "end": 134.28,
+      "startFrame": 4019,
+      "endFrame": 4028
+    },
+    {
+      "word": "at",
+      "start": 134.28,
+      "end": 134.56,
+      "startFrame": 4028,
+      "endFrame": 4037
+    },
+    {
+      "word": "$230.",
+      "start": 134.56,
+      "end": 136,
+      "startFrame": 4037,
+      "endFrame": 4080
+    },
+    {
+      "word": "That",
+      "start": 136,
+      "end": 136.44,
+      "startFrame": 4080,
+      "endFrame": 4093
+    },
+    {
+      "word": "adds",
+      "start": 136.44,
+      "end": 136.88,
+      "startFrame": 4093,
+      "endFrame": 4106
+    },
+    {
+      "word": "$6,900.",
+      "start": 136.88,
+      "end": 138.92,
+      "startFrame": 4106,
+      "endFrame": 4168
+    },
+    {
+      "word": "10",
+      "start": 138.92,
+      "end": 139.3,
+      "startFrame": 4168,
+      "endFrame": 4179
+    },
+    {
+      "word": "days",
+      "start": 139.3,
+      "end": 139.55,
+      "startFrame": 4179,
+      "endFrame": 4187
+    },
+    {
+      "word": "out,",
+      "start": 139.55,
+      "end": 139.89,
+      "startFrame": 4187,
+      "endFrame": 4197
+    },
+    {
+      "word": "we're",
+      "start": 139.89,
+      "end": 140.26,
+      "startFrame": 4197,
+      "endFrame": 4208
+    },
+    {
+      "word": "at",
+      "start": 140.26,
+      "end": 140.41,
+      "startFrame": 4208,
+      "endFrame": 4212
+    },
+    {
+      "word": "125",
+      "start": 140.41,
+      "end": 141.1,
+      "startFrame": 4212,
+      "endFrame": 4233
+    },
+    {
+      "word": "passengers,",
+      "start": 141.1,
+      "end": 141.88,
+      "startFrame": 4233,
+      "endFrame": 4256
+    },
+    {
+      "word": "almost",
+      "start": 141.88,
+      "end": 142.35,
+      "startFrame": 4256,
+      "endFrame": 4271
+    },
+    {
+      "word": "70%",
+      "start": 142.35,
+      "end": 142.89,
+      "startFrame": 4271,
+      "endFrame": 4287
+    },
+    {
+      "word": "full,",
+      "start": 142.89,
+      "end": 143.41,
+      "startFrame": 4287,
+      "endFrame": 4302
+    },
+    {
+      "word": "and",
+      "start": 143.41,
+      "end": 143.71,
+      "startFrame": 4302,
+      "endFrame": 4311
+    },
+    {
+      "word": "the",
+      "start": 143.71,
+      "end": 143.81,
+      "startFrame": 4311,
+      "endFrame": 4314
+    },
+    {
+      "word": "flight",
+      "start": 143.81,
+      "end": 144.41,
+      "startFrame": 4314,
+      "endFrame": 4332
+    },
+    {
+      "word": "is",
+      "start": 144.41,
+      "end": 144.47,
+      "startFrame": 4332,
+      "endFrame": 4334
+    },
+    {
+      "word": "still",
+      "start": 144.43,
+      "end": 144.82,
+      "startFrame": 4333,
+      "endFrame": 4345
+    },
+    {
+      "word": "$10,450",
+      "start": 144.82,
+      "end": 146.32,
+      "startFrame": 4345,
+      "endFrame": 4390
+    },
+    {
+      "word": "underwater.",
+      "start": 146.32,
+      "end": 146.88,
+      "startFrame": 4390,
+      "endFrame": 4406
+    },
+    {
+      "word": "Now",
+      "start": 146.88,
+      "end": 147.1,
+      "startFrame": 4406,
+      "endFrame": 4413
+    },
+    {
+      "word": "bucket",
+      "start": 147.1,
+      "end": 147.54,
+      "startFrame": 4413,
+      "endFrame": 4426
+    },
+    {
+      "word": "B",
+      "start": 147.54,
+      "end": 147.64,
+      "startFrame": 4426,
+      "endFrame": 4429
+    },
+    {
+      "word": "unlocks",
+      "start": 147.64,
+      "end": 148.17,
+      "startFrame": 4429,
+      "endFrame": 4445
+    },
+    {
+      "word": "18",
+      "start": 148.17,
+      "end": 148.57,
+      "startFrame": 4445,
+      "endFrame": 4457
+    },
+    {
+      "word": "flexible",
+      "start": 148.57,
+      "end": 149.16,
+      "startFrame": 4457,
+      "endFrame": 4475
+    },
+    {
+      "word": "seats",
+      "start": 149.16,
+      "end": 149.56,
+      "startFrame": 4475,
+      "endFrame": 4487
+    },
+    {
+      "word": "at",
+      "start": 149.56,
+      "end": 149.75,
+      "startFrame": 4487,
+      "endFrame": 4493
+    },
+    {
+      "word": "$360,",
+      "start": 149.75,
+      "end": 151.36,
+      "startFrame": 4493,
+      "endFrame": 4541
+    },
+    {
+      "word": "$6,480",
+      "start": 151.36,
+      "end": 151.77,
+      "startFrame": 4541,
+      "endFrame": 4553
+    },
+    {
+      "word": "more.",
+      "start": 151.77,
+      "end": 152,
+      "startFrame": 4553,
+      "endFrame": 4560
+    },
+    {
+      "word": "Look",
+      "start": 152,
+      "end": 152.35,
+      "startFrame": 4560,
+      "endFrame": 4571
+    },
+    {
+      "word": "at",
+      "start": 152.35,
+      "end": 152.52,
+      "startFrame": 4571,
+      "endFrame": 4576
+    },
+    {
+      "word": "the",
+      "start": 152.52,
+      "end": 152.78,
+      "startFrame": 4576,
+      "endFrame": 4583
+    },
+    {
+      "word": "scoreboard",
+      "start": 152.78,
+      "end": 153.67,
+      "startFrame": 4583,
+      "endFrame": 4610
+    },
+    {
+      "word": "three",
+      "start": 153.67,
+      "end": 154.11,
+      "startFrame": 4610,
+      "endFrame": 4623
+    },
+    {
+      "word": "days",
+      "start": 154.11,
+      "end": 154.46,
+      "startFrame": 4623,
+      "endFrame": 4634
+    },
+    {
+      "word": "before",
+      "start": 154.46,
+      "end": 154.99,
+      "startFrame": 4634,
+      "endFrame": 4650
+    },
+    {
+      "word": "takeoff.",
+      "start": 154.99,
+      "end": 155.92,
+      "startFrame": 4650,
+      "endFrame": 4678
+    },
+    {
+      "word": "143",
+      "start": 155.92,
+      "end": 156.57,
+      "startFrame": 4678,
+      "endFrame": 4697
+    },
+    {
+      "word": "people",
+      "start": 156.57,
+      "end": 157.09,
+      "startFrame": 4697,
+      "endFrame": 4713
+    },
+    {
+      "word": "have",
+      "start": 157.09,
+      "end": 157.28,
+      "startFrame": 4713,
+      "endFrame": 4718
+    },
+    {
+      "word": "already",
+      "start": 157.28,
+      "end": 157.78,
+      "startFrame": 4718,
+      "endFrame": 4733
+    },
+    {
+      "word": "bought",
+      "start": 157.78,
+      "end": 158.2,
+      "startFrame": 4733,
+      "endFrame": 4746
+    },
+    {
+      "word": "tickets.",
+      "start": 158.2,
+      "end": 158.96,
+      "startFrame": 4746,
+      "endFrame": 4769
+    },
+    {
+      "word": "The",
+      "start": 158.96,
+      "end": 159.2,
+      "startFrame": 4769,
+      "endFrame": 4776
+    },
+    {
+      "word": "cabin",
+      "start": 159.2,
+      "end": 159.65,
+      "startFrame": 4776,
+      "endFrame": 4790
+    },
+    {
+      "word": "looks",
+      "start": 159.65,
+      "end": 159.96,
+      "startFrame": 4790,
+      "endFrame": 4799
+    },
+    {
+      "word": "packed.",
+      "start": 159.96,
+      "end": 160.72,
+      "startFrame": 4799,
+      "endFrame": 4822
+    },
+    {
+      "word": "Yet",
+      "start": 160.72,
+      "end": 160.97,
+      "startFrame": 4822,
+      "endFrame": 4829
+    },
+    {
+      "word": "the",
+      "start": 160.97,
+      "end": 161.22,
+      "startFrame": 4829,
+      "endFrame": 4837
+    },
+    {
+      "word": "flight",
+      "start": 161.22,
+      "end": 161.72,
+      "startFrame": 4837,
+      "endFrame": 4852
+    },
+    {
+      "word": "is",
+      "start": 161.72,
+      "end": 161.89,
+      "startFrame": 4852,
+      "endFrame": 4857
+    },
+    {
+      "word": "still",
+      "start": 161.89,
+      "end": 162.29,
+      "startFrame": 4857,
+      "endFrame": 4869
+    },
+    {
+      "word": "$3,970",
+      "start": 162.29,
+      "end": 163.53,
+      "startFrame": 4869,
+      "endFrame": 4906
+    },
+    {
+      "word": "in",
+      "start": 163.53,
+      "end": 163.69,
+      "startFrame": 4906,
+      "endFrame": 4911
+    },
+    {
+      "word": "the",
+      "start": 163.69,
+      "end": 163.94,
+      "startFrame": 4911,
+      "endFrame": 4918
+    },
+    {
+      "word": "red.",
+      "start": 163.94,
+      "end": 164.48,
+      "startFrame": 4918,
+      "endFrame": 4934
+    },
+    {
+      "word": "Then",
+      "start": 164.48,
+      "end": 164.75,
+      "startFrame": 4934,
+      "endFrame": 4943
+    },
+    {
+      "word": "the",
+      "start": 164.75,
+      "end": 164.95,
+      "startFrame": 4943,
+      "endFrame": 4949
+    },
+    {
+      "word": "final",
+      "start": 164.95,
+      "end": 165.28,
+      "startFrame": 4949,
+      "endFrame": 4958
+    },
+    {
+      "word": "10",
+      "start": 165.28,
+      "end": 165.68,
+      "startFrame": 4958,
+      "endFrame": 4970
+    },
+    {
+      "word": "buyers",
+      "start": 165.68,
+      "end": 166.14,
+      "startFrame": 4970,
+      "endFrame": 4984
+    },
+    {
+      "word": "click",
+      "start": 166.14,
+      "end": 166.72,
+      "startFrame": 4984,
+      "endFrame": 5002
+    },
+    {
+      "word": "book,",
+      "start": 166.72,
+      "end": 166.78,
+      "startFrame": 5002,
+      "endFrame": 5003
+    },
+    {
+      "word": "bucket",
+      "start": 166.76,
+      "end": 167.55,
+      "startFrame": 5003,
+      "endFrame": 5027
+    },
+    {
+      "word": "Y,",
+      "start": 167.55,
+      "end": 167.77,
+      "startFrame": 5027,
+      "endFrame": 5033
+    },
+    {
+      "word": "$680",
+      "start": 167.77,
+      "end": 168.67,
+      "startFrame": 5033,
+      "endFrame": 5060
+    },
+    {
+      "word": "each.",
+      "start": 168.67,
+      "end": 169.44,
+      "startFrame": 5060,
+      "endFrame": 5083
+    },
+    {
+      "word": "Five",
+      "start": 169.47,
+      "end": 169.72,
+      "startFrame": 5084,
+      "endFrame": 5092
+    },
+    {
+      "word": "seats",
+      "start": 169.72,
+      "end": 170.07,
+      "startFrame": 5092,
+      "endFrame": 5102
+    },
+    {
+      "word": "in",
+      "start": 170.07,
+      "end": 170.21,
+      "startFrame": 5102,
+      "endFrame": 5106
+    },
+    {
+      "word": "seat,",
+      "start": 170.21,
+      "end": 170.63,
+      "startFrame": 5106,
+      "endFrame": 5119
+    },
+    {
+      "word": "$148,",
+      "start": 170.63,
+      "end": 171.48,
+      "startFrame": 5119,
+      "endFrame": 5144
+    },
+    {
+      "word": "still",
+      "start": 171.48,
+      "end": 171.92,
+      "startFrame": 5144,
+      "endFrame": 5158
+    },
+    {
+      "word": "$570",
+      "start": 171.92,
+      "end": 172.72,
+      "startFrame": 5158,
+      "endFrame": 5182
+    },
+    {
+      "word": "short.",
+      "start": 172.72,
+      "end": 173.4,
+      "startFrame": 5182,
+      "endFrame": 5202
+    },
+    {
+      "word": "Seat",
+      "start": 173.4,
+      "end": 173.79,
+      "startFrame": 5202,
+      "endFrame": 5214
+    },
+    {
+      "word": "number",
+      "start": 173.79,
+      "end": 174.38,
+      "startFrame": 5214,
+      "endFrame": 5231
+    },
+    {
+      "word": "149,",
+      "start": 174.38,
+      "end": 175.48,
+      "startFrame": 5231,
+      "endFrame": 5264
+    },
+    {
+      "word": "the",
+      "start": 175.48,
+      "end": 175.68,
+      "startFrame": 5264,
+      "endFrame": 5270
+    },
+    {
+      "word": "sixth",
+      "start": 175.68,
+      "end": 176.01,
+      "startFrame": 5270,
+      "endFrame": 5280
+    },
+    {
+      "word": "last",
+      "start": 176.01,
+      "end": 176.28,
+      "startFrame": 5280,
+      "endFrame": 5288
+    },
+    {
+      "word": "minute",
+      "start": 176.28,
+      "end": 176.67,
+      "startFrame": 5288,
+      "endFrame": 5300
+    },
+    {
+      "word": "buyer,",
+      "start": 176.67,
+      "end": 177.04,
+      "startFrame": 5300,
+      "endFrame": 5311
+    },
+    {
+      "word": "finally",
+      "start": 177.04,
+      "end": 177.53,
+      "startFrame": 5311,
+      "endFrame": 5326
+    },
+    {
+      "word": "flips",
+      "start": 177.53,
+      "end": 177.97,
+      "startFrame": 5326,
+      "endFrame": 5339
+    },
+    {
+      "word": "this",
+      "start": 177.97,
+      "end": 178.21,
+      "startFrame": 5339,
+      "endFrame": 5346
+    },
+    {
+      "word": "flight",
+      "start": 178.21,
+      "end": 178.58,
+      "startFrame": 5346,
+      "endFrame": 5357
+    },
+    {
+      "word": "green",
+      "start": 178.58,
+      "end": 178.93,
+      "startFrame": 5357,
+      "endFrame": 5368
+    },
+    {
+      "word": "by",
+      "start": 178.93,
+      "end": 179.07,
+      "startFrame": 5368,
+      "endFrame": 5372
+    },
+    {
+      "word": "$110.",
+      "start": 179.07,
+      "end": 180.04,
+      "startFrame": 5372,
+      "endFrame": 5401
+    },
+    {
+      "word": "When",
+      "start": 180.04,
+      "end": 180.33,
+      "startFrame": 5401,
+      "endFrame": 5410
+    },
+    {
+      "word": "the",
+      "start": 180.33,
+      "end": 180.64,
+      "startFrame": 5410,
+      "endFrame": 5419
+    },
+    {
+      "word": "door",
+      "start": 180.64,
+      "end": 180.84,
+      "startFrame": 5419,
+      "endFrame": 5425
+    },
+    {
+      "word": "closes",
+      "start": 180.84,
+      "end": 181.28,
+      "startFrame": 5425,
+      "endFrame": 5438
+    },
+    {
+      "word": "with",
+      "start": 181.28,
+      "end": 181.57,
+      "startFrame": 5438,
+      "endFrame": 5447
+    },
+    {
+      "word": "27",
+      "start": 181.57,
+      "end": 182.01,
+      "startFrame": 5447,
+      "endFrame": 5460
+    },
+    {
+      "word": "empty",
+      "start": 182.01,
+      "end": 182.38,
+      "startFrame": 5460,
+      "endFrame": 5471
+    },
+    {
+      "word": "seats,",
+      "start": 182.38,
+      "end": 182.8,
+      "startFrame": 5471,
+      "endFrame": 5484
+    },
+    {
+      "word": "total",
+      "start": 182.8,
+      "end": 183.33,
+      "startFrame": 5484,
+      "endFrame": 5500
+    },
+    {
+      "word": "revenue",
+      "start": 183.33,
+      "end": 184.18,
+      "startFrame": 5500,
+      "endFrame": 5525
+    },
+    {
+      "word": "is",
+      "start": 184.18,
+      "end": 184.29,
+      "startFrame": 5525,
+      "endFrame": 5529
+    },
+    {
+      "word": "$35,230.",
+      "start": 184.29,
+      "end": 186.56,
+      "startFrame": 5529,
+      "endFrame": 5597
+    },
+    {
+      "word": "Subtract",
+      "start": 186.56,
+      "end": 187.3,
+      "startFrame": 5597,
+      "endFrame": 5619
+    },
+    {
+      "word": "the",
+      "start": 187.3,
+      "end": 187.58,
+      "startFrame": 5619,
+      "endFrame": 5627
+    },
+    {
+      "word": "$32,400",
+      "start": 187.58,
+      "end": 189.2,
+      "startFrame": 5627,
+      "endFrame": 5676
+    },
+    {
+      "word": "cost,",
+      "start": 189.2,
+      "end": 189.64,
+      "startFrame": 5676,
+      "endFrame": 5689
+    },
+    {
+      "word": "and",
+      "start": 189.64,
+      "end": 190.01,
+      "startFrame": 5689,
+      "endFrame": 5700
+    },
+    {
+      "word": "this",
+      "start": 190.01,
+      "end": 190.29,
+      "startFrame": 5700,
+      "endFrame": 5709
+    },
+    {
+      "word": "flight",
+      "start": 190.29,
+      "end": 190.81,
+      "startFrame": 5709,
+      "endFrame": 5724
+    },
+    {
+      "word": "clears",
+      "start": 190.81,
+      "end": 191.25,
+      "startFrame": 5724,
+      "endFrame": 5738
+    },
+    {
+      "word": "$2830,",
+      "start": 191.25,
+      "end": 192.4,
+      "startFrame": 5738,
+      "endFrame": 5772
+    },
+    {
+      "word": "about",
+      "start": 192.4,
+      "end": 192.76,
+      "startFrame": 5772,
+      "endFrame": 5783
+    },
+    {
+      "word": "an",
+      "start": 192.76,
+      "end": 192.94,
+      "startFrame": 5783,
+      "endFrame": 5788
+    },
+    {
+      "word": "8%",
+      "start": 192.94,
+      "end": 193.18,
+      "startFrame": 5788,
+      "endFrame": 5795
+    },
+    {
+      "word": "operating",
+      "start": 193.18,
+      "end": 193.83,
+      "startFrame": 5795,
+      "endFrame": 5815
+    },
+    {
+      "word": "margin.",
+      "start": 193.83,
+      "end": 194.52,
+      "startFrame": 5815,
+      "endFrame": 5836
+    },
+    {
+      "word": "Now",
+      "start": 194.52,
+      "end": 194.74,
+      "startFrame": 5836,
+      "endFrame": 5842
+    },
+    {
+      "word": "look",
+      "start": 194.74,
+      "end": 195.03,
+      "startFrame": 5842,
+      "endFrame": 5851
+    },
+    {
+      "word": "at",
+      "start": 195.03,
+      "end": 195.18,
+      "startFrame": 5851,
+      "endFrame": 5855
+    },
+    {
+      "word": "one",
+      "start": 195.18,
+      "end": 195.4,
+      "startFrame": 5855,
+      "endFrame": 5862
+    },
+    {
+      "word": "ridiculous",
+      "start": 195.4,
+      "end": 196.14,
+      "startFrame": 5862,
+      "endFrame": 5884
+    },
+    {
+      "word": "side-by-side",
+      "start": 196.14,
+      "end": 197,
+      "startFrame": 5884,
+      "endFrame": 5910
+    },
+    {
+      "word": "comparison.",
+      "start": 197,
+      "end": 198.04,
+      "startFrame": 5910,
+      "endFrame": 5941
+    },
+    {
+      "word": "45",
+      "start": 198.11,
+      "end": 198.52,
+      "startFrame": 5943,
+      "endFrame": 5956
+    },
+    {
+      "word": "early",
+      "start": 198.52,
+      "end": 198.92,
+      "startFrame": 5956,
+      "endFrame": 5968
+    },
+    {
+      "word": "bird",
+      "start": 198.92,
+      "end": 199.24,
+      "startFrame": 5968,
+      "endFrame": 5977
+    },
+    {
+      "word": "passengers",
+      "start": 199.24,
+      "end": 200.04,
+      "startFrame": 5977,
+      "endFrame": 6001
+    },
+    {
+      "word": "paid",
+      "start": 200.04,
+      "end": 200.36,
+      "startFrame": 6001,
+      "endFrame": 6011
+    },
+    {
+      "word": "$140",
+      "start": 200.36,
+      "end": 201.16,
+      "startFrame": 6011,
+      "endFrame": 6035
+    },
+    {
+      "word": "each",
+      "start": 201.16,
+      "end": 201.48,
+      "startFrame": 6035,
+      "endFrame": 6044
+    },
+    {
+      "word": "combined.",
+      "start": 201.48,
+      "end": 202.16,
+      "startFrame": 6044,
+      "endFrame": 6065
+    },
+    {
+      "word": "They",
+      "start": 202.16,
+      "end": 202.45,
+      "startFrame": 6065,
+      "endFrame": 6074
+    },
+    {
+      "word": "brought",
+      "start": 202.45,
+      "end": 202.97,
+      "startFrame": 6074,
+      "endFrame": 6089
+    },
+    {
+      "word": "in",
+      "start": 202.97,
+      "end": 203.12,
+      "startFrame": 6089,
+      "endFrame": 6094
+    },
+    {
+      "word": "$6,300.",
+      "start": 203.12,
+      "end": 204.48,
+      "startFrame": 6094,
+      "endFrame": 6134
+    },
+    {
+      "word": "Just",
+      "start": 204.48,
+      "end": 204.85,
+      "startFrame": 6134,
+      "endFrame": 6146
+    },
+    {
+      "word": "10",
+      "start": 204.85,
+      "end": 205.01,
+      "startFrame": 6146,
+      "endFrame": 6150
+    },
+    {
+      "word": "last",
+      "start": 205.01,
+      "end": 205.23,
+      "startFrame": 6150,
+      "endFrame": 6157
+    },
+    {
+      "word": "minute",
+      "start": 205.23,
+      "end": 205.56,
+      "startFrame": 6157,
+      "endFrame": 6167
+    },
+    {
+      "word": "passengers",
+      "start": 205.56,
+      "end": 206.14,
+      "startFrame": 6167,
+      "endFrame": 6184
+    },
+    {
+      "word": "paid",
+      "start": 206.14,
+      "end": 206.38,
+      "startFrame": 6184,
+      "endFrame": 6191
+    },
+    {
+      "word": "$680",
+      "start": 206.38,
+      "end": 207.41,
+      "startFrame": 6191,
+      "endFrame": 6222
+    },
+    {
+      "word": "each",
+      "start": 207.41,
+      "end": 207.85,
+      "startFrame": 6222,
+      "endFrame": 6236
+    },
+    {
+      "word": "combined.",
+      "start": 207.85,
+      "end": 208.68,
+      "startFrame": 6236,
+      "endFrame": 6260
+    },
+    {
+      "word": "They",
+      "start": 208.68,
+      "end": 209.04,
+      "startFrame": 6260,
+      "endFrame": 6271
+    },
+    {
+      "word": "brought",
+      "start": 209.04,
+      "end": 209.68,
+      "startFrame": 6271,
+      "endFrame": 6290
+    },
+    {
+      "word": "in",
+      "start": 209.68,
+      "end": 209.89,
+      "startFrame": 6290,
+      "endFrame": 6297
+    },
+    {
+      "word": "$6,800.",
+      "start": 209.89,
+      "end": 211.52,
+      "startFrame": 6297,
+      "endFrame": 6346
+    },
+    {
+      "word": "$500",
+      "start": 211.52,
+      "end": 212.27,
+      "startFrame": 6346,
+      "endFrame": 6368
+    },
+    {
+      "word": "more",
+      "start": 212.27,
+      "end": 212.57,
+      "startFrame": 6368,
+      "endFrame": 6377
+    },
+    {
+      "word": "from",
+      "start": 212.57,
+      "end": 212.87,
+      "startFrame": 6377,
+      "endFrame": 6386
+    },
+    {
+      "word": "35",
+      "start": 212.87,
+      "end": 213.32,
+      "startFrame": 6386,
+      "endFrame": 6400
+    },
+    {
+      "word": "fewer",
+      "start": 213.32,
+      "end": 213.69,
+      "startFrame": 6400,
+      "endFrame": 6411
+    },
+    {
+      "word": "people.",
+      "start": 213.69,
+      "end": 214.4,
+      "startFrame": 6411,
+      "endFrame": 6432
+    },
+    {
+      "word": "So",
+      "start": 214.4,
+      "end": 214.55,
+      "startFrame": 6432,
+      "endFrame": 6437
+    },
+    {
+      "word": "seat",
+      "start": 214.55,
+      "end": 214.89,
+      "startFrame": 6437,
+      "endFrame": 6447
+    },
+    {
+      "word": "14A",
+      "start": 214.89,
+      "end": 215.37,
+      "startFrame": 6447,
+      "endFrame": 6461
+    },
+    {
+      "word": "isn't",
+      "start": 215.37,
+      "end": 215.78,
+      "startFrame": 6461,
+      "endFrame": 6473
+    },
+    {
+      "word": "cheap",
+      "start": 215.78,
+      "end": 216.13,
+      "startFrame": 6473,
+      "endFrame": 6484
+    },
+    {
+      "word": "out",
+      "start": 216.13,
+      "end": 216.36,
+      "startFrame": 6484,
+      "endFrame": 6491
+    },
+    {
+      "word": "of",
+      "start": 216.36,
+      "end": 216.51,
+      "startFrame": 6491,
+      "endFrame": 6495
+    },
+    {
+      "word": "kindness,",
+      "start": 216.51,
+      "end": 217.16,
+      "startFrame": 6495,
+      "endFrame": 6515
+    },
+    {
+      "word": "and",
+      "start": 217.16,
+      "end": 217.41,
+      "startFrame": 6515,
+      "endFrame": 6522
+    },
+    {
+      "word": "seat",
+      "start": 217.41,
+      "end": 217.85,
+      "startFrame": 6522,
+      "endFrame": 6536
+    },
+    {
+      "word": "14B",
+      "start": 217.85,
+      "end": 218.34,
+      "startFrame": 6536,
+      "endFrame": 6550
+    },
+    {
+      "word": "isn't",
+      "start": 218.34,
+      "end": 218.76,
+      "startFrame": 6550,
+      "endFrame": 6563
+    },
+    {
+      "word": "random",
+      "start": 218.76,
+      "end": 219.7,
+      "startFrame": 6563,
+      "endFrame": 6591
+    },
+    {
+      "word": "greed.",
+      "start": 219.7,
+      "end": 220,
+      "startFrame": 6591,
+      "endFrame": 6600
+    },
+    {
+      "word": "Early",
+      "start": 220,
+      "end": 220.35,
+      "startFrame": 6600,
+      "endFrame": 6611
+    },
+    {
+      "word": "planners",
+      "start": 220.35,
+      "end": 220.75,
+      "startFrame": 6611,
+      "endFrame": 6623
+    },
+    {
+      "word": "lock",
+      "start": 220.75,
+      "end": 220.98,
+      "startFrame": 6623,
+      "endFrame": 6629
+    },
+    {
+      "word": "in",
+      "start": 220.98,
+      "end": 221.09,
+      "startFrame": 6629,
+      "endFrame": 6633
+    },
+    {
+      "word": "the",
+      "start": 221.09,
+      "end": 221.26,
+      "startFrame": 6633,
+      "endFrame": 6638
+    },
+    {
+      "word": "base",
+      "start": 221.26,
+      "end": 221.52,
+      "startFrame": 6638,
+      "endFrame": 6646
+    },
+    {
+      "word": "so",
+      "start": 221.52,
+      "end": 221.79,
+      "startFrame": 6646,
+      "endFrame": 6654
+    },
+    {
+      "word": "the",
+      "start": 221.79,
+      "end": 221.87,
+      "startFrame": 6654,
+      "endFrame": 6656
+    },
+    {
+      "word": "plane",
+      "start": 221.87,
+      "end": 222.26,
+      "startFrame": 6656,
+      "endFrame": 6668
+    },
+    {
+      "word": "can",
+      "start": 222.26,
+      "end": 222.43,
+      "startFrame": 6668,
+      "endFrame": 6673
+    },
+    {
+      "word": "fly.",
+      "start": 222.43,
+      "end": 222.88,
+      "startFrame": 6673,
+      "endFrame": 6686
+    },
+    {
+      "word": "Urgent",
+      "start": 222.88,
+      "end": 223.27,
+      "startFrame": 6686,
+      "endFrame": 6698
+    },
+    {
+      "word": "travelers",
+      "start": 223.27,
+      "end": 223.79,
+      "startFrame": 6698,
+      "endFrame": 6714
+    },
+    {
+      "word": "absorb",
+      "start": 223.79,
+      "end": 224.15,
+      "startFrame": 6714,
+      "endFrame": 6725
+    },
+    {
+      "word": "the",
+      "start": 224.15,
+      "end": 224.33,
+      "startFrame": 6725,
+      "endFrame": 6730
+    },
+    {
+      "word": "empty",
+      "start": 224.33,
+      "end": 224.63,
+      "startFrame": 6730,
+      "endFrame": 6739
+    },
+    {
+      "word": "seat",
+      "start": 224.63,
+      "end": 224.87,
+      "startFrame": 6739,
+      "endFrame": 6746
+    },
+    {
+      "word": "risk",
+      "start": 224.87,
+      "end": 225.16,
+      "startFrame": 6746,
+      "endFrame": 6755
+    },
+    {
+      "word": "and",
+      "start": 225.16,
+      "end": 225.34,
+      "startFrame": 6755,
+      "endFrame": 6760
+    },
+    {
+      "word": "push",
+      "start": 225.34,
+      "end": 225.56,
+      "startFrame": 6760,
+      "endFrame": 6767
+    },
+    {
+      "word": "the",
+      "start": 225.56,
+      "end": 225.73,
+      "startFrame": 6767,
+      "endFrame": 6772
+    },
+    {
+      "word": "flight",
+      "start": 225.73,
+      "end": 226.14,
+      "startFrame": 6772,
+      "endFrame": 6784
+    },
+    {
+      "word": "into",
+      "start": 226.14,
+      "end": 226.35,
+      "startFrame": 6784,
+      "endFrame": 6791
+    },
+    {
+      "word": "profit.",
+      "start": 226.35,
+      "end": 226.68,
+      "startFrame": 6791,
+      "endFrame": 6800
+    },
+    {
+      "word": "Which",
+      "start": 226.68,
+      "end": 226.98,
+      "startFrame": 6800,
+      "endFrame": 6809
+    },
+    {
+      "word": "leaves",
+      "start": 226.98,
+      "end": 227.35,
+      "startFrame": 6809,
+      "endFrame": 6821
+    },
+    {
+      "word": "one",
+      "start": 227.35,
+      "end": 227.53,
+      "startFrame": 6821,
+      "endFrame": 6826
+    },
+    {
+      "word": "bigger",
+      "start": 227.53,
+      "end": 227.9,
+      "startFrame": 6826,
+      "endFrame": 6837
+    },
+    {
+      "word": "question.",
+      "start": 227.9,
+      "end": 228.6,
+      "startFrame": 6837,
+      "endFrame": 6858
+    },
+    {
+      "word": "Airlines",
+      "start": 228.6,
+      "end": 228.99,
+      "startFrame": 6858,
+      "endFrame": 6870
+    },
+    {
+      "word": "aren't",
+      "start": 228.99,
+      "end": 229.3,
+      "startFrame": 6870,
+      "endFrame": 6879
+    },
+    {
+      "word": "the",
+      "start": 229.3,
+      "end": 229.45,
+      "startFrame": 6879,
+      "endFrame": 6884
+    },
+    {
+      "word": "only",
+      "start": 229.45,
+      "end": 229.65,
+      "startFrame": 6884,
+      "endFrame": 6890
+    },
+    {
+      "word": "business",
+      "start": 229.65,
+      "end": 230.07,
+      "startFrame": 6890,
+      "endFrame": 6902
+    },
+    {
+      "word": "charging",
+      "start": 230.07,
+      "end": 230.52,
+      "startFrame": 6902,
+      "endFrame": 6916
+    },
+    {
+      "word": "totally",
+      "start": 230.52,
+      "end": 230.94,
+      "startFrame": 6916,
+      "endFrame": 6928
+    },
+    {
+      "word": "different",
+      "start": 230.94,
+      "end": 231.39,
+      "startFrame": 6928,
+      "endFrame": 6942
+    },
+    {
+      "word": "invisible",
+      "start": 231.39,
+      "end": 231.88,
+      "startFrame": 6942,
+      "endFrame": 6956
+    },
+    {
+      "word": "prices",
+      "start": 231.88,
+      "end": 232.24,
+      "startFrame": 6956,
+      "endFrame": 6967
+    },
+    {
+      "word": "for",
+      "start": 232.24,
+      "end": 232.48,
+      "startFrame": 6967,
+      "endFrame": 6974
+    },
+    {
+      "word": "the",
+      "start": 232.48,
+      "end": 232.72,
+      "startFrame": 6974,
+      "endFrame": 6982
+    },
+    {
+      "word": "exact",
+      "start": 232.72,
+      "end": 233.17,
+      "startFrame": 6982,
+      "endFrame": 6995
+    },
+    {
+      "word": "same",
+      "start": 233.17,
+      "end": 233.84,
+      "startFrame": 6995,
+      "endFrame": 7015
+    },
+    {
+      "word": "thing.",
+      "start": 233.84,
+      "end": 234.12,
+      "startFrame": 7015,
+      "endFrame": 7024
+    },
+    {
+      "word": "Watch",
+      "start": 234.12,
+      "end": 234.42,
+      "startFrame": 7024,
+      "endFrame": 7033
+    },
+    {
+      "word": "what",
+      "start": 234.42,
+      "end": 234.63,
+      "startFrame": 7033,
+      "endFrame": 7039
+    },
+    {
+      "word": "happens",
+      "start": 234.63,
+      "end": 235.04,
+      "startFrame": 7039,
+      "endFrame": 7051
+    },
+    {
+      "word": "when",
+      "start": 235.04,
+      "end": 235.24,
+      "startFrame": 7051,
+      "endFrame": 7057
+    },
+    {
+      "word": "the",
+      "start": 235.24,
+      "end": 235.39,
+      "startFrame": 7057,
+      "endFrame": 7062
+    },
+    {
+      "word": "zero",
+      "start": 235.39,
+      "end": 235.59,
+      "startFrame": 7062,
+      "endFrame": 7068
+    },
+    {
+      "word": "percent",
+      "start": 235.59,
+      "end": 235.95,
+      "startFrame": 7068,
+      "endFrame": 7079
+    },
+    {
+      "word": "interest",
+      "start": 235.95,
+      "end": 236.4,
+      "startFrame": 7079,
+      "endFrame": 7092
+    },
+    {
+      "word": "by",
+      "start": 236.4,
+      "end": 236.53,
+      "startFrame": 7092,
+      "endFrame": 7096
+    },
+    {
+      "word": "now",
+      "start": 236.53,
+      "end": 236.73,
+      "startFrame": 7096,
+      "endFrame": 7102
+    },
+    {
+      "word": "pay",
+      "start": 236.73,
+      "end": 236.93,
+      "startFrame": 7102,
+      "endFrame": 7108
+    },
+    {
+      "word": "later",
+      "start": 236.93,
+      "end": 237.27,
+      "startFrame": 7108,
+      "endFrame": 7118
+    },
+    {
+      "word": "button",
+      "start": 237.27,
+      "end": 237.72,
+      "startFrame": 7118,
+      "endFrame": 7132
+    },
+    {
+      "word": "runs",
+      "start": 237.72,
+      "end": 238.04,
+      "startFrame": 7132,
+      "endFrame": 7141
+    },
+    {
+      "word": "the",
+      "start": 238.04,
+      "end": 238.22,
+      "startFrame": 7141,
+      "endFrame": 7147
+    },
+    {
+      "word": "same",
+      "start": 238.22,
+      "end": 238.54,
+      "startFrame": 7147,
+      "endFrame": 7156
+    },
+    {
+      "word": "quiet",
+      "start": 238.54,
+      "end": 238.88,
+      "startFrame": 7156,
+      "endFrame": 7166
+    },
+    {
+      "word": "margin",
+      "start": 238.88,
+      "end": 239.28,
+      "startFrame": 7166,
+      "endFrame": 7178
+    },
+    {
+      "word": "game",
+      "start": 239.28,
+      "end": 239.52,
+      "startFrame": 7178,
+      "endFrame": 7186
+    },
+    {
+      "word": "on",
+      "start": 239.52,
+      "end": 239.62,
+      "startFrame": 7186,
+      "endFrame": 7189
+    },
+    {
+      "word": "your",
+      "start": 239.62,
+      "end": 239.82,
+      "startFrame": 7189,
+      "endFrame": 7195
+    },
+    {
+      "word": "checkout",
+      "start": 239.82,
+      "end": 240.22,
+      "startFrame": 7195,
+      "endFrame": 7207
+    },
+    {
+      "word": "screen.",
+      "start": 240.22,
+      "end": 240.68,
+      "startFrame": 7207,
+      "endFrame": 7220
+    },
+    {
+      "word": "Subscribe",
+      "start": 240.68,
+      "end": 241.33,
+      "startFrame": 7220,
+      "endFrame": 7240
+    },
+    {
+      "word": "to",
+      "start": 241.33,
+      "end": 241.47,
+      "startFrame": 7240,
+      "endFrame": 7244
+    },
+    {
+      "word": "Draw",
+      "start": 241.47,
+      "end": 241.76,
+      "startFrame": 7244,
+      "endFrame": 7253
+    },
+    {
+      "word": "on",
+      "start": 241.76,
+      "end": 241.9,
+      "startFrame": 7253,
+      "endFrame": 7257
+    },
+    {
+      "word": "Logic",
+      "start": 241.9,
+      "end": 242.28,
+      "startFrame": 7257,
+      "endFrame": 7268
+    },
+    {
+      "word": "so",
+      "start": 242.28,
+      "end": 242.36,
+      "startFrame": 7268,
+      "endFrame": 7271
+    },
+    {
+      "word": "you",
+      "start": 242.36,
+      "end": 242.49,
+      "startFrame": 7271,
+      "endFrame": 7275
+    },
+    {
+      "word": "don't",
+      "start": 242.49,
+      "end": 242.7,
+      "startFrame": 7275,
+      "endFrame": 7281
+    },
+    {
+      "word": "miss",
+      "start": 242.7,
+      "end": 242.88,
+      "startFrame": 7281,
+      "endFrame": 7286
+    },
+    {
+      "word": "that",
+      "start": 242.88,
+      "end": 243.11,
+      "startFrame": 7286,
+      "endFrame": 7293
+    },
+    {
+      "word": "breakdown.",
+      "start": 243.11,
+      "end": 243.6,
+      "startFrame": 7293,
+      "endFrame": 7308
+    },
+    {
+      "word": "See",
+      "start": 243.6,
+      "end": 243.77,
+      "startFrame": 7308,
+      "endFrame": 7313
+    },
+    {
+      "word": "you",
+      "start": 243.77,
+      "end": 243.94,
+      "startFrame": 7313,
+      "endFrame": 7318
+    },
+    {
+      "word": "in",
+      "start": 243.94,
+      "end": 244.05,
+      "startFrame": 7318,
+      "endFrame": 7322
+    },
+    {
+      "word": "the",
+      "start": 244.05,
+      "end": 244.22,
+      "startFrame": 7322,
+      "endFrame": 7327
+    },
+    {
+      "word": "next",
+      "start": 244.22,
+      "end": 244.45,
+      "startFrame": 7327,
+      "endFrame": 7334
+    },
+    {
+      "word": "sketch.",
+      "start": 244.45,
+      "end": 245,
+      "startFrame": 7334,
+      "endFrame": 7350
+    }
+  ]
+}

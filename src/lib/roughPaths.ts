@@ -68,6 +68,13 @@ export function evolveRoughStroke(d: string, progress: number): EvolvedStroke {
       strokeDashoffset: 0,
     };
   }
+  if (clamped >= 0.999) {
+    return {
+      visible: true,
+      strokeDasharray: 'none',
+      strokeDashoffset: 0,
+    };
+  }
   const {strokeDasharray, strokeDashoffset} = evolvePath(clamped, d);
   return {
     visible: true,

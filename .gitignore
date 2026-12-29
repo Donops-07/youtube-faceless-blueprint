@@ -14,3 +14,9 @@ __pycache__/
 *.pyc
 *.pyo
 **/voiceover_clean.wav
+tmp/
+public/voiceover.wav
+assets/airplane-seats/
+assets/voiceover*.m4a
+test_*.wav
+test_*.mp4

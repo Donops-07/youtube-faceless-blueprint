@@ -1,0 +1,18 @@
+{
+  "channel": "Drawn Logic",
+  "handle": "@drawnlogiclab",
+  "engine": "ptts",
+  "model": "phonon-31m-en",
+  "license": "Apache-2.0",
+  "lang": "en",
+  "defaultVoice": "Miles",
+  "sampleRate": 48000,
+  "targetLufs": -13.5,
+  "truePeakDb": -1.2,
+  "baseSeed": 140680,
+  "pacing": {
+    "actGapSec": 0.36,
+    "hookGapSec": 0.13,
+    "chunkGapSec": 0.2
+  }
+}
