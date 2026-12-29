@@ -9,11 +9,23 @@ import {
   EP01_WIDTH,
 } from './channels/opsskill-ai/episodes/ep01/timeline';
 import {
+  ChannelIntroComposition,
+  DEFAULT_CHANNEL_INTRO_PROPS,
+  OPSSKILL_CHANNEL_INTRO_SPEC,
+  validateChannelIntroProps,
+} from './channels/opsskill-ai/components/ChannelIntro';
+import {
   DEFAULT_OPSSKILL_STARTER_PROPS,
   OPSSKILL_STARTER_SPEC,
   OpsSkillStarter,
   validateOpsSkillStarterProps,
 } from './channels/opsskill-ai/components/OpsSkillStarter';
+import {
+  DEFAULT_SUBSCRIBE_OUTRO_PROPS,
+  OPSSKILL_SUBSCRIBE_OUTRO_SPEC,
+  SubscribeOutroComposition,
+  validateSubscribeOutroProps,
+} from './channels/opsskill-ai/components/SubscribeOutro';
 import {
   DEFAULT_DRAWN_LOGIC_PROPS,
   DRAWN_LOGIC_VIDEO_SPEC,
@@ -34,6 +46,8 @@ validateMoneyFlowProps(DEFAULT_MONEY_FLOW_PROPS);
 validateDrawnLogicVideoSpec(DRAWN_LOGIC_VIDEO_SPEC);
 validateDrawnLogicProps(DEFAULT_DRAWN_LOGIC_PROPS);
 validateOpsSkillStarterProps(DEFAULT_OPSSKILL_STARTER_PROPS);
+validateChannelIntroProps(DEFAULT_CHANNEL_INTRO_PROPS);
+validateSubscribeOutroProps(DEFAULT_SUBSCRIBE_OUTRO_PROPS);
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -67,6 +81,24 @@ export const RemotionRoot: React.FC = () => {
           width={OPSSKILL_STARTER_SPEC.width}
           height={OPSSKILL_STARTER_SPEC.height}
           defaultProps={DEFAULT_OPSSKILL_STARTER_PROPS}
+        />
+        <Composition
+          id={OPSSKILL_CHANNEL_INTRO_SPEC.id}
+          component={ChannelIntroComposition}
+          durationInFrames={OPSSKILL_CHANNEL_INTRO_SPEC.durationInFrames}
+          fps={OPSSKILL_CHANNEL_INTRO_SPEC.fps}
+          width={OPSSKILL_CHANNEL_INTRO_SPEC.width}
+          height={OPSSKILL_CHANNEL_INTRO_SPEC.height}
+          defaultProps={DEFAULT_CHANNEL_INTRO_PROPS}
+        />
+        <Composition
+          id={OPSSKILL_SUBSCRIBE_OUTRO_SPEC.id}
+          component={SubscribeOutroComposition}
+          durationInFrames={OPSSKILL_SUBSCRIBE_OUTRO_SPEC.durationInFrames}
+          fps={OPSSKILL_SUBSCRIBE_OUTRO_SPEC.fps}
+          width={OPSSKILL_SUBSCRIBE_OUTRO_SPEC.width}
+          height={OPSSKILL_SUBSCRIBE_OUTRO_SPEC.height}
+          defaultProps={DEFAULT_SUBSCRIBE_OUTRO_PROPS}
         />
         <Composition
           id={EP01_ID}

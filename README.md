@@ -5,7 +5,7 @@ Local code-driven YouTube explainer studio supporting two channels — **Drawn-L
 ## Channels
 
 - **Drawn-Logic** — Hand-drawn sketchbook payment-math explainers (`MoneyFlowTest`, `DrawnLogicSketchTest`) using `roughjs`, `@remotion/paths`, and `@remotion/google-fonts`.
-- **OpsSkill-AI** — Dark-charcoal blueprint AI workflow explainers (`OpsSkillEp01Starter`, `OpsSkill-EP01-AIWriting`) with transcript-synced animations, permanent brand assets, speech-leveling utilities, and synthesized UI sound effects.
+- **OpsSkill-AI** — Dark-charcoal blueprint AI workflow explainers (`OpsSkillEp01Starter`, `OpsSkill-ChannelIntro`, `OpsSkill-SubscribeOutro`, `OpsSkill-EP01-AIWriting`) with reusable brand intro/outro components, transcript-synced animations, speech-leveling utilities, and synthesized UI sound effects.
 
 ## Project Structure
 
@@ -56,6 +56,9 @@ npm install
 | `npm run render:sketch-stills` | Render Drawn-Logic sketchbook verification stills |
 | `npm run render:sketch-test` | Render `DrawnLogicSketchTest` (10s @ 24 FPS) |
 | `npm run voice:clean -- --channel opsskill-ai --episode ep01` | Run local voiceover denoising, pause trimming, loudness leveling, and Whisper transcript generation |
+| `npm run render:opsskill-brand` | Prepare brand SFX and render both standalone OpsSkill-AI intro (`3.5s`) and subscribe outro (`5.5s`) MP4s |
+| `npm run render:opsskill-intro` | Render standalone `OpsSkill-ChannelIntro` MP4 (`out/opsskill-ai/brand/opsskill_intro_3.5s.mp4`) |
+| `npm run render:opsskill-outro` | Render standalone `OpsSkill-SubscribeOutro` MP4 (`out/opsskill-ai/brand/opsskill_subscribe_outro.mp4`) |
 | `npm run render:opsskill-ep01-preview` | Render OpsSkill-AI EP01 15s preview and verification stills |
 | `npm run render:opsskill-ep01` | Render full OpsSkill-AI EP01 video |
 | `npm run verify:all` | Run typecheck, audio generation, and test render |

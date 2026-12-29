@@ -15,6 +15,9 @@
     "render:sketch-stills": "node scripts/render-sketch-test.mjs --stills",
     "render:sketch-test": "node scripts/render-sketch-test.mjs",
     "voice:clean": ".venv\\Scripts\\python.exe clean_voice.py",
+    "render:opsskill-brand": "node scripts/render-opsskill-brand.mjs",
+    "render:opsskill-intro": "node scripts/render-opsskill-brand.mjs --intro-only",
+    "render:opsskill-outro": "node scripts/render-opsskill-brand.mjs --outro-only",
     "render:opsskill-ep01-preview": "node scripts/render-opsskill-ep01.mjs --preview",
     "render:opsskill-ep01": "node scripts/render-opsskill-ep01.mjs",
     "verify:all": "npm run typecheck && npm run audio:generate && npm run render:test"

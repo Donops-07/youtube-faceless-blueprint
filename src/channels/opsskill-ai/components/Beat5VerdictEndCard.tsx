@@ -1,8 +1,9 @@
 import React from 'react';
-import {AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {OPSSKILL_FONTS} from '../fonts';
 import {OPSSKILL_THEME} from '../theme';
 import {OpsSkillBrandMark} from './BrandMark';
+import {SubscribeOutro} from './SubscribeOutro';
 
 interface Beat5VerdictEndCardProps {
   readonly row2OffsetFrame: number;
@@ -41,18 +42,6 @@ const VERDICT_ROWS = [
   },
 ] as const;
 
-// Exact white Subscribe pill measured right of avatar in channel_subscribe.jpg (1147x453):
-// x=271..380 (23.63%..33.13%), y=334..382 (73.73%..84.33%), center=(28.38%, 79.03%).
-// Slight padding ensures 100% coverage of the white pill with clean fit for "✓ Subscribed".
-const SUB_BTN = {
-  leftPct: 23.0,
-  topPct: 73.1,
-  widthPct: 11.4,
-  heightPct: 11.8,
-  centerXPct: 28.7,
-  centerYPct: 79.0,
-} as const;
-
 export const Beat5VerdictEndCard: React.FC<Beat5VerdictEndCardProps> = ({
   row2OffsetFrame,
   row3OffsetFrame,
@@ -77,27 +66,6 @@ export const Beat5VerdictEndCard: React.FC<Beat5VerdictEndCardProps> = ({
     frame: Math.max(0, frame - nextVidOffsetFrame),
     fps,
     config: {damping: 14, stiffness: 140},
-  });
-
-  // Subscribe screenshot animation (frame relative to subscribeOffsetFrame)
-  const subLocal = Math.max(0, frame - subscribeOffsetFrame);
-  const subEnter = spring({frame: subLocal, fps, config: {damping: 14, stiffness: 135}});
-  const clickAt = 63; // ~2.1s after card appears -> exact cursor click on Subscribe button!
-  const clicked = subLocal >= clickAt;
-
-  const cursorMove = interpolate(subLocal, [14, clickAt - 6], [0, 1], CLAMP);
-  const cursorX = interpolate(cursorMove, [0, 1], [62, SUB_BTN.centerXPct]);
-  const cursorY = interpolate(cursorMove, [0, 1], [88, SUB_BTN.centerYPct]);
-  const cursorScale =
-    subLocal >= clickAt - 2 && subLocal < clickAt + 6
-      ? interpolate(subLocal, [clickAt - 2, clickAt + 2, clickAt + 6], [1, 0.82, 1], CLAMP)
-      : 1;
-
-  const rippleP = clicked ? interpolate(subLocal, [clickAt, clickAt + 24], [0, 1], CLAMP) : 0;
-  const toastEnter = spring({
-    frame: Math.max(0, subLocal - 120),
-    fps,
-    config: {damping: 14, stiffness: 150},
   });
 
   return (
@@ -344,150 +312,17 @@ export const Beat5VerdictEndCard: React.FC<Beat5VerdictEndCardProps> = ({
         </section>
       ) : null}
 
-      {/* 3. Exact Channel Subscribe Screenshot + Animated Cursor Click */}
+      {/* 3. Reusable Channel Subscribe Screenshot + Animated Cursor Click */}
       {showSubscribe ? (
-        <section
-          aria-label="Subscribe to OpsSkill AI channel"
-          style={{
-            flex: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            opacity: interpolate(subEnter, [0, 1], [0, 1], CLAMP),
-            transform: `translateY(${interpolate(subEnter, [0, 1], [30, 0])}px) scale(${interpolate(subEnter, [0, 1], [0.94, 1], CLAMP)})`,
-          }}
-        >
-          <div style={{marginBottom: 26, display: 'flex', alignItems: 'center', gap: 22}}>
-            <OpsSkillBrandMark size={48} opacity={1} />
-            <span
-              style={{
-                fontFamily: OPSSKILL_FONTS.mono,
-                fontSize: 26,
-                fontWeight: 700,
-                color: OPSSKILL_THEME.colors.emerald,
-                padding: '8px 20px',
-                borderRadius: 999,
-                border: `1.5px solid ${OPSSKILL_THEME.colors.emerald}`,
-                backgroundColor: OPSSKILL_THEME.colors.emeraldTint,
-              }}
-            >
-              DON&rsquo;T MISS THE NEXT TEST
-            </span>
-          </div>
-
-          {/* Exact uploaded YouTube screenshot frame (1147:453 aspect preserved at 1376x543) */}
-          <div
-            style={{
-              position: 'relative',
-              width: 1376,
-              aspectRatio: '1147 / 453',
-              borderRadius: 24,
-              overflow: 'hidden',
-              border: `3px solid ${clicked ? OPSSKILL_THEME.colors.emerald : OPSSKILL_THEME.colors.border}`,
-              backgroundColor: '#0F0F0F',
-            }}
-          >
-            <Img
-              src={staticFile('opsskill-ai/brand/channel_subscribe.jpg')}
-              alt="OpsSkill AI YouTube channel Subscribe screen"
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                display: 'block',
-              }}
-            />
-
-            {/* Emerald click ripple centered squarely over Subscribe pill */}
-            {clicked && rippleP < 1 ? (
-              <div
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  left: `${SUB_BTN.centerXPct}%`,
-                  top: `${SUB_BTN.centerYPct}%`,
-                  width: 90 + rippleP * 190,
-                  height: 90 + rippleP * 190,
-                  borderRadius: '50%',
-                  border: `4px solid ${OPSSKILL_THEME.colors.emeraldGlow}`,
-                  transform: 'translate(-50%, -50%)',
-                  opacity: 1 - rippleP,
-                  pointerEvents: 'none',
-                }}
-              />
-            ) : null}
-
-            {/* Overlaid ✓ Subscribed emerald badge right on top of the white Subscribe pill */}
-            {clicked ? (
-              <div
-                role="status"
-                style={{
-                  position: 'absolute',
-                  left: `${SUB_BTN.leftPct}%`,
-                  top: `${SUB_BTN.topPct}%`,
-                  width: `${SUB_BTN.widthPct}%`,
-                  height: `${SUB_BTN.heightPct}%`,
-                  borderRadius: 999,
-                  backgroundColor: OPSSKILL_THEME.colors.emerald,
-                  color: OPSSKILL_THEME.colors.background,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontFamily: OPSSKILL_FONTS.sans,
-                  fontSize: 21,
-                  fontWeight: 700,
-                  letterSpacing: '0.01em',
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                ✓ Subscribed
-              </div>
-            ) : null}
-
-            {/* Crisp animated pointer cursor */}
-            <svg
-              width={56}
-              height={56}
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              style={{
-                position: 'absolute',
-                left: `${cursorX}%`,
-                top: `${cursorY}%`,
-                transform: `translate(-6px, -4px) scale(${cursorScale})`,
-                pointerEvents: 'none',
-              }}
-            >
-              <path
-                d="M4 2 L4 20 L9.2 15.2 L13 22 L16 20.5 L12.3 13.8 L19.5 13.8 Z"
-                fill="#FFFFFF"
-                stroke="#111827"
-                strokeWidth={1.6}
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
-
-          {/* Comment CTA toast */}
-          <div
-            style={{
-              marginTop: 28,
-              padding: '14px 36px',
-              borderRadius: 999,
-              backgroundColor: OPSSKILL_THEME.colors.surface,
-              border: `2px solid ${OPSSKILL_THEME.colors.emerald}`,
-              fontFamily: OPSSKILL_FONTS.mono,
-              fontSize: 26,
-              fontWeight: 700,
-              color: OPSSKILL_THEME.colors.textPrimary,
-              opacity: interpolate(toastEnter, [0, 1], [0, 1], CLAMP),
-              transform: `translateY(${interpolate(toastEnter, [0, 1], [14, 0])}px)`,
-            }}
-          >
-            DROP THE WORST AI PHRASE IN THE COMMENTS ↓
-          </div>
-        </section>
+        <SubscribeOutro
+          startFrame={subscribeOffsetFrame}
+          clickAtFrame={63}
+          toastDelayFrames={120}
+          badgeText="DON’T MISS THE NEXT TEST"
+          toastText="DROP THE WORST AI PHRASE IN THE COMMENTS ↓"
+          withAudio={false}
+          fadeOut={false}
+        />
       ) : null}
     </AbsoluteFill>
   );
