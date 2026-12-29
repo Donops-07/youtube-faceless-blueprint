@@ -1,5 +1,6 @@
 import React, {useMemo} from 'react';
 import {Easing, interpolate, spring} from 'remotion';
+import rough from 'roughjs';
 import {CLAMP, DRAWN_AIRPLANE_THEME} from '../config/drawnAirplaneTheme';
 import {SOLD_SEATS, TOTAL_SEATS} from '../data/flightMath';
 import type {BoilSeed} from '../lib/drawnLogicAnimation';
@@ -43,44 +44,73 @@ const TapeStrip: React.FC<{readonly rotate?: number}> = ({rotate = -2}) => (
 );
 
 /**
- * Beat 3 minimal spoiler-free cabin seat grid:
- * 180 seats in a clean rounded airplane silhouette (143 neutral slate, 10 amber
- * seats that pop/fade out into red X outlines, 27 empty dashed outlines).
- * Zero bucket labels, zero numbers, zero legend, zero cost wall.
+ * Beat 3 minimal spoiler-free 180-seat airplane silhouette:
+ * Full unclipped narrowbody outline (rounded nose cone, swept wings, engine
+ * nacelles, horizontal stabilizers, dorsal tail fin) with deterministic solid
+ * fills + lightweight RoughJS stroke-only overlay for zero flicker.
  */
 const CleanCabinGrid180: React.FC<{
   readonly vanishedCount: number; // 0..10
   readonly boilSeed: BoilSeed;
 }> = ({vanishedCount, boilSeed}) => {
   const {colors} = DRAWN_AIRPLANE_THEME;
-  const W = 1120;
-  const H = 370;
+  const W = 1560;
+  const H = 660;
   const ROWS = 6;
-  const cellW = 30;
-  const cellH = 38;
-  const aisleGap = 38;
-  const startX = 110;
-  const startY = 52;
+  const cellW = 31;
+  const seatW = 25;
+  const cellH = 31;
+  const seatH = 25;
+  const aisleGap = 32;
+  const startX = 272;
+  const startY = 226;
 
-  const hullVariants = useMemo(
+  // Deterministic smooth silhouette paths with generous padding inside 1560x660
+  const bodyD =
+    'M 42 330 C 44 264, 118 200, 240 200 L 1230 200 C 1345 200, 1456 266, 1516 320 C 1522 325, 1522 335, 1516 340 C 1456 394, 1345 460, 1230 460 L 240 460 C 118 460, 44 396, 42 330 Z';
+  const wingTopD = 'M 540 204 L 825 32 L 896 38 L 764 204 Z';
+  const wingBotD = 'M 540 456 L 825 628 L 896 622 L 764 456 Z';
+  const tailTopD = 'M 1312 254 L 1454 134 L 1510 140 L 1438 282 Z';
+  const tailBotD = 'M 1312 406 L 1454 526 L 1510 520 L 1438 378 Z';
+  const tailFinD = 'M 1296 330 C 1348 318, 1430 318, 1508 326 L 1508 334 C 1430 342, 1348 342, 1296 330 Z';
+
+  // Stroke-only RoughJS overlay precomputed across 3 boil seeds (never solid fill -> zero flicker)
+  const planeSketchVariants = useMemo(
     () =>
-      buildBoilVariants((seed) =>
-        buildRoughRectPaths({
-          id: 'clean-hook-cabin-hull',
-          x: 24,
-          y: 20,
-          width: W - 48,
-          height: H - 40,
+      buildBoilVariants((seed) => {
+        const gen = rough.generator();
+        const bodyOpts = {
           stroke: colors.ink,
-          strokeWidth: 4,
-          roughness: 1.0,
+          strokeWidth: 2.0,
+          roughness: 0.7,
+          bowing: 0.5,
+          fill: 'none',
+          disableMultiStroke: true,
           seed,
-        })
-      ),
+        };
+        const wingOpts = {
+          stroke: colors.ink,
+          strokeWidth: 1.6,
+          roughness: 0.65,
+          bowing: 0.45,
+          fill: 'none',
+          disableMultiStroke: true,
+          seed: seed + 17,
+        };
+        return {
+          body: gen.toPaths(gen.path(bodyD, bodyOpts)),
+          wings: [
+            ...gen.toPaths(gen.path(wingTopD, wingOpts)),
+            ...gen.toPaths(gen.path(wingBotD, wingOpts)),
+            ...gen.toPaths(gen.path(tailTopD, wingOpts)),
+            ...gen.toPaths(gen.path(tailBotD, wingOpts)),
+          ],
+        };
+      }),
     [colors.ink]
   );
 
-  const hv = hullVariants[boilSeed];
+  const pv = planeSketchVariants[boilSeed];
   const amberStart = SOLD_SEATS - 10 + 1; // 144..153
   const cutoffSeat = SOLD_SEATS - vanishedCount;
 
@@ -89,17 +119,73 @@ const CleanCabinGrid180: React.FC<{
       width={W}
       height={H}
       viewBox={`0 0 ${W} ${H}`}
-      style={{display: 'block', width: '100%', height: 'auto'}}
-      aria-label="Packed 180-seat airplane cabin losing ten expensive seats"
+      style={{display: 'block', width: '100%', height: 'auto', overflow: 'visible'}}
+      aria-label="Packed 180-seat airplane losing ten expensive seats"
     >
-      {/* Subtle rounded fuselage wing hints */}
-      <path d="M 380 20 L 455 -8 L 535 -8 L 495 20 Z" fill="rgba(31, 35, 40, 0.05)" stroke={colors.ink} strokeWidth={2.5} strokeLinejoin="round" />
-      <path d="M 380 350 L 455 378 L 535 378 L 495 350 Z" fill="rgba(31, 35, 40, 0.05)" stroke={colors.ink} strokeWidth={2.5} strokeLinejoin="round" />
+      {/* Deterministic swept main wings, engine nacelles & tail stabilizers */}
+      <g>
+        <path d={wingTopD} fill="#EFEAE0" stroke={colors.ink} strokeWidth={3.2} strokeLinejoin="round" />
+        <path d={wingBotD} fill="#EFEAE0" stroke={colors.ink} strokeWidth={3.2} strokeLinejoin="round" />
+        <path d={tailTopD} fill="#EFEAE0" stroke={colors.ink} strokeWidth={3.0} strokeLinejoin="round" />
+        <path d={tailBotD} fill="#EFEAE0" stroke={colors.ink} strokeWidth={3.0} strokeLinejoin="round" />
 
-      {/* Clean white paper interior */}
-      <rect x={26} y={22} width={W - 52} height={H - 44} rx={36} fill={colors.cardBg} />
+        {/* Subtle wing flap seam lines */}
+        <line x1={620} y1={170} x2={866} y2={48} stroke="rgba(31, 35, 40, 0.22)" strokeWidth={1.8} strokeDasharray="7 5" />
+        <line x1={620} y1={490} x2={866} y2={612} stroke="rgba(31, 35, 40, 0.22)" strokeWidth={1.8} strokeDasharray="7 5" />
 
-      {/* All 180 seats (zero letters, zero spoilers) */}
+        {/* Under-wing engine nacelles */}
+        <rect x={572} y={132} width={68} height={32} rx={13} fill="#CBD5E1" stroke={colors.ink} strokeWidth={2.6} />
+        <line x1={588} y1={134} x2={588} y2={162} stroke="rgba(31, 35, 40, 0.3)" strokeWidth={2} />
+        <rect x={572} y={496} width={68} height={32} rx={13} fill="#CBD5E1" stroke={colors.ink} strokeWidth={2.6} />
+        <line x1={588} y1={498} x2={588} y2={526} stroke="rgba(31, 35, 40, 0.3)" strokeWidth={2} />
+
+        {/* Subtle RoughJS stroke overlay on wings & stabilizers */}
+        {pv.wings.map((entry, idx) => (
+          <path
+            key={`wing-r-${boilSeed}-${idx}`}
+            d={entry.d}
+            fill="none"
+            stroke={entry.stroke}
+            strokeWidth={entry.strokeWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ))}
+      </g>
+
+      {/* Main fuselage smooth deterministic fill + crisp ink outline */}
+      <path d={bodyD} fill={colors.cardBg} stroke={colors.ink} strokeWidth={3.8} strokeLinejoin="round" />
+
+      {/* Cockpit windshield arcs cleanly inside nose cone */}
+      <path d="M 102 324 C 108 296, 128 282, 152 282 L 154 298 C 138 298, 124 308, 120 326 Z" fill="#1E293B" stroke={colors.ink} strokeWidth={2.0} strokeLinejoin="round" />
+      <path d="M 102 336 C 108 364, 128 378, 152 378 L 154 362 C 138 362, 124 352, 120 334 Z" fill="#1E293B" stroke={colors.ink} strokeWidth={2.0} strokeLinejoin="round" />
+
+      {/* Subtle front & rear cabin door seam marks */}
+      <line x1={220} y1={202} x2={220} y2={222} stroke="rgba(31, 35, 40, 0.35)" strokeWidth={2.2} strokeLinecap="round" />
+      <line x1={220} y1={438} x2={220} y2={458} stroke="rgba(31, 35, 40, 0.35)" strokeWidth={2.2} strokeLinecap="round" />
+      <line x1={1232} y1={202} x2={1232} y2={222} stroke="rgba(31, 35, 40, 0.35)" strokeWidth={2.2} strokeLinecap="round" />
+      <line x1={1232} y1={438} x2={1232} y2={458} stroke="rgba(31, 35, 40, 0.35)" strokeWidth={2.2} strokeLinecap="round" />
+
+      {/* Top-down dorsal vertical tail fin ridge */}
+      <path d={tailFinD} fill="#CBD5E1" stroke={colors.ink} strokeWidth={2.6} strokeLinejoin="round" />
+
+      {/* Dashed pencil aisle centerline */}
+      <line x1={266} y1={330} x2={1204} y2={330} stroke="rgba(31, 35, 40, 0.22)" strokeWidth={2} strokeDasharray="10 8" />
+
+      {/* Subtle RoughJS stroke overlay on fuselage */}
+      {pv.body.map((entry, idx) => (
+        <path
+          key={`body-r-${boilSeed}-${idx}`}
+          d={entry.d}
+          fill="none"
+          stroke={entry.stroke}
+          strokeWidth={entry.strokeWidth}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      ))}
+
+      {/* All 180 seats cleanly nested inside the fuselage barrel (zero letters, zero spoilers) */}
       {Array.from({length: TOTAL_SEATS}, (_, idx) => {
         const seatNum = idx + 1;
         const c = Math.floor(idx / ROWS);
@@ -117,12 +203,12 @@ const CleanCabinGrid180: React.FC<{
               key={seatNum}
               x={x}
               y={y}
-              width={cellW - 6}
-              height={cellH - 8}
+              width={seatW}
+              height={seatH}
               rx={4}
               fill="none"
-              stroke="rgba(31, 35, 40, 0.18)"
-              strokeWidth={1.2}
+              stroke="rgba(31, 35, 40, 0.20)"
+              strokeWidth={1.3}
               strokeDasharray="3 3"
             />
           );
@@ -134,16 +220,16 @@ const CleanCabinGrid180: React.FC<{
               <rect
                 x={x}
                 y={y}
-                width={cellW - 6}
-                height={cellH - 8}
+                width={seatW}
+                height={seatH}
                 rx={4}
                 fill="#FEF2F2"
                 stroke={colors.red}
-                strokeWidth={2.4}
+                strokeWidth={2.2}
                 strokeDasharray="4 3"
               />
-              <line x1={x + 4} y1={y + 4} x2={x + cellW - 10} y2={y + cellH - 12} stroke={colors.red} strokeWidth={3} strokeLinecap="round" />
-              <line x1={x + cellW - 10} y1={y + 4} x2={x + 4} y2={y + cellH - 12} stroke={colors.red} strokeWidth={3} strokeLinecap="round" />
+              <line x1={x + 4} y1={y + 4} x2={x + seatW - 4} y2={y + seatH - 4} stroke={colors.red} strokeWidth={2.8} strokeLinecap="round" />
+              <line x1={x + seatW - 4} y1={y + 4} x2={x + 4} y2={y + seatH - 4} stroke={colors.red} strokeWidth={2.8} strokeLinecap="round" />
             </g>
           );
         }
@@ -153,8 +239,8 @@ const CleanCabinGrid180: React.FC<{
             key={seatNum}
             x={x}
             y={y}
-            width={cellW - 6}
-            height={cellH - 8}
+            width={seatW}
+            height={seatH}
             rx={4}
             fill={isAmber ? colors.amber : '#CBD5E1'}
             stroke={colors.ink}
@@ -162,11 +248,6 @@ const CleanCabinGrid180: React.FC<{
           />
         );
       })}
-
-      {/* Outer RoughJS fuselage frame */}
-      {hv.strokePaths.map((p) => (
-        <path key={p.key} d={p.d} fill="none" stroke={p.stroke} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
-      ))}
     </svg>
   );
 };
@@ -214,13 +295,13 @@ export const SketchHook: React.FC<SketchHookProps> = ({frame, fps, boilSeed, cue
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: 30,
+          gap: 24,
         }}
       >
         <div
           style={{
-            width: 1000,
-            height: 608,
+            width: 1480,
+            height: 820,
             transform: `scale(${(0.95 + 0.05 * Math.min(1.02, enter)).toFixed(3)})`,
             opacity: Math.min(1, enter * 1.6),
           }}
@@ -236,7 +317,7 @@ export const SketchHook: React.FC<SketchHookProps> = ({frame, fps, boilSeed, cue
 
         <div
           style={{
-            height: 64,
+            height: 68,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -276,6 +357,12 @@ export const SketchHook: React.FC<SketchHookProps> = ({frame, fps, boilSeed, cue
       ...CLAMP,
       easing: Easing.out(Easing.cubic),
     });
+    const doodleOpacity = interpolate(
+      frame,
+      [cues.theyreNotStampFrame - 4, cues.theyreNotStampFrame + 2],
+      [1, 0],
+      CLAMP
+    );
     const stampProg = spring({
       frame: Math.max(0, frame - cues.theyreNotStampFrame),
       fps,
@@ -323,8 +410,8 @@ export const SketchHook: React.FC<SketchHookProps> = ({frame, fps, boilSeed, cue
             ))}
           </svg>
 
-          {/* Single bold focal doodle: dice + rigged $? tag */}
-          <svg width={280} height={164} viewBox="0 0 280 164" aria-hidden="true">
+          {/* Single bold focal doodle: dice + rigged $? tag (dims cleanly beneath red stamp) */}
+          <svg width={280} height={164} viewBox="0 0 280 164" style={{opacity: doodleOpacity}} aria-hidden="true">
             <g transform="translate(38, 28) rotate(-12)">
               <rect x={0} y={0} width={96} height={96} rx={16} fill="#FEF3C7" stroke={colors.ink} strokeWidth={4.5} />
               <circle cx={26} cy={26} r={8} fill={colors.ink} />
@@ -377,19 +464,20 @@ export const SketchHook: React.FC<SketchHookProps> = ({frame, fps, boilSeed, cue
             </svg>
           ) : null}
 
-          {/* Heavy red rubber stamp: THEY'RE NOT */}
+          {/* Heavy opaque red rubber stamp: THEY'RE NOT */}
           {frame >= cues.theyreNotStampFrame ? (
             <div
               style={{
                 position: 'absolute',
                 left: '50%',
-                top: '41%',
+                top: '42%',
+                zIndex: 2,
                 transform: `translate(-50%, -50%) rotate(-7deg) scale(${(1.52 - 0.52 * Math.min(1.06, stampProg)).toFixed(3)})`,
                 opacity: Math.min(1, stampProg * 2),
-                backgroundColor: 'rgba(254, 242, 242, 0.96)',
+                backgroundColor: '#FFFBF5',
                 border: `7px solid ${colors.red}`,
                 borderRadius: 16,
-                padding: '12px 42px',
+                padding: '14px 46px',
                 pointerEvents: 'none',
                 whiteSpace: 'nowrap',
               }}
@@ -443,21 +531,21 @@ export const SketchHook: React.FC<SketchHookProps> = ({frame, fps, boilSeed, cue
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: 38,
+        gap: 24,
         opacity: wipe3,
       }}
     >
       <div
         style={{
           position: 'relative',
-          width: 1180,
+          width: 1460,
           transform: `translate(${joltX.toFixed(1)}px, ${((1 - wipe3) * 26).toFixed(1)}px)`,
         }}
       >
         <CleanCabinGrid180 vanishedCount={vanishCount} boilSeed={boilSeed} />
       </div>
 
-      <div style={{height: 110, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      <div style={{height: 112, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         {frame >= cues.losingMoneyStampFrame ? (
           <div
             style={{

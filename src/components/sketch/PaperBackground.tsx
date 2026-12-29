@@ -51,19 +51,6 @@ export const PaperBackground: React.FC<PaperBackgroundProps> = ({
         backgroundPosition: '0px 0px',
       }}
     >
-      {/* Subtle sketchbook margin rule along left edge */}
-      <div
-        style={{
-          position: 'absolute',
-          left: portrait ? 32 : 44,
-          top: 0,
-          bottom: 0,
-          width: 2,
-          backgroundColor: 'rgba(220, 38, 38, 0.14)',
-          pointerEvents: 'none',
-        }}
-      />
-
       {/* Light top sketchbook binding edge */}
       <div
         style={{
