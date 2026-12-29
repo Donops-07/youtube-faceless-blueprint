@@ -119,8 +119,8 @@ export const CabinPassengerSimulation: React.FC<CabinPassengerSimulationProps> =
   const seat14AX = 268;
   const seat14BX = 588;
   const seatW = 242;
-  const seatTopY = 216;
-  const seatH = 260;
+  const seatTopY = 200;
+  const seatH = 276;
   const cxA = seat14AX + seatW / 2; // 389
   const cxB = seat14BX + seatW / 2; // 709
 

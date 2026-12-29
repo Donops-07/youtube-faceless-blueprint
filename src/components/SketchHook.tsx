@@ -343,11 +343,11 @@ export const SketchHook: React.FC<SketchHookProps> = ({frame, fps, boilSeed, cue
           <div
             style={{
               fontFamily: fonts.headline,
-              fontSize: 78,
+              fontSize: 68,
               fontWeight: 700,
               color: colors.ink,
               textAlign: 'center',
-              lineHeight: 1.0,
+              lineHeight: 1.04,
             }}
           >
             The Airline Is Cheating You
@@ -366,7 +366,7 @@ export const SketchHook: React.FC<SketchHookProps> = ({frame, fps, boilSeed, cue
                 id="myth-clean-x"
                 variant="strike-x"
                 x={120}
-                y={48}
+                y={40}
                 width={540}
                 height={344}
                 color={colors.red}
@@ -383,13 +383,13 @@ export const SketchHook: React.FC<SketchHookProps> = ({frame, fps, boilSeed, cue
               style={{
                 position: 'absolute',
                 left: '50%',
-                top: '50%',
-                transform: `translate(-50%, -50%) rotate(-6deg) scale(${(1.52 - 0.52 * Math.min(1.06, stampProg)).toFixed(3)})`,
+                top: '41%',
+                transform: `translate(-50%, -50%) rotate(-7deg) scale(${(1.52 - 0.52 * Math.min(1.06, stampProg)).toFixed(3)})`,
                 opacity: Math.min(1, stampProg * 2),
-                backgroundColor: '#FEF2F2',
-                border: `8px solid ${colors.red}`,
+                backgroundColor: 'rgba(254, 242, 242, 0.96)',
+                border: `7px solid ${colors.red}`,
                 borderRadius: 16,
-                padding: '18px 50px',
+                padding: '12px 42px',
                 pointerEvents: 'none',
                 whiteSpace: 'nowrap',
               }}
@@ -397,7 +397,7 @@ export const SketchHook: React.FC<SketchHookProps> = ({frame, fps, boilSeed, cue
               <span
                 style={{
                   fontFamily: fonts.number,
-                  fontSize: 72,
+                  fontSize: 64,
                   fontWeight: 700,
                   letterSpacing: '0.06em',
                   color: colors.red,
