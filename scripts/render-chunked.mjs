@@ -254,7 +254,6 @@ function parseCompositionSpec(cliPath, bundleDir, compId, opts) {
   const args = [
     'compositions',
     bundleDir,
-    '--quiet',
     `--timeout=${opts.timeout}`,
   ];
   if (opts.browserExecutable) args.push(`--browser-executable=${opts.browserExecutable}`);
@@ -377,8 +376,12 @@ function main() {
   }
 
   const cliPath = getRemotionCliPath();
-  const ffmpeg = locateFfmpeg();
-  const ffprobe = locateFfprobe(ffmpeg);
+  const located = locateFfmpeg();
+  const ffmpeg = typeof located === 'string' ? located : located.ffmpeg.path;
+  const ffprobe =
+    typeof located === 'object' && located.ffprobe?.path
+      ? located.ffprobe.path
+      : locateFfprobe(ffmpeg);
 
   stageDrawnLogicBrandAssets();
 
@@ -432,6 +435,7 @@ function main() {
         tmpDest,
         `--frames=${r.startFrame}-${r.endFrame}`,
         `--scale=${opts.scale}`,
+        '--codec=h264',
         '--muted',
         '--image-format=png',
         '--color-space=bt709',
