@@ -1,0 +1,37 @@
+{
+  "name": "money-math-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local code-driven YouTube explainer studio powered by Remotion, FFmpeg, and Whisper.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "audio:generate": "node scripts/generate-audio.mjs",
+    "whisper:setup": "node scripts/setup-whisper.mjs",
+    "render:test": "node scripts/render-test.mjs",
+    "render:sketch-stills": "node scripts/render-sketch-test.mjs --stills",
+    "render:sketch-test": "node scripts/render-sketch-test.mjs",
+    "voice:clean": ".venv\\Scripts\\python.exe clean_voice.py",
+    "render:opsskill-ep01-preview": "node scripts/render-opsskill-ep01.mjs --preview",
+    "render:opsskill-ep01": "node scripts/render-opsskill-ep01.mjs",
+    "verify:all": "npm run typecheck && npm run audio:generate && npm run render:test"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/install-whisper-cpp": "4.0.551",
+    "@remotion/paths": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "roughjs": "4.6.6"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

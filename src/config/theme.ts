@@ -1,0 +1,36 @@
+export const THEME = {
+  colors: {
+    background: '#0B1120',
+    gridLine: 'rgba(56, 189, 248, 0.05)',
+    gridAccentLine: 'rgba(56, 189, 248, 0.08)',
+    surface: 'rgba(15, 23, 42, 0.82)',
+    surfaceGlass: 'rgba(6, 78, 59, 0.24)',
+    borderMuted: 'rgba(148, 163, 184, 0.26)',
+    primaryAccent: '#38BDF8',
+    goldAccent: '#FBBF24',
+    goldGlow: 'rgba(251, 191, 36, 0.45)',
+    emeraldAccent: '#10B981',
+    emeraldGlow: 'rgba(16, 185, 129, 0.38)',
+    textPrimary: '#F8FAFC',
+    textSecondary: '#CBD5E1',
+    textMuted: '#94A3B8',
+  },
+  fonts: {
+    sans: '"Bahnschrift", "Segoe UI", "Helvetica Neue", Arial, sans-serif',
+    mono: '"Cascadia Mono", "Consolas", "Courier New", monospace',
+  },
+  grid: {
+    cellSizePx: 60,
+    majorEveryCells: 4,
+  },
+  layout: {
+    width: 1920,
+    height: 1080,
+    horizontalPadding: 120,
+    nodeWidth: 460,
+    nodeHeight: 220,
+    nodeGap: 150,
+    diagramCenterY: 548,
+    badgeCenterY: 830,
+  },
+} as const;

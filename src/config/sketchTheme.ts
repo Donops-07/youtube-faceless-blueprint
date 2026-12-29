@@ -1,0 +1,42 @@
+export const SKETCH_THEME = {
+  colors: {
+    paper: '#F6F1E7',
+    dotGrid: 'rgba(31, 35, 40, 0.08)',
+    ink: '#1F2328',
+    inkMuted: '#4B5563',
+    amber: '#F59E0B',
+    amberHighlightOpacity: 0.35,
+    red: '#DC2626',
+    redTint: 'rgba(220, 38, 38, 0.16)',
+    green: '#15803D',
+    greenTint: 'rgba(21, 128, 61, 0.10)',
+  },
+  rough: {
+    roughness: 1.4,
+    bowing: 1.2,
+    strokeWidth: 3.5,
+  },
+  layout: {
+    width: 1920,
+    height: 1080,
+    dotGridSpacing: 28,
+    dotRadius: 1.5,
+    horizontalPadding: 130,
+    cardWidth: 440,
+    cardHeight: 270,
+    cardGap: 170,
+    diagramTopY: 385,
+    heroBox: {
+      x: 580,
+      y: 455,
+      width: 760,
+      height: 240,
+    },
+    stampBadge: {
+      x: 420,
+      y: 776,
+      width: 1080,
+      height: 104,
+    },
+  },
+} as const;

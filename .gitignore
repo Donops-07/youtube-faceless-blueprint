@@ -1,0 +1,15 @@
+node_modules/
+out/
+whisper.cpp/
+.venv/
+**/_working_raw.wav
+public/opsskill-ai/
+*.log
+*.tmp
+*.tmp.*
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.pyo
+**/voiceover_clean.wav

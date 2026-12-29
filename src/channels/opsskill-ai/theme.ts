@@ -1,0 +1,32 @@
+export const OPSSKILL_THEME = {
+  colors: {
+    background: '#111827',
+    gridLine: 'rgba(249, 250, 251, 0.04)',
+    surface: '#1F2937',
+    surfaceDark: '#0D1320',
+    border: '#374151',
+    borderSubtle: 'rgba(249, 250, 251, 0.14)',
+    emerald: '#10B981',
+    emeraldGlow: '#22C55E',
+    emeraldDeep: '#166534',
+    emeraldTint: 'rgba(16, 185, 129, 0.14)',
+    textPrimary: '#F9FAFB',
+    textSecondary: '#E5E7EB',
+    textMuted: '#9CA3AF',
+    warningRed: '#EF4444',
+    warningRedTint: 'rgba(239, 68, 68, 0.14)',
+  },
+  fonts: {
+    sans: '"Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif',
+    display: '"Space Grotesk", "Segoe UI", sans-serif',
+    mono: '"JetBrains Mono", "Cascadia Mono", "Consolas", monospace',
+  },
+  layout: {
+    width: 1920,
+    height: 1080,
+    paddingX: 112,
+    paddingTop: 108,
+    paddingBottom: 72,
+    gridSpacing: 64,
+  },
+} as const;
