@@ -11,6 +11,7 @@ export interface CabinPassengerSimulationProps {
   readonly boilSeed: BoilSeed;
   readonly seat14BPriceFrame: number;
   readonly seat14APriceFrame: number;
+  readonly variant?: 'landscape' | 'portrait';
 }
 
 const CloudShape: React.FC<{
@@ -57,16 +58,23 @@ export const CabinPassengerSimulation: React.FC<CabinPassengerSimulationProps> =
   boilSeed,
   seat14BPriceFrame,
   seat14APriceFrame,
+  variant = 'landscape',
 }) => {
   const {colors, fonts} = DRAWN_AIRPLANE_THEME;
+  const isPortrait = variant === 'portrait';
   const W = 1480;
   const H = 820;
 
   // Curved fuselage interior cutaway silhouette
   const cabinShellD =
     'M 24 510 C 24 310, 56 196, 168 140 C 206 128, 250 128, 300 128 L 1378 128 C 1424 128, 1456 150, 1456 192 L 1456 754 C 1456 768, 1446 774, 1432 774 L 144 774 C 68 774, 24 662, 24 510 Z';
+  const portraitCabinShellD =
+    'M 24 510 C 24 310, 56 196, 168 140 C 206 128, 250 128, 300 128 L 1034 128 C 1056 128, 1068 142, 1068 164 L 1068 748 C 1068 766, 1058 774, 1040 774 L 144 774 C 68 774, 24 662, 24 510 Z';
+  const activeCabinShellD = isPortrait ? portraitCabinShellD : cabinShellD;
   const binLeftD = 'M 218 140 L 626 140 L 626 212 L 198 212 Q 190 176 218 140 Z';
   const binRightD = 'M 794 140 L 1142 140 Q 1164 176 1150 212 L 794 212 Z';
+  const clipInteriorId = isPortrait ? 'cabin-interior-clip-v3-portrait' : 'cabin-interior-clip-v3';
+  const clipWindowsId = isPortrait ? 'cabin-windows-clip-v3-portrait' : 'cabin-windows-clip-v3';
 
   // Lightweight precomputed RoughJS stroke-only sketchbook overlay across 3 boil seeds
   const sketchVariants = useMemo(
@@ -92,12 +100,12 @@ export const CabinPassengerSimulation: React.FC<CabinPassengerSimulationProps> =
           seed: seed + 13,
         };
         return {
-          shell: gen.toPaths(gen.path(cabinShellD, shellOpts)),
+          shell: gen.toPaths(gen.path(activeCabinShellD, shellOpts)),
           binLeft: gen.toPaths(gen.path(binLeftD, binOpts)),
           binRight: gen.toPaths(gen.path(binRightD, binOpts)),
         };
       }),
-    [colors.ink]
+    [colors.ink, activeCabinShellD]
   );
 
   const sv = sketchVariants[boilSeed];
@@ -209,27 +217,27 @@ export const CabinPassengerSimulation: React.FC<CabinPassengerSimulationProps> =
   const showTapTickR = !isShocked && Math.sin(frame * 0.72 + Math.PI) > 0.3;
 
   return (
-    <div style={{position: 'relative', width: W, height: H}}>
+    <div style={{position: 'relative', width: isPortrait ? '100%' : W, height: isPortrait ? '100%' : H}}>
       <svg
         width={W}
         height={H}
-        viewBox={`0 0 ${W} ${H}`}
+        viewBox={isPortrait ? '16 120 1060 664' : `0 0 ${W} ${H}`}
         role="img"
         aria-label="Animated wide airplane cabin interior showing passengers in Seats 14A ($140) and 14B ($680) seated beside two over-wing windows"
         style={{display: 'block', width: '100%', height: '100%', overflow: 'visible'}}
       >
         <defs>
-          <clipPath id="cabin-interior-clip-v3">
-            <path d={cabinShellD} />
+          <clipPath id={clipInteriorId}>
+            <path d={activeCabinShellD} />
           </clipPath>
-          <clipPath id="cabin-windows-clip-v3">
+          <clipPath id={clipWindowsId}>
             <rect x={72} y={342} width={108} height={184} rx={52} transform="rotate(-4 126 434)" />
             <rect x={226} y={342} width={96} height={164} rx={46} transform="rotate(-2 274 424)" />
           </clipPath>
         </defs>
 
         {/* ========== PRICE TAGS ABOVE CABIN (14B $680 FIRST, THEN 14A $140) ========== */}
-        {show14ATag ? (
+        {!isPortrait && show14ATag ? (
           <g
             transform={`translate(${cxA}, 56) scale(${(0.7 + 0.3 * Math.min(1.08, pop14A)).toFixed(3)}) rotate(-2)`}
             opacity={Math.min(1, pop14A * 2)}
@@ -243,7 +251,7 @@ export const CabinPassengerSimulation: React.FC<CabinPassengerSimulationProps> =
           </g>
         ) : null}
 
-        {show14BTag ? (
+        {!isPortrait && show14BTag ? (
           <g
             transform={`translate(${cxB}, 56) scale(${(0.7 + 0.3 * Math.min(1.08, pop14B)).toFixed(3)}) rotate(2)`}
             opacity={Math.min(1, pop14B * 2)}
@@ -260,7 +268,7 @@ export const CabinPassengerSimulation: React.FC<CabinPassengerSimulationProps> =
         {/* ========== ENTIRE CURVED CABIN INTERIOR WITH CONTINUOUS SUBTLE FLIGHT SWAY ========== */}
         <g transform={`translate(${swayX.toFixed(2)}, ${swayY.toFixed(2)}) rotate(${swayRot.toFixed(3)} 740 460)`}>
           {/* Clipped curved interior shell */}
-          <g clipPath="url(#cabin-interior-clip-v3)">
+          <g clipPath={`url(#${clipInteriorId})`}>
             {/* Warm sketchbook cabin cream backdrop */}
             <rect x={16} y={120} width={1450} height={664} fill="#F4EDE0" />
 
@@ -404,7 +412,7 @@ export const CabinPassengerSimulation: React.FC<CabinPassengerSimulationProps> =
             <rect x={216} y={332} width={116} height={184} rx={56} fill="#E5DEC9" stroke={colors.ink} strokeWidth={3.4} transform="rotate(-2 274 424)" />
 
             {/* Continuous exterior sky, sun, drifting clouds & swept wing visible through BOTH windows */}
-            <g clipPath="url(#cabin-windows-clip-v3)">
+            <g clipPath={`url(#${clipWindowsId})`}>
               <rect x={40} y={310} width={320} height={240} fill="#C6E4FE" />
               <rect x={40} y={310} width={320} height={60} fill="#B8DCFC" />
               <rect x={40} y={446} width={320} height={110} fill="#E4F3FF" />
@@ -838,7 +846,7 @@ export const CabinPassengerSimulation: React.FC<CabinPassengerSimulationProps> =
           </g>
 
           {/* Outer curved fuselage cutaway border + subtle precomputed RoughJS pass */}
-          <path d={cabinShellD} fill="none" stroke={colors.ink} strokeWidth={4.2} strokeLinejoin="round" />
+          <path d={activeCabinShellD} fill="none" stroke={colors.ink} strokeWidth={4.2} strokeLinejoin="round" />
           {sv.shell.map((entry, idx) => (
             <path
               key={`shell-r-${boilSeed}-${idx}`}

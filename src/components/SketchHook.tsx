@@ -49,7 +49,7 @@ const TapeStrip: React.FC<{readonly rotate?: number}> = ({rotate = -2}) => (
  * nacelles, horizontal stabilizers, dorsal tail fin) with deterministic solid
  * fills + lightweight RoughJS stroke-only overlay for zero flicker.
  */
-const CleanCabinGrid180: React.FC<{
+export const CleanCabinGrid180: React.FC<{
   readonly vanishedCount: number; // 0..10
   readonly boilSeed: BoilSeed;
 }> = ({vanishedCount, boilSeed}) => {

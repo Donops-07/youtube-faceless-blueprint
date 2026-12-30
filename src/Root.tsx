@@ -59,11 +59,14 @@ import {
   EXPLAINER_FPS,
   EXPLAINER_HEIGHT,
   EXPLAINER_WIDTH,
+} from './data/airplaneTimeline';
+import {
   SHORT_DURATION_IN_FRAMES,
   SHORT_FPS,
   SHORT_HEIGHT,
   SHORT_WIDTH,
-} from './data/airplaneTimeline';
+  assertShortShowdownMathValid,
+} from './data/airplaneShortTimeline';
 import {assertFlightMathValid} from './data/flightMath';
 
 validateVideoSpec(VIDEO_SPEC);
@@ -76,6 +79,7 @@ validateOpsSkillStarterProps(DEFAULT_OPSSKILL_STARTER_PROPS);
 validateChannelIntroProps(DEFAULT_CHANNEL_INTRO_PROPS);
 validateSubscribeOutroProps(DEFAULT_SUBSCRIBE_OUTRO_PROPS);
 assertFlightMathValid();
+assertShortShowdownMathValid();
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -96,6 +100,7 @@ export const RemotionRoot: React.FC = () => {
           fps={SHORT_FPS}
           width={SHORT_WIDTH}
           height={SHORT_HEIGHT}
+          defaultProps={{showSafeZones: false}}
         />
         <Composition
           id={VIDEO_SPEC.id}
