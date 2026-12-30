@@ -68,6 +68,15 @@ import {
   assertShortShowdownMathValid,
 } from './data/airplaneShortTimeline';
 import {assertFlightMathValid} from './data/flightMath';
+import {SpotifyPayoutMath} from './channels/drawn-logic/episodes/spotify-payout-math/SpotifyPayoutMath';
+import {assertSpotifyMathValid} from './channels/drawn-logic/episodes/spotify-payout-math/data';
+import {
+  SPOTIFY_COMPOSITION_ID,
+  SPOTIFY_DURATION_IN_FRAMES,
+  SPOTIFY_FPS,
+  SPOTIFY_HEIGHT,
+  SPOTIFY_WIDTH,
+} from './channels/drawn-logic/episodes/spotify-payout-math/timeline';
 
 validateVideoSpec(VIDEO_SPEC);
 validateMoneyFlowProps(DEFAULT_MONEY_FLOW_PROPS);
@@ -80,11 +89,20 @@ validateChannelIntroProps(DEFAULT_CHANNEL_INTRO_PROPS);
 validateSubscribeOutroProps(DEFAULT_SUBSCRIBE_OUTRO_PROPS);
 assertFlightMathValid();
 assertShortShowdownMathValid();
+assertSpotifyMathValid();
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Folder name="Drawn-Logic">
+        <Composition
+          id={SPOTIFY_COMPOSITION_ID}
+          component={SpotifyPayoutMath}
+          durationInFrames={SPOTIFY_DURATION_IN_FRAMES}
+          fps={SPOTIFY_FPS}
+          width={SPOTIFY_WIDTH}
+          height={SPOTIFY_HEIGHT}
+        />
         <Composition
           id="AirplaneSeatExplainer"
           component={AirplaneSeatExplainer}

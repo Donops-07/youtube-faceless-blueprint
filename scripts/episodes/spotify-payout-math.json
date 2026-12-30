@@ -1,0 +1,164 @@
+{
+  "title": "How Your Spotify Subscription Pays Artists You Never Listened To",
+  "voice": "Miles",
+  "lang": "en",
+  "seed": 119901,
+  "chunks": [
+    {
+      "act": 1,
+      "text": "Every month, Spotify pulls eleven dollars and ninety-nine cents straight out of your bank account."
+    },
+    {
+      "act": 1,
+      "text": "You think that money pays the artists you actually listen to."
+    },
+    {
+      "act": 1,
+      "text": "It does not."
+    },
+    {
+      "act": 1,
+      "text": "Most of it goes straight to superstars you never played once."
+    },
+    {
+      "act": 1,
+      "text": "Here is the proof."
+    },
+    {
+      "act": 2,
+      "text": "Most people picture Spotify like a tip jar. You pay eleven ninety-nine, Spotify takes a cut for running the app, and the rest gets split among the songs you actually played."
+    },
+    {
+      "act": 2,
+      "text": "That sounds fair. It even has a name: user-centric payouts."
+    },
+    {
+      "act": 2,
+      "text": "And Spotify does not use it."
+    },
+    {
+      "act": 3,
+      "text": "Here is what actually happens the second your card gets charged."
+    },
+    {
+      "act": 3,
+      "text": "First, Spotify keeps roughly thirty percent, about three dollars and sixty cents, to pay for servers, engineers, and keeping the app running."
+    },
+    {
+      "act": 3,
+      "text": "The other seventy percent, eight dollars and thirty-nine cents, is meant for music rights holders."
+    },
+    {
+      "act": 3,
+      "text": "But Spotify does not send your eight dollars and thirty-nine cents to Eminem or Shakira."
+    },
+    {
+      "act": 3,
+      "text": "Instead, they dump it into one giant, shared bucket with everyone else's subscription money."
+    },
+    {
+      "act": 4,
+      "text": "To see why this hits normal listeners so hard, shrink all of Spotify down to just two people. You, and your neighbor Marcus."
+    },
+    {
+      "act": 4,
+      "text": "You both pay eleven ninety-nine. So you each drop eight dollars and thirty-nine cents into the bucket. Total pot: sixteen dollars and seventy-eight cents."
+    },
+    {
+      "act": 4,
+      "text": "Now look at real life."
+    },
+    {
+      "act": 4,
+      "text": "You have a normal, busy month. You stream thirty songs total: fifteen Eminem tracks, and fifteen Shakira tracks."
+    },
+    {
+      "act": 4,
+      "text": "Marcus is a heavy streamer. He plays music at the gym, while studying, and leaves a playlist running while he sleeps. He racks up nine hundred and seventy streams, all Taylor Swift."
+    },
+    {
+      "act": 4,
+      "text": "At the end of the month, Spotify counts the total plays: one thousand streams."
+    },
+    {
+      "act": 4,
+      "text": "Spotify divides the bucket by streamshare. Whoever owns the biggest slice of total plays takes that exact slice of the cash."
+    },
+    {
+      "act": 4,
+      "text": "Eminem and Shakira got thirty streams out of a thousand. That is three percent."
+    },
+    {
+      "act": 4,
+      "text": "Three percent of sixteen seventy-eight is fifty cents. Twenty-five cents for Eminem. Twenty-five cents for Shakira."
+    },
+    {
+      "act": 4,
+      "text": "Taylor Swift got ninety-seven percent of the streams, so her rights holders walk away with sixteen dollars and twenty-eight cents."
+    },
+    {
+      "act": 5,
+      "text": "Stop and look at those numbers."
+    },
+    {
+      "act": 5,
+      "text": "Marcus only put eight dollars and thirty-nine cents into the bucket. Yet his streams pulled out sixteen dollars and twenty-eight cents."
+    },
+    {
+      "act": 5,
+      "text": "Where did the extra seven dollars and eighty-nine cents come from?"
+    },
+    {
+      "act": 5,
+      "text": "Straight out of your subscription."
+    },
+    {
+      "act": 5,
+      "text": "Ninety-four percent of your artist money crossed the floor to pay an artist you never played once."
+    },
+    {
+      "act": 6,
+      "text": "And it gets even weirder when you look at song length."
+    },
+    {
+      "act": 6,
+      "text": "Spotify counts a stream the moment a song passes thirty seconds. It pays the exact same weight whether a song is two minutes long or five minutes long."
+    },
+    {
+      "act": 6,
+      "text": "Play Eminem's five-minute classic, Lose Yourself, for one straight hour, and that generates eleven streams."
+    },
+    {
+      "act": 6,
+      "text": "Play a two-minute viral pop song for the exact same hour, and that generates thirty streams. Nearly three times the payout for the exact same hour of listening."
+    },
+    {
+      "act": 6,
+      "text": "That is a huge reason why modern songs keep getting shorter and shorter."
+    },
+    {
+      "act": 7,
+      "text": "And there is one last catch."
+    },
+    {
+      "act": 7,
+      "text": "Since twenty twenty-four, any song with fewer than one thousand streams in a year earns zero dollars in recorded royalties. So if your friend drops a track on Spotify and you play it fifty times, none of your money reaches them. It stays in the giant bucket for the biggest hits."
+    },
+    {
+      "act": 7,
+      "text": "Even the money that does get paid goes to record labels and publishers first, before an artist ever sees their share."
+    },
+    {
+      "act": 8,
+      "text": "So the next time you see that eleven ninety-nine charge hit your phone, remember the real math."
+    },
+    {
+      "act": 8,
+      "text": "You are not paying for what is in your headphones."
+    },
+    {
+      "act": 8,
+      "text": "You are subsidizing whoever hits repeat the loudest."
+    }
+  ]
+}
