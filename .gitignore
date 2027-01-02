@@ -1,22 +1,55 @@
+# Node & Remotion
 node_modules/
-out/
-whisper.cpp/
+.remotion/
+dist/
+build/
+npm-debug.log*
+
+# Python & Local ML Models
 .venv/
-**/_working_raw.wav
-public/opsskill-ai/
-public/drawn-logic/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+whisper.cpp/
+*.pt
+*.bin
+*.onnx
+
+# Rendered Video Outputs & Temp Files
+out/
+tmp/
 *.log
 *.tmp
 *.tmp.*
-.DS_Store
-Thumbs.db
-__pycache__/
-*.pyc
-*.pyo
+
+# Heavy Media & Episode Binaries (keep scripts, sites.txt, blueprints & JSONs in Git)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.flac
+**/_working_raw.wav
 **/voiceover_clean.wav
-tmp/
 public/voiceover.wav
+public/drawn-logic/
+public/opsskill-ai/
 assets/airplane-seats/
 assets/voiceover*.m4a
+assets/**/raw-clips/
+assets/**/clips/
+assets/**/sites/
 test_*.wav
 test_*.mp4
+
+# Environment & OS Files
+.env
+.env.local
+.DS_Store
+Thumbs.db
+desktop.ini

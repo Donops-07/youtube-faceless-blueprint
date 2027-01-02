@@ -29,6 +29,9 @@
     "render:opsskill-outro": "node scripts/render-opsskill-brand.mjs --outro-only",
     "render:opsskill-ep01-preview": "node scripts/render-opsskill-ep01.mjs --preview",
     "render:opsskill-ep01": "node scripts/render-opsskill-ep01.mjs",
+    "render:opsskill-ep01-shorts-preview": "node scripts/render-opsskill-ep01-shorts.mjs --preview",
+    "render:opsskill-ep01-short01": "node scripts/render-opsskill-ep01-shorts.mjs --short1",
+    "render:opsskill-ep01-short02": "node scripts/render-opsskill-ep01-shorts.mjs --short2",
     "verify:all": "npm run typecheck && npm run audio:generate && npm run render:test"
   },
   "dependencies": {

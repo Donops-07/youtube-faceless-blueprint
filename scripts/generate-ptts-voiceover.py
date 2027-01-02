@@ -1,37 +1,40 @@
 #!/usr/bin/env python3
 """
-Synthesize Drawn Logic episode voiceovers using Phonon 31M
-(ptts, default Apache 2.0 English model, default voice: Miles).
+Synthesize episode voiceovers using Phonon 31M (ptts, default voice: Miles)
+with 100% pure Python studio-grade vocal DSP (numpy, scipy, soundfile) and
+dynamic pause pacing.
 
-Defaults are loaded from assets/drawn-logic/brand/voice-config.json so all
-subsequent episodes share the same narrator, loudness, and pacing.
+Strict channel defaults:
+  - drawn-logic: speed 0.925 (Warm Paper Sketchbook channel)
+  - opsskill-ai: speed 0.945 (Dark-Mode AI Hybrid Documentary channel)
+
+Per-channel output paths are supported via `--out ./assets/<channel>/<episode>/voiceover_clean.wav`
+while preserving existing CLI defaults for backward compatibility.
 
 Usage examples:
-  python3 scripts/generate-ptts-voiceover.py --dry-run
-  python3 scripts/generate-ptts-voiceover.py --script scripts/episodes/my-video.md --sync-whisper
-  python3 scripts/generate-ptts-voiceover.py --list-voices
-
-Outputs (configurable via flags):
-  - public/voiceover.wav (48 kHz, stereo, PCM16 WAV, two-pass linear loudnorm)
-  - tmp/voiceover-16k.wav (16 kHz, mono, PCM16 WAV for Whisper base.en)
-  - tmp/ptts_chunk_timings.json (exact chunk start/end seconds)
+  .venv/Scripts/python.exe scripts/generate-ptts-voiceover.py --dry-run
+  .venv/Scripts/python.exe scripts/generate-ptts-voiceover.py --script scripts/episodes/my-video.md --out assets/drawn-logic/ep01/voiceover_clean.wav
+  .venv/Scripts/python.exe scripts/generate-ptts-voiceover.py --script script.md --channel opsskill-ai --out assets/opsskill-ai/ep02/voiceover_clean.wav --sync-whisper
+  .venv/Scripts/python.exe scripts/generate-ptts-voiceover.py --list-voices
 """
 
 from __future__ import annotations
 
 import argparse
+from fractions import Fraction
 import json
+import math
+import os
 import re
 import shutil
 import subprocess
-import sys
 import time
-import wave
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 from scipy import signal
+import soundfile as sf
 
 ROOT = Path(__file__).resolve().parent.parent
 VOICE_CONFIG_PATH = ROOT / "assets" / "drawn-logic" / "brand" / "voice-config.json"
@@ -40,7 +43,29 @@ DEFAULT_CHUNKS_DIR = ROOT / "tmp" / "ptts_chunks"
 DEFAULT_OUT_WAV_48K = ROOT / "public" / "voiceover.wav"
 DEFAULT_OUT_WAV_16K = ROOT / "tmp" / "voiceover-16k.wav"
 DEFAULT_OUT_TIMINGS = ROOT / "tmp" / "ptts_chunk_timings.json"
-FFMPEG_BUNDLED = ROOT / "node_modules" / "@remotion" / "compositor-linux-x64-gnu" / "ffmpeg"
+
+CHANNEL_DEFAULT_SPEEDS: Dict[str, float] = {
+    "drawn-logic": 0.925,
+    "opsskill-ai": 0.945,
+}
+
+# Dynamic pause pacing defaults (seconds)
+BLANK_LINE_PAUSE_SEC = 0.40
+DIVIDER_PAUSE_SEC = 0.85
+MAX_EXPLICIT_PAUSE_SEC = 30.0
+
+# Studio DSP constants
+TARGET_LUFS = -14.0
+LIMITER_CEILING_DBFS = -1.5
+COMP_THRESHOLD_DB = -18.0
+COMP_RATIO = 2.5
+COMP_ATTACK_MS = 20.0
+COMP_RELEASE_MS = 100.0
+COMP_KNEE_DB = 6.0
+
+PAUSE_TAG_LINE_RE = re.compile(r"^\[PAUSE:\s*([0-9]+(?:\.[0-9]+)?)\s*\]$", re.IGNORECASE)
+PAUSE_TAG_INLINE_RE = re.compile(r"\[PAUSE:\s*[^\]]*\]", re.IGNORECASE)
+DIVIDER_LINE_RE = re.compile(r"^-{3,}$")
 
 FALLBACK_VOICE_CONFIG: Dict[str, Any] = {
     "channel": "Drawn Logic",
@@ -51,21 +76,25 @@ FALLBACK_VOICE_CONFIG: Dict[str, Any] = {
     "lang": "en",
     "defaultVoice": "Miles",
     "sampleRate": 48_000,
-    "targetLufs": -13.5,
-    "truePeakDb": -1.2,
+    "targetLufs": TARGET_LUFS,
+    "truePeakDb": LIMITER_CEILING_DBFS,
     "baseSeed": 140680,
     "pacing": {
-        "actGapSec": 0.36,
-        "hookGapSec": 0.13,
-        "chunkGapSec": 0.20,
+        "actGapSec": DIVIDER_PAUSE_SEC,
+        "hookGapSec": BLANK_LINE_PAUSE_SEC,
+        "chunkGapSec": BLANK_LINE_PAUSE_SEC,
     },
 }
 
-DEFAULT_SCRIPT_CHUNKS: List[Tuple[int, str]] = [
-    (1, "You paid six hundred eighty dollars for seat fourteen B. The person right next to you in fourteen A paid one hundred forty dollars."),
-    (1, "Same legroom. Same flight."),
-    (1, "You'd swear the airline is cheating you. They're not."),
-    (1, "Remove just ten expensive tickets, and this packed plane loses money."),
+DEFAULT_SCRIPT_CHUNKS: List[Tuple[int, str, float]] = [
+    (
+        1,
+        "You paid six hundred eighty dollars for seat fourteen B. The person right next to you in fourteen A paid one hundred forty dollars.",
+        BLANK_LINE_PAUSE_SEC,
+    ),
+    (1, "Same legroom. Same flight.", BLANK_LINE_PAUSE_SEC),
+    (1, "You'd swear the airline is cheating you. They're not.", DIVIDER_PAUSE_SEC),
+    (1, "Remove just ten expensive tickets, and this packed plane loses money.", 0.0),
 ]
 
 
@@ -82,7 +111,34 @@ def load_voice_config() -> Dict[str, Any]:
     return cfg
 
 
-def load_script_chunks(script_path: Optional[Path]) -> Tuple[str, List[Tuple[int, str]], Dict[str, Any]]:
+def strip_pause_tags(text: str) -> str:
+    """Remove all [PAUSE:...] tags and collapse extra whitespace before TTS."""
+    cleaned = PAUSE_TAG_INLINE_RE.sub(" ", text)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def infer_channel(explicit_channel: Optional[str], script_path: Optional[Path], out_path: Path) -> str:
+    if explicit_channel in CHANNEL_DEFAULT_SPEEDS:
+        return explicit_channel
+    haystack = " ".join(
+        str(p).lower().replace("\\", "/") for p in (script_path, out_path) if p is not None
+    )
+    if "opsskill-ai" in haystack or "opsskill" in haystack:
+        return "opsskill-ai"
+    return "drawn-logic"
+
+
+def load_script_chunks(
+    script_path: Optional[Path],
+) -> Tuple[str, List[Tuple[int, str, float]], Dict[str, Any]]:
+    """Parse script into (act, cleaned_text, pause_after_sec) tuples.
+
+    Pause rules for markdown/text scripts:
+      - Standalone `[PAUSE:x.x]` tag -> exact silence of `x.x` seconds.
+      - Standalone `---` divider -> 0.85s section-reset pause.
+      - Standard blank line between paragraphs -> 0.40s beat pause.
+    All `[PAUSE:...]` tags are stripped from text before returning.
+    """
     meta: Dict[str, Any] = {}
     target = script_path if script_path is not None else DEFAULT_SCRIPT_PATH
 
@@ -107,43 +163,104 @@ def load_script_chunks(script_path: Optional[Path]) -> Tuple[str, List[Tuple[int
         else:
             raise ValueError(f"Unsupported JSON script structure in {target}")
 
-        chunks: List[Tuple[int, str]] = []
-        for item in items:
+        chunks: List[Tuple[int, str, float]] = []
+        for i, item in enumerate(items):
+            pause_after: Optional[float] = None
             if isinstance(item, dict):
                 act = int(item.get("act", 1))
-                text = str(item.get("text", "")).strip()
+                text = strip_pause_tags(str(item.get("text", "")))
+                if "pauseAfterSec" in item and item["pauseAfterSec"] is not None:
+                    pause_after = float(item["pauseAfterSec"])
+                elif "pause" in item and item["pause"] is not None:
+                    pause_after = float(item["pause"])
             elif isinstance(item, list) and len(item) == 2:
                 act = int(item[0])
-                text = str(item[1]).strip()
+                text = strip_pause_tags(str(item[1]))
             else:
                 raise ValueError(f"Invalid chunk entry in {target}: {item!r}")
             if text:
-                chunks.append((act, text))
+                if pause_after is None:
+                    pause_after = BLANK_LINE_PAUSE_SEC
+                if not (0.0 <= pause_after <= MAX_EXPLICIT_PAUSE_SEC):
+                    raise ValueError(f"Invalid pause duration {pause_after}s in {target}")
+                chunks.append((act, text, pause_after))
+        if chunks:
+            # Final chunk has no trailing inter-chunk pause
+            last_act, last_text, _ = chunks[-1]
+            chunks[-1] = (last_act, last_text, 0.0)
         if not chunks:
             raise ValueError(f"No spoken chunks found in {target}")
         return title, chunks, meta
 
-    # Markdown or plain text: strip HTML comments, track "# Act N" headings, split on blank lines
+    # Markdown or plain text: strip HTML comments, track "# Act N" headings,
+    # parse [PAUSE:x.x] tags, `---` dividers, and blank-line paragraph breaks.
     cleaned = re.sub(r"<!--.*?-->", "", raw, flags=re.DOTALL)
     title = target.stem
     current_act = 1
-    chunks = []
+    chunks_raw: List[List[Any]] = []  # [act, text, pause_after_sec, pause_explicit_kind]
     para_lines: List[str] = []
+
+    def set_prev_pause(sec: float, kind: str) -> None:
+        """Apply pause directive to the most recently emitted chunk.
+
+        Precedence:
+          - 'blank' (0.40s): only applied if no pause set yet
+          - 'divider' (0.85s): overrides 'blank', or stacks if already explicit
+          - 'explicit' ([PAUSE:x]): overrides 'blank'/'divider'; stacks consecutive explicit tags
+        """
+        if not chunks_raw:
+            return
+        if not (0.0 <= sec <= MAX_EXPLICIT_PAUSE_SEC) or not math.isfinite(sec):
+            raise ValueError(f"Pause duration out of range [0, {MAX_EXPLICIT_PAUSE_SEC}]: {sec}")
+        prev_kind = chunks_raw[-1][3]
+        if kind == "blank":
+            if prev_kind == "none":
+                chunks_raw[-1][2] = sec
+                chunks_raw[-1][3] = "blank"
+        elif kind == "divider":
+            if prev_kind in ("none", "blank"):
+                chunks_raw[-1][2] = sec
+                chunks_raw[-1][3] = "divider"
+            elif prev_kind == "divider":
+                chunks_raw[-1][2] = max(chunks_raw[-1][2], sec)
+            elif prev_kind == "explicit":
+                chunks_raw[-1][2] += sec
+        elif kind == "explicit":
+            if prev_kind in ("none", "blank", "divider"):
+                chunks_raw[-1][2] = sec
+                chunks_raw[-1][3] = "explicit"
+            elif prev_kind == "explicit":
+                chunks_raw[-1][2] += sec
 
     def flush_para() -> None:
         nonlocal para_lines
-        if para_lines:
-            joined = " ".join(line.strip() for line in para_lines if line.strip())
-            joined = re.sub(r"\s+", " ", joined).strip()
-            if joined:
-                chunks.append((current_act, joined))
-            para_lines = []
+        if not para_lines:
+            return
+        joined = " ".join(line.strip() for line in para_lines if line.strip())
+        joined = strip_pause_tags(joined)
+        if joined:
+            chunks_raw.append([current_act, joined, 0.0, "none"])
+        para_lines = []
 
     for line in cleaned.splitlines():
         stripped = line.strip()
         if not stripped:
             flush_para()
+            set_prev_pause(BLANK_LINE_PAUSE_SEC, "blank")
             continue
+
+        pause_match = PAUSE_TAG_LINE_RE.match(stripped)
+        if pause_match:
+            flush_para()
+            pause_sec = float(pause_match.group(1))
+            set_prev_pause(pause_sec, "explicit")
+            continue
+
+        if DIVIDER_LINE_RE.match(stripped):
+            flush_para()
+            set_prev_pause(DIVIDER_PAUSE_SEC, "divider")
+            continue
+
         if stripped.startswith("#"):
             flush_para()
             act_match = re.match(r"^#+\s*act\s*(\d+)\b", stripped, flags=re.IGNORECASE)
@@ -154,57 +271,52 @@ def load_script_chunks(script_path: Optional[Path]) -> Tuple[str, List[Tuple[int
                 if heading_text:
                     title = heading_text
             continue
+
         para_lines.append(stripped)
+
     flush_para()
 
-    if not chunks:
+    if not chunks_raw:
         raise ValueError(f"No spoken paragraphs found in {target}")
-    return title, chunks, meta
 
-
-def find_ffmpeg() -> str:
-    if FFMPEG_BUNDLED.exists():
-        return str(FFMPEG_BUNDLED)
-    sys_ff = shutil.which("ffmpeg")
-    if sys_ff:
-        return sys_ff
-    raise RuntimeError("Could not find bundled or system ffmpeg.")
+    # Last chunk has no inter-chunk pause
+    chunks_raw[-1][2] = 0.0
+    parsed = [(int(c[0]), str(c[1]), float(c[2])) for c in chunks_raw]
+    return title, parsed, meta
 
 
 def find_uvx() -> str:
-    for candidate in [shutil.which("uvx"), "/opt/pipx/bin/uvx"]:
+    for candidate in [shutil.which("uvx"), "/opt/pipx/bin/uvx", str(Path.home() / ".local" / "bin" / "uvx.exe")]:
         if candidate and Path(candidate).exists():
             return str(candidate)
     raise RuntimeError("Could not find uvx binary.")
 
 
 def read_wav_mono(path: Path) -> Tuple[np.ndarray, int]:
-    with wave.open(str(path), "rb") as wf:
-        sr = wf.getframerate()
-        nch = wf.getnchannels()
-        sw = wf.getsampwidth()
-        nframes = wf.getnframes()
-        raw = wf.readframes(nframes)
-    if sw != 2:
-        raise ValueError(f"Expected 16-bit PCM WAV, got {sw * 8}-bit in {path}")
-    data = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
-    if nch > 1:
-        data = data.reshape(-1, nch).mean(axis=1)
-    return data, sr
+    data, sr = sf.read(str(path), dtype="float64", always_2d=False)
+    if data.ndim > 1:
+        data = data.mean(axis=1)
+    return data.astype(np.float64), int(sr)
 
 
 def write_wav_pcm16(path: Path, samples: np.ndarray, sr: int, stereo: bool) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    clipped = np.clip(samples, -1.0, 1.0)
-    pcm = np.round(clipped * 32767.0).astype(np.int16)
-    with wave.open(str(path), "wb") as wf:
-        wf.setnchannels(2 if stereo else 1)
-        wf.setsampwidth(2)
-        wf.setframerate(sr)
-        if stereo and pcm.ndim == 1:
-            wf.writeframes(np.column_stack((pcm, pcm)).tobytes())
-        else:
-            wf.writeframes(pcm.tobytes())
+    x = np.asarray(samples, dtype=np.float64)
+    if not np.all(np.isfinite(x)):
+        raise ValueError("Refusing to write WAV containing NaN or Inf samples.")
+    # Guard against accidental integer wrap / clipping on PCM16 conversion
+    x = np.clip(x, -1.0, 32767.0 / 32768.0)
+    if stereo and x.ndim == 1:
+        out_arr = np.column_stack((x, x))
+    else:
+        out_arr = x
+    tmp = path.with_name(f"{path.stem}.tmp.{os.getpid()}{path.suffix}")
+    try:
+        sf.write(str(tmp), out_arr, int(sr), format="WAV", subtype="PCM_16")
+        os.replace(tmp, path)
+    finally:
+        if tmp.exists():
+            tmp.unlink(missing_ok=True)
 
 
 def trim_chunk_edges(audio: np.ndarray, sr: int, thresh_db: float = -45.0, pad_ms: float = 25.0) -> np.ndarray:
@@ -228,99 +340,267 @@ def apply_cosine_fades(audio: np.ndarray, sr: int, fade_ms: float = 10.0) -> np.
     n = min(audio.size // 2, int(sr * (fade_ms / 1000.0)))
     if n <= 1:
         return audio
-    ramp = 0.5 - 0.5 * np.cos(np.linspace(0.0, np.pi, n, dtype=np.float32))
+    ramp = 0.5 - 0.5 * np.cos(np.linspace(0.0, np.pi, n, dtype=np.float64))
     out = audio.copy()
     out[:n] *= ramp
     out[-n:] *= ramp[::-1]
     return out
 
 
-def apply_studio_eq(audio: np.ndarray, sr: int) -> np.ndarray:
-    # 75 Hz 2nd-order Butterworth high-pass (clean low-end rumble)
-    sos_hp = signal.butter(2, 75.0 / (sr * 0.5), btype="highpass", output="sos")
-    out = signal.sosfiltfilt(sos_hp, audio).astype(np.float32)
+def resample_varispeed(audio: np.ndarray, sr: int, target_sr: int, speed: float) -> np.ndarray:
+    """Resample audio to target_sr with varispeed factor via scipy.signal.resample_poly.
 
-    # Gentle peaking warmth (+1.3 dB @ 165 Hz, Q=0.8) & presence (+1.6 dB @ 3.2 kHz, Q=1.0)
-    def peaking_biquad(f0: float, gain_db: float, q: float) -> Tuple[np.ndarray, np.ndarray]:
-        amp = 10.0 ** (gain_db / 40.0)
-        w0 = 2.0 * np.pi * f0 / sr
-        alpha = np.sin(w0) / (2.0 * q)
-        b0 = 1.0 + alpha * amp
-        b1 = -2.0 * np.cos(w0)
-        b2 = 1.0 - alpha * amp
-        a0 = 1.0 + alpha / amp
-        a1 = -2.0 * np.cos(w0)
-        a2 = 1.0 - alpha / amp
-        return np.array([b0 / a0, b1 / a0, b2 / a0]), np.array([1.0, a1 / a0, a2 / a0])
-
-    for f0, gdb, q in [(165.0, 1.3, 0.8), (3200.0, 1.6, 1.0)]:
-        b, a = peaking_biquad(f0, gdb, q)
-        out = signal.filtfilt(b, a, out).astype(np.float32)
-
-    # Normalize RMS slightly before gentle broadcast soft-knee compression (keeps peaks crisp & rich)
-    rms = float(np.sqrt(np.mean(out ** 2) + 1e-12))
-    out = out * (0.22 / rms)
-    # Gentle soft-knee warmth/density (preserves speech naturalness while lifting quiet syllables)
-    out = np.tanh(out * 1.15).astype(np.float32) / float(np.tanh(1.15))
-
-    # Peak safety before loudnorm
-    peak = float(np.max(np.abs(out)) + 1e-9)
-    if peak > 0.92:
-        out *= 0.92 / peak
-    return out
+    speed < 1.0 slows playback and lowers pitch slightly (adds vocal gravitas).
+    """
+    if not (0.5 <= speed <= 2.0) or not math.isfinite(speed):
+        raise ValueError(f"Speed must be within [0.5, 2.0], got {speed}")
+    if sr == target_sr and abs(speed - 1.0) < 1e-6:
+        return audio.astype(np.float64, copy=False)
+    ratio = float(target_sr) / (float(sr) * float(speed))
+    frac = Fraction(ratio).limit_denominator(1000)
+    return signal.resample_poly(audio, frac.numerator, frac.denominator).astype(np.float64)
 
 
-def two_pass_loudnorm(
-    ffmpeg: str,
-    in_wav: Path,
-    out_48k: Path,
-    out_16k: Path,
-    target_sr: int,
-    target_lufs: float,
-    true_peak_db: float,
-) -> None:
-    # Pass 1: measure loudness JSON (NO afade, NO volumedetect!)
-    cmd1 = [
-        ffmpeg, "-y", "-hide_banner", "-i", str(in_wav),
-        "-af", f"loudnorm=I={target_lufs}:TP={true_peak_db}:LRA=9:print_format=json",
-        "-f", "null", "-",
-    ]
-    res1 = subprocess.run(cmd1, capture_output=True, text=True, check=True)
-    stderr = res1.stderr
-    j_start = stderr.rfind("{")
-    j_end = stderr.rfind("}")
-    if j_start < 0 or j_end <= j_start:
-        raise RuntimeError(f"Could not parse loudnorm JSON from ffmpeg stderr:\n{stderr[-600:]}")
-    stats = json.loads(stderr[j_start:j_end + 1])
+def rbj_peaking_sos(freq_hz: float, gain_db: float, q: float, sr: int) -> np.ndarray:
+    """Return a single second-order section for an RBJ peaking EQ filter."""
+    nyq = 0.5 * float(sr)
+    if not (0.0 < freq_hz < nyq):
+        raise ValueError(f"EQ frequency {freq_hz} Hz outside valid range (0, {nyq})")
+    amp = 10.0 ** (gain_db / 40.0)
+    w0 = 2.0 * math.pi * freq_hz / float(sr)
+    alpha = math.sin(w0) / (2.0 * q)
+    cos_w0 = math.cos(w0)
+    b0 = 1.0 + alpha * amp
+    b1 = -2.0 * cos_w0
+    b2 = 1.0 - alpha * amp
+    a0 = 1.0 + alpha / amp
+    a1 = -2.0 * cos_w0
+    a2 = 1.0 - alpha / amp
+    return np.array([[b0 / a0, b1 / a0, b2 / a0, 1.0, a1 / a0, a2 / a0]], dtype=np.float64)
 
-    ln_filter = (
-        f"loudnorm=I={target_lufs}:TP={true_peak_db}:LRA=9:linear=true"
-        f":measured_I={stats['input_i']}"
-        f":measured_LRA={stats['input_lra']}"
-        f":measured_TP={stats['input_tp']}"
-        f":measured_thresh={stats['input_thresh']}"
-        f":offset={stats['target_offset']}"
+
+def apply_rms_compressor(
+    audio: np.ndarray,
+    sr: int,
+    threshold_db: float = COMP_THRESHOLD_DB,
+    ratio: float = COMP_RATIO,
+    attack_ms: float = COMP_ATTACK_MS,
+    release_ms: float = COMP_RELEASE_MS,
+    knee_db: float = COMP_KNEE_DB,
+    rms_win_ms: float = 10.0,
+) -> np.ndarray:
+    """Smooth feed-forward RMS vocal compressor with soft knee and attack/release ballistics.
+
+    Envelope ballistics run at 1 kHz control rate (1 ms hops) and interpolate linearly to
+    sample rate for fast, low-memory pure-Python execution.
+    """
+    x = np.asarray(audio, dtype=np.float64)
+    if x.size == 0:
+        return x
+
+    hop = max(1, int(round(sr * 0.001)))  # 1 ms control step
+    fs_ctrl = float(sr) / float(hop)
+    win = max(1, int(round(sr * (rms_win_ms / 1000.0))))
+
+    # Running RMS via cumulative sum of squares (O(N), numerically stable in float64)
+    sq = x * x
+    csum = np.concatenate(([0.0], np.cumsum(sq, dtype=np.float64)))
+    idx_centers = np.arange(0, x.size, hop, dtype=np.int64) + (hop // 2)
+    idx_centers = np.clip(idx_centers, 0, x.size)
+    half_w = win // 2
+    lo = np.clip(idx_centers - half_w, 0, x.size)
+    hi = np.clip(idx_centers + (win - half_w), 0, x.size)
+    counts = np.maximum(1, hi - lo).astype(np.float64)
+    rms = np.sqrt(np.maximum(0.0, (csum[hi] - csum[lo]) / counts) + 1e-18)
+    level_db = 20.0 * np.log10(np.maximum(rms, 1e-9))
+
+    # Soft-knee static gain reduction computer (positive dB reduction)
+    half_k = knee_db / 2.0
+    over = level_db - threshold_db
+    slope = 1.0 - (1.0 / ratio)
+    gr_target = np.zeros_like(level_db)
+    in_knee = (over > -half_k) & (over < half_k)
+    above = over >= half_k
+    gr_target[in_knee] = slope * ((over[in_knee] + half_k) ** 2) / (2.0 * knee_db)
+    gr_target[above] = slope * over[above]
+
+    # One-pole attack/release smoothing on the control-rate gain reduction curve
+    att_coeff = math.exp(-1.0 / max(1e-6, (attack_ms / 1000.0) * fs_ctrl))
+    rel_coeff = math.exp(-1.0 / max(1e-6, (release_ms / 1000.0) * fs_ctrl))
+    env = np.empty_like(gr_target)
+    state = 0.0
+    for i in range(gr_target.size):
+        tgt = float(gr_target[i])
+        if tgt > state:
+            state = att_coeff * state + (1.0 - att_coeff) * tgt
+        else:
+            state = rel_coeff * state + (1.0 - rel_coeff) * tgt
+        env[i] = state
+
+    # Interpolate gain reduction (dB) linearly to sample resolution
+    sample_idx = np.arange(x.size, dtype=np.float64)
+    gr_samples_db = np.interp(sample_idx, idx_centers.astype(np.float64), env)
+    gain_lin = np.power(10.0, -gr_samples_db / 20.0)
+    return x * gain_lin
+
+
+def k_weight_filter(audio: np.ndarray, sr: int) -> np.ndarray:
+    """ITU-R BS.1770 K-weighting pre-filter (high-shelf + highpass) in pure scipy."""
+    x = np.asarray(audio, dtype=np.float64)
+    # Stage 1: +4 dB high-shelf around 1681.97 Hz (RBJ formulation at sample rate sr)
+    gain_db = 4.0
+    f0 = 1681.974450955533
+    q = 0.7071752369554196
+    amp = 10.0 ** (gain_db / 40.0)
+    w0 = 2.0 * math.pi * f0 / float(sr)
+    alpha = math.sin(w0) / (2.0 * q)
+    cos_w0 = math.cos(w0)
+    sqrt_a = math.sqrt(amp)
+    b0 = amp * ((amp + 1.0) + (amp - 1.0) * cos_w0 + 2.0 * sqrt_a * alpha)
+    b1 = -2.0 * amp * ((amp - 1.0) + (amp + 1.0) * cos_w0)
+    b2 = amp * ((amp + 1.0) + (amp - 1.0) * cos_w0 - 2.0 * sqrt_a * alpha)
+    a0 = (amp + 1.0) - (amp - 1.0) * cos_w0 + 2.0 * sqrt_a * alpha
+    a1 = 2.0 * ((amp - 1.0) - (amp + 1.0) * cos_w0)
+    a2 = (amp + 1.0) - (amp - 1.0) * cos_w0 - 2.0 * sqrt_a * alpha
+    sos_shelf = np.array([[b0 / a0, b1 / a0, b2 / a0, 1.0, a1 / a0, a2 / a0]], dtype=np.float64)
+    y = signal.sosfilt(sos_shelf, x)
+
+    # Stage 2: 2nd-order RLB high-pass at 38.14 Hz
+    sos_hp = signal.butter(2, 38.13547087602444, btype="highpass", fs=float(sr), output="sos")
+    return signal.sosfilt(sos_hp, y)
+
+
+def measure_integrated_lufs(audio: np.ndarray, sr: int) -> float:
+    """Approximate ITU-R BS.1770 integrated loudness (LUFS) with 400 ms gated blocks."""
+    x = np.asarray(audio, dtype=np.float64)
+    if x.size == 0:
+        return -70.0
+    yk = k_weight_filter(x, sr)
+    block_len = max(1, int(round(0.400 * sr)))
+    hop_len = max(1, int(round(0.100 * sr)))
+    if yk.size < block_len:
+        mean_sq = float(np.mean(yk * yk))
+        return -0.691 + 10.0 * math.log10(max(mean_sq, 1e-12))
+
+    csum = np.concatenate(([0.0], np.cumsum(yk * yk, dtype=np.float64)))
+    starts = np.arange(0, yk.size - block_len + 1, hop_len, dtype=np.int64)
+    block_pow = (csum[starts + block_len] - csum[starts]) / float(block_len)
+    block_lufs = -0.691 + 10.0 * np.log10(np.maximum(block_pow, 1e-12))
+
+    # Absolute gate at -70 LUFS
+    abs_mask = block_lufs > -70.0
+    if not np.any(abs_mask):
+        return -70.0
+    ungated_mean = float(np.mean(block_pow[abs_mask]))
+    rel_gate = -0.691 + 10.0 * math.log10(max(ungated_mean, 1e-12)) - 10.0
+    rel_mask = abs_mask & (block_lufs > rel_gate)
+    if not np.any(rel_mask):
+        return -0.691 + 10.0 * math.log10(max(ungated_mean, 1e-12))
+    gated_mean = float(np.mean(block_pow[rel_mask]))
+    return -0.691 + 10.0 * math.log10(max(gated_mean, 1e-12))
+
+
+def soft_peak_limiter(audio: np.ndarray, ceiling_db: float = LIMITER_CEILING_DBFS) -> np.ndarray:
+    """Soft-knee tanh peak limiter guaranteeing peak <= ceiling_db and zero clipping."""
+    x = np.asarray(audio, dtype=np.float64)
+    ceiling = 10.0 ** (ceiling_db / 20.0)
+    knee = ceiling * 0.85
+    ax = np.abs(x)
+    over = ax > knee
+    if np.any(over):
+        span = ceiling - knee
+        out = x.copy()
+        out[over] = np.sign(x[over]) * (knee + span * np.tanh((ax[over] - knee) / span))
+    else:
+        out = x
+    return np.clip(out, -ceiling, ceiling)
+
+
+def apply_studio_dsp_chain(
+    audio: np.ndarray,
+    sr: int,
+    target_lufs: float = TARGET_LUFS,
+    ceiling_db: float = LIMITER_CEILING_DBFS,
+) -> Tuple[np.ndarray, Dict[str, float]]:
+    """Pure Python/numpy/scipy broadcast vocal DSP chain.
+
+    Order:
+      1. 75 Hz 2nd-order Butterworth highpass filter
+      2. RBJ peaking EQ:
+         - +1.8 dB @ 150 Hz  (Q=0.9) low-end chest warmth
+         - -2.5 dB @ 310 Hz  (Q=1.2) low-mid mud cut
+         - +1.2 dB @ 3200 Hz (Q=1.0) vocal presence
+         - -1.5 dB @ 7200 Hz (Q=2.0) gentle sibilance taming
+      3. Smooth feed-forward RMS vocal compressor (-18 dBFS, 2.5:1, 20 ms / 100 ms, soft knee)
+      4. Linear loudness normalization targeting -14 LUFS (K-weighted gated makeup gain)
+      5. -1.5 dBFS soft peak limiter
+    """
+    x = np.asarray(audio, dtype=np.float64)
+    if x.size == 0:
+        return x, {"input_lufs": -70.0, "gain_db": 0.0, "output_lufs": -70.0, "output_peak_db": -120.0}
+
+    # 1. 75 Hz 2nd-order Butterworth highpass (zero-phase sosfiltfilt)
+    sos_hp = signal.butter(2, 75.0, btype="highpass", fs=float(sr), output="sos")
+    if x.size > 32:
+        x = signal.sosfiltfilt(sos_hp, x)
+    else:
+        x = signal.sosfilt(sos_hp, x)
+
+    # 2. RBJ peaking EQ chain (single-pass sosfilt so exact dB gains are preserved)
+    eq_bands = (
+        (150.0, 1.8, 0.9),   # low-end chest warmth
+        (310.0, -2.5, 1.2),  # low-mid mud cut
+        (3200.0, 1.2, 1.0),  # vocal presence
+        (7200.0, -1.5, 2.0), # gentle sibilance taming
+    )
+    for freq_hz, gain_db, q in eq_bands:
+        if freq_hz < 0.5 * sr:
+            x = signal.sosfilt(rbj_peaking_sos(freq_hz, gain_db, q, sr), x)
+
+    # 3. Smooth feed-forward RMS vocal compressor
+    x = apply_rms_compressor(
+        x,
+        sr=sr,
+        threshold_db=COMP_THRESHOLD_DB,
+        ratio=COMP_RATIO,
+        attack_ms=COMP_ATTACK_MS,
+        release_ms=COMP_RELEASE_MS,
+        knee_db=COMP_KNEE_DB,
     )
 
-    out_48k.parent.mkdir(parents=True, exist_ok=True)
-    out_16k.parent.mkdir(parents=True, exist_ok=True)
+    # 4. Linear loudness normalization targeting -14 LUFS
+    pre_lufs = measure_integrated_lufs(x, sr)
+    makeup_db = max(-24.0, min(24.0, target_lufs - pre_lufs))
+    x = x * (10.0 ** (makeup_db / 20.0))
 
-    # Pass 2: export stereo PCM16
-    subprocess.run([
-        ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
-        "-i", str(in_wav),
-        "-af", ln_filter,
-        "-ar", str(target_sr), "-ac", "2", "-c:a", "pcm_s16le",
-        str(out_48k),
-    ], check=True)
+    # 5. -1.5 dBFS soft peak limiter
+    x = soft_peak_limiter(x, ceiling_db=ceiling_db)
 
-    # Export 16 kHz mono PCM16 for Whisper
-    subprocess.run([
-        ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
-        "-i", str(out_48k),
-        "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le",
-        str(out_16k),
-    ], check=True)
+    post_lufs = measure_integrated_lufs(x, sr)
+    post_peak = float(np.max(np.abs(x))) if x.size else 0.0
+    post_peak_db = 20.0 * math.log10(max(post_peak, 1e-12))
+    return x, {
+        "input_lufs": round(pre_lufs, 2),
+        "gain_db": round(makeup_db, 2),
+        "output_lufs": round(post_lufs, 2),
+        "output_peak_db": round(post_peak_db, 2),
+    }
+
+
+def compute_audio_metrics(audio: np.ndarray, sr: int) -> Dict[str, Any]:
+    x = np.asarray(audio, dtype=np.float64)
+    if x.size == 0:
+        return {"durationSec": 0.0, "rmsDb": -120.0, "peakDb": -120.0, "lufs": -70.0, "clippedSamples": 0}
+    rms = float(np.sqrt(np.mean(x * x) + 1e-18))
+    peak = float(np.max(np.abs(x)))
+    clipped = int(np.sum(np.abs(x) >= 0.9999))
+    return {
+        "durationSec": round(x.size / float(sr), 3),
+        "rmsDb": round(20.0 * math.log10(max(rms, 1e-12)), 2),
+        "peakDb": round(20.0 * math.log10(max(peak, 1e-12)), 2),
+        "lufs": round(measure_integrated_lufs(x, sr), 2),
+        "clippedSamples": clipped,
+    }
 
 
 def synth_chunk(
@@ -333,20 +613,28 @@ def synth_chunk(
     base_seed: int,
     force: bool = False,
 ) -> float:
+    clean_text = strip_pause_tags(text)
+    if not clean_text:
+        raise ValueError(f"Chunk {idx} is empty after stripping pause tags.")
     if not force and out_wav.exists() and out_wav.stat().st_size > 2000:
         return 0.0
     t0 = time.time()
     tmp_wav = out_wav.with_suffix(".tmp.wav")
     cmd = [
-        uvx, "ptts",
-        "--lang", lang,
-        "-v", voice,
-        "-s", str(base_seed + idx),
-        "-o", str(tmp_wav),
-        text,
+        uvx,
+        "ptts",
+        "--lang",
+        lang,
+        "-v",
+        voice,
+        "-s",
+        str(base_seed + idx),
+        "-o",
+        str(tmp_wav),
+        clean_text,
     ]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
-    tmp_wav.replace(out_wav)
+    os.replace(tmp_wav, out_wav)
     return time.time() - t0
 
 
@@ -354,8 +642,9 @@ def build_parser(cfg: Dict[str, Any]) -> argparse.ArgumentParser:
     pacing = cfg["pacing"]
     parser = argparse.ArgumentParser(
         description=(
-            f"Synthesize Drawn Logic voiceovers with Phonon 31M (ptts, "
-            f"default voice: {cfg['defaultVoice']}, lang: {cfg['lang']}, {cfg['license']})."
+            f"Synthesize episode voiceovers with Phonon 31M (ptts, "
+            f"default voice: {cfg['defaultVoice']}, lang: {cfg['lang']}, {cfg['license']}) "
+            f"using pure Python broadcast DSP."
         )
     )
     parser.add_argument(
@@ -363,6 +652,18 @@ def build_parser(cfg: Dict[str, Any]) -> argparse.ArgumentParser:
         type=Path,
         default=None,
         help="Path to episode script (.json, .md, or .txt). Defaults to scripts/episodes/airplane-seats.json.",
+    )
+    parser.add_argument(
+        "--channel",
+        choices=sorted(CHANNEL_DEFAULT_SPEEDS.keys()),
+        default=None,
+        help="Channel preset for default speed (drawn-logic=0.925, opsskill-ai=0.945). Auto-detected from paths if omitted.",
+    )
+    parser.add_argument(
+        "--speed",
+        type=float,
+        default=None,
+        help="Varispeed resampling factor via resample_poly (default: 0.925 for drawn-logic, 0.945 for opsskill-ai).",
     )
     parser.add_argument(
         "--voice",
@@ -378,13 +679,19 @@ def build_parser(cfg: Dict[str, Any]) -> argparse.ArgumentParser:
         "--out",
         type=Path,
         default=DEFAULT_OUT_WAV_48K,
-        help="Output 48 kHz stereo PCM16 WAV path (default: public/voiceover.wav).",
+        help="Output 48 kHz stereo PCM16 WAV path (default: public/voiceover.wav; e.g. ./assets/<channel>/<episode>/voiceover_clean.wav).",
     )
     parser.add_argument(
         "--out-16k",
         type=Path,
         default=DEFAULT_OUT_WAV_16K,
         help="Output 16 kHz mono WAV path for Whisper (default: tmp/voiceover-16k.wav).",
+    )
+    parser.add_argument(
+        "--export-raw",
+        type=Path,
+        default=None,
+        help="Optional path to export the stitched pre-DSP raw WAV (48 kHz mono PCM16) for A/B comparison.",
     )
     parser.add_argument(
         "--timings",
@@ -408,19 +715,19 @@ def build_parser(cfg: Dict[str, Any]) -> argparse.ArgumentParser:
         "--act-gap",
         type=float,
         default=float(pacing["actGapSec"]),
-        help=f"Silence gap between acts in seconds (default: {pacing['actGapSec']}).",
+        help=f"Legacy act gap flag preserved for compatibility (default: {pacing['actGapSec']}).",
     )
     parser.add_argument(
         "--hook-gap",
         type=float,
         default=float(pacing["hookGapSec"]),
-        help=f"Silence gap between Act 1 hook chunks in seconds (default: {pacing['hookGapSec']}).",
+        help=f"Legacy hook gap flag preserved for compatibility (default: {pacing['hookGapSec']}).",
     )
     parser.add_argument(
         "--chunk-gap",
         type=float,
         default=float(pacing["chunkGapSec"]),
-        help=f"Silence gap between chunks within Acts 2+ in seconds (default: {pacing['chunkGapSec']}).",
+        help=f"Legacy chunk gap flag preserved for compatibility (default: {pacing['chunkGapSec']}).",
     )
     parser.add_argument(
         "--sync-whisper",
@@ -468,13 +775,17 @@ def main() -> None:
         return
 
     script_path = args.script.resolve() if args.script is not None else None
+    out_wav_48k = args.out
+    channel = infer_channel(args.channel, script_path, out_wav_48k)
+    speed = float(args.speed) if args.speed is not None else CHANNEL_DEFAULT_SPEEDS[channel]
+
     title, script_chunks, meta = load_script_chunks(script_path)
 
     voice = args.voice
     lang = args.lang
     target_sr = int(cfg["sampleRate"])
-    target_lufs = float(cfg["targetLufs"])
-    true_peak_db = float(cfg["truePeakDb"])
+    target_lufs = TARGET_LUFS
+    ceiling_db = LIMITER_CEILING_DBFS
     base_seed = int(args.seed if args.seed is not None else meta.get("seed", cfg["baseSeed"]))
 
     if args.chunks_dir is not None:
@@ -484,37 +795,39 @@ def main() -> None:
     else:
         chunks_dir = DEFAULT_CHUNKS_DIR
 
-    out_wav_48k = args.out
     out_wav_16k = args.out_16k
     out_timings = args.timings
 
     if args.dry_run:
-        acts = sorted({act for act, _ in script_chunks})
-        print(f"[ptts-vo] DRY RUN — no audio files written")
+        acts = sorted({act for act, _, _ in script_chunks})
+        print("[ptts-vo] DRY RUN — no audio files written")
         print(f"  Title      : {title}")
+        print(f"  Channel    : {channel} (speed={speed:.3f})")
         print(f"  Engine     : {cfg['engine']} ({cfg['model']}, {cfg['license']})")
         print(f"  Voice      : {voice} (lang={lang}, seed={base_seed})")
-        print(f"  Mastering  : {target_sr} Hz stereo, I={target_lufs} LUFS, TP={true_peak_db} dBTP")
-        print(f"  Pacing     : hook={args.hook_gap}s, chunk={args.chunk_gap}s, act={args.act_gap}s")
+        print(f"  Mastering  : pure Python DSP | {target_sr} Hz stereo | target={target_lufs} LUFS | limiter={ceiling_db} dBFS")
+        print(f"  Pacing     : blank={BLANK_LINE_PAUSE_SEC}s, divider(---)={DIVIDER_PAUSE_SEC}s, [PAUSE:x.x]=exact")
         print(f"  Chunks dir : {chunks_dir}")
         print(f"  Outputs    : {out_wav_48k} | {out_wav_16k} | {out_timings}")
         print(f"  Acts       : {acts} ({len(script_chunks)} chunks total)")
-        for idx, (act, text) in enumerate(script_chunks, start=1):
-            print(f"    [{idx:02d}/{len(script_chunks)}] Act {act} | {text[:72]}{'...' if len(text) > 72 else ''}")
+        for idx, (act, text, pause_after) in enumerate(script_chunks, start=1):
+            print(
+                f"    [{idx:02d}/{len(script_chunks)}] Act {act} | pause_after={pause_after:.2f}s | "
+                f"{text[:68]}{'...' if len(text) > 68 else ''}"
+            )
         return
 
     uvx = find_uvx()
-    ffmpeg = find_ffmpeg()
     chunks_dir.mkdir(parents=True, exist_ok=True)
 
     print(
         f"[ptts-vo] Synthesizing {len(script_chunks)} chunks for \"{title}\" "
-        f"with Phonon 31M (voice={voice}, lang={lang}, seed={base_seed})..."
+        f"(channel={channel}, speed={speed:.3f}, voice={voice}, lang={lang}, seed={base_seed})..."
     )
     total_synth_sec = 0.0
-    raw_chunks: List[Tuple[int, int, str, np.ndarray, int]] = []
+    raw_chunks: List[Tuple[int, int, str, float, np.ndarray, int]] = []
 
-    for idx, (act, text) in enumerate(script_chunks, start=1):
+    for idx, (act, text, pause_after) in enumerate(script_chunks, start=1):
         wav_path = chunks_dir / f"chunk_{idx:02d}.wav"
         elapsed = synth_chunk(
             uvx, idx, text, wav_path, voice=voice, lang=lang, base_seed=base_seed, force=args.force
@@ -523,80 +836,93 @@ def main() -> None:
         audio, sr = read_wav_mono(wav_path)
         trimmed = trim_chunk_edges(audio, sr, thresh_db=-45.0, pad_ms=25.0)
         trimmed = apply_cosine_fades(trimmed, sr, fade_ms=10.0)
-        print(f"  [{idx:02d}/{len(script_chunks)}] Act {act} | {trimmed.size / sr:5.2f}s (gen {elapsed:4.1f}s) | {text[:56]}...")
-        raw_chunks.append((idx, act, text, trimmed, sr))
+        print(
+            f"  [{idx:02d}/{len(script_chunks)}] Act {act} | {trimmed.size / sr:5.2f}s "
+            f"(gen {elapsed:4.1f}s, pause {pause_after:.2f}s) | {text[:52]}..."
+        )
+        raw_chunks.append((idx, act, text, pause_after, trimmed, sr))
 
-    # Resample each chunk cleanly to target sample rate using scipy.signal.resample_poly
+    # Stitch chunks with varispeed resampling (resample_poly) and dynamic pause pacing
     pieces: List[np.ndarray] = []
-    timings = []
+    timings: List[Dict[str, Any]] = []
 
-    lead_in = np.zeros(int(target_sr * 0.06), dtype=np.float32)
+    lead_in = np.zeros(int(round(target_sr * 0.06)), dtype=np.float64)
     pieces.append(lead_in)
     cursor_samples = lead_in.size
 
-    for i, (idx, act, text, audio, sr) in enumerate(raw_chunks):
-        if sr != target_sr:
-            gcd = int(np.gcd(target_sr, sr))
-            up = target_sr // gcd
-            down = sr // gcd
-            audio_target = signal.resample_poly(audio, up, down).astype(np.float32)
-        else:
-            audio_target = audio
+    for i, (idx, act, text, pause_after, audio, sr) in enumerate(raw_chunks):
+        audio_target = resample_varispeed(audio, sr=sr, target_sr=target_sr, speed=speed)
 
-        start_sec = cursor_samples / target_sr
+        start_sec = cursor_samples / float(target_sr)
         pieces.append(audio_target)
         cursor_samples += audio_target.size
-        end_sec = cursor_samples / target_sr
+        end_sec = cursor_samples / float(target_sr)
 
-        timings.append({
-            "index": idx,
-            "act": act,
-            "startSec": round(start_sec, 3),
-            "endSec": round(end_sec, 3),
-            "durationSec": round(end_sec - start_sec, 3),
-            "text": text,
-        })
+        actual_gap = pause_after if i + 1 < len(raw_chunks) else 0.0
+        timings.append(
+            {
+                "index": idx,
+                "act": act,
+                "startSec": round(start_sec, 3),
+                "endSec": round(end_sec, 3),
+                "durationSec": round(end_sec - start_sec, 3),
+                "pauseAfterSec": round(actual_gap, 3),
+                "text": text,
+            }
+        )
 
-        if i + 1 < len(raw_chunks):
-            next_act = raw_chunks[i + 1][1]
-            if next_act != act:
-                gap_sec = args.act_gap
-            elif act == 1:
-                gap_sec = args.hook_gap
-            else:
-                gap_sec = args.chunk_gap
-            gap = np.zeros(int(target_sr * gap_sec), dtype=np.float32)
+        if i + 1 < len(raw_chunks) and actual_gap > 0.0:
+            gap = np.zeros(int(round(target_sr * actual_gap)), dtype=np.float64)
             pieces.append(gap)
             cursor_samples += gap.size
 
-    tail_pad = np.zeros(int(target_sr * 0.35), dtype=np.float32)
+    tail_pad = np.zeros(int(round(target_sr * 0.35)), dtype=np.float64)
     pieces.append(tail_pad)
-    full = np.concatenate(pieces)
+    full_raw = np.concatenate(pieces)
 
-    print(f"[ptts-vo] Mastering {full.size / target_sr:.2f}s stitched audio (EQ + two-pass loudnorm I={target_lufs} LUFS)...")
-    eq_audio = apply_studio_eq(full, target_sr)
-    pre_master = ROOT / "tmp" / "ptts_premaster_48k.wav"
-    write_wav_pcm16(pre_master, eq_audio, target_sr, stereo=False)
+    if args.export_raw is not None:
+        write_wav_pcm16(args.export_raw, full_raw, target_sr, stereo=False)
 
-    two_pass_loudnorm(
-        ffmpeg, pre_master, out_wav_48k, out_wav_16k, target_sr=target_sr, target_lufs=target_lufs, true_peak_db=true_peak_db
+    raw_metrics = compute_audio_metrics(full_raw, target_sr)
+    print(
+        f"[ptts-vo] Mastering {full_raw.size / target_sr:.2f}s stitched audio "
+        f"(pure Python DSP: HP75 + 4-band EQ + RMS comp + {target_lufs} LUFS + {ceiling_db} dBFS limiter)..."
     )
+    mastered, dsp_info = apply_studio_dsp_chain(
+        full_raw, sr=target_sr, target_lufs=target_lufs, ceiling_db=ceiling_db
+    )
+    master_metrics = compute_audio_metrics(mastered, target_sr)
 
-    # Pure Python PCM verification (no volumedetect!)
-    master_16k, sr_16 = read_wav_mono(out_wav_16k)
-    rms_db = 20.0 * np.log10(float(np.sqrt(np.mean(master_16k ** 2) + 1e-12)))
-    peak_db = 20.0 * np.log10(float(np.max(np.abs(master_16k)) + 1e-12))
+    # Export 48 kHz stereo PCM16 (main output)
+    write_wav_pcm16(out_wav_48k, mastered, target_sr, stereo=True)
+
+    # Export 16 kHz mono PCM16 for Whisper purely via scipy.signal.resample_poly
+    gcd = int(math.gcd(16_000, target_sr))
+    master_16k = signal.resample_poly(mastered, 16_000 // gcd, target_sr // gcd).astype(np.float64)
+    master_16k = soft_peak_limiter(master_16k, ceiling_db=ceiling_db)
+    write_wav_pcm16(out_wav_16k, master_16k, 16_000, stereo=False)
 
     act1_timings = [t["endSec"] for t in timings if t["act"] == 1]
     act1_end = max(act1_timings) if act1_timings else 0.0
-    dur_sec = master_16k.size / sr_16
+    dur_sec = master_metrics["durationSec"]
 
     out_timings.parent.mkdir(parents=True, exist_ok=True)
     out_timings.write_text(json.dumps(timings, indent=2) + "\n", encoding="utf-8")
 
     print(f"[ptts-vo] DONE in {total_synth_sec:.1f}s synth time.")
-    print(f"[ptts-vo] Act 1 ends at: {act1_end:.2f}s | Total duration: {dur_sec:.2f}s ({int(np.ceil((dur_sec + 1.5) * 30))} frames @ 30 FPS)")
-    print(f"[ptts-vo] Master levels: RMS={rms_db:.2f} dBFS | Peak={peak_db:.2f} dBFS")
+    print(
+        f"[ptts-vo] BEFORE (raw stitched): RMS={raw_metrics['rmsDb']:.2f} dBFS | "
+        f"Peak={raw_metrics['peakDb']:.2f} dBFS | LUFS={raw_metrics['lufs']:.2f} | Clipped={raw_metrics['clippedSamples']}"
+    )
+    print(
+        f"[ptts-vo] AFTER  (studio DSP)  : RMS={master_metrics['rmsDb']:.2f} dBFS | "
+        f"Peak={master_metrics['peakDb']:.2f} dBFS | LUFS={master_metrics['lufs']:.2f} | "
+        f"Makeup={dsp_info['gain_db']:+.2f} dB | Clipped={master_metrics['clippedSamples']}"
+    )
+    print(
+        f"[ptts-vo] Act 1 ends at: {act1_end:.2f}s | Total duration: {dur_sec:.2f}s "
+        f"({int(np.ceil((dur_sec + 1.5) * 30))} frames @ 30 FPS)"
+    )
     print(f"[ptts-vo] Outputs -> {out_wav_48k}, {out_wav_16k}, {out_timings}")
 
     if args.sync_whisper:
@@ -604,9 +930,12 @@ def main() -> None:
             "node",
             str(ROOT / "scripts" / "prep-audio.mjs"),
             "--transcribe-only",
-            "--model", "base.en",
-            "--output-audio", str(out_wav_48k),
-            "--output-16k", str(out_wav_16k),
+            "--model",
+            "base.en",
+            "--output-audio",
+            str(out_wav_48k),
+            "--output-16k",
+            str(out_wav_16k),
         ]
         if args.output_transcript is not None:
             prep_cmd.extend(["--output-transcript", str(args.output_transcript)])

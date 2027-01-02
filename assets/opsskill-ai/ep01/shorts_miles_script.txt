@@ -1,0 +1,7 @@
+﻿Giveaway number two: flat sentence rhythm. This is the one almost nobody notices until they see it visualized. Look at the word count of each sentence in the default AI paragraph. 19 words, 18 words, 19 words, 17 words, 18 words. Every sentence has the exact same smooth, medium-length beat. Real humans don't write like this way. We drop a four-word punch. Then we explain a messy detail in 20 words. Then we stop short.
+
+And here is why the popular workaround fails. If you just tell ChatGPT, Claude, or Gemini to make it sound more human, it swaps corporate jargon for fake exclamation marks and a cheesy "let's dive in." Different costume, same robot.
+
+Never prompt from thin air. Give the model the three specific facts only you know: one concrete number, one friction point or honest observation, and one exact next step. That takes 15 seconds, and it strips out 70 percent of the generic fluff. Step two: apply the voice and rhythm lock.
+
+Watch what happens to our Friday office update when we run those two steps. Before: "This week marked a significant milestone by streamlining core processes and fostering cross-functional collaboration." After: "We cleared the urgent timetable bug on Thursday. Two items are still open: Priya is fixing the mobile table layout tomorrow, and we are waiting on the final sign-off before Tuesday at 2 PM. Nothing else blocks the May 1 launch." Shorter. Sharper. Zero fluff.

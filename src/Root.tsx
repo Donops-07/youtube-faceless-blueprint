@@ -13,6 +13,17 @@ import {
   validateDrawnLogicSubscribeOutroProps,
 } from './channels/drawn-logic/components/DrawnLogicSubscribeOutro';
 import {Episode01} from './channels/opsskill-ai/episodes/ep01/Episode01';
+import {Short01RhythmGraph} from './channels/opsskill-ai/episodes/ep01/shorts/Short01RhythmGraph';
+import {Short02AntiSlopFix} from './channels/opsskill-ai/episodes/ep01/shorts/Short02AntiSlopFix';
+import {
+  SHORT01_ID,
+  SHORT01_TIMELINE,
+  SHORT02_ID,
+  SHORT02_TIMELINE,
+  SHORTS_FPS,
+  SHORTS_HEIGHT,
+  SHORTS_WIDTH,
+} from './channels/opsskill-ai/episodes/ep01/shorts/shortsTimeline';
 import {
   EP01_DURATION_IN_FRAMES,
   EP01_FPS,
@@ -193,6 +204,26 @@ export const RemotionRoot: React.FC = () => {
           width={EP01_WIDTH}
           height={EP01_HEIGHT}
         />
+        <Folder name="Shorts">
+          <Composition
+            id={SHORT01_ID}
+            component={Short01RhythmGraph}
+            durationInFrames={SHORT01_TIMELINE.totalDurationInFrames}
+            fps={SHORTS_FPS}
+            width={SHORTS_WIDTH}
+            height={SHORTS_HEIGHT}
+            defaultProps={{hasMusic: false}}
+          />
+          <Composition
+            id={SHORT02_ID}
+            component={Short02AntiSlopFix}
+            durationInFrames={SHORT02_TIMELINE.totalDurationInFrames}
+            fps={SHORTS_FPS}
+            width={SHORTS_WIDTH}
+            height={SHORTS_HEIGHT}
+            defaultProps={{hasMusic: false}}
+          />
+        </Folder>
       </Folder>
     </>
   );

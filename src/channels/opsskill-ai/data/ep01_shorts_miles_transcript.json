@@ -1,0 +1,3655 @@
+{
+  "title": "Why Two Identical Airplane Seats Cost $140 and $680",
+  "fps": 30,
+  "durationSec": 89.51,
+  "durationInFrames": 2731,
+  "isFallbackTiming": false,
+  "hasAudio": true,
+  "audioFile": "opsskill-ai/ep01/voiceover_shorts_miles.wav",
+  "whisperModel": "base.en",
+  "segments": [
+    {
+      "id": 1,
+      "act": 1,
+      "start": 0.17,
+      "end": 2.86,
+      "startFrame": 5,
+      "endFrame": 86,
+      "text": "Giveaway number two, flat sentence rhythm.",
+      "words": [
+        {
+          "word": "Giveaway",
+          "start": 0.17,
+          "end": 0.56,
+          "startFrame": 5,
+          "endFrame": 17
+        },
+        {
+          "word": "number",
+          "start": 0.56,
+          "end": 0.98,
+          "startFrame": 17,
+          "endFrame": 29
+        },
+        {
+          "word": "two,",
+          "start": 0.98,
+          "end": 1.55,
+          "startFrame": 29,
+          "endFrame": 47
+        },
+        {
+          "word": "flat",
+          "start": 1.55,
+          "end": 1.68,
+          "startFrame": 47,
+          "endFrame": 50
+        },
+        {
+          "word": "sentence",
+          "start": 1.68,
+          "end": 2.3,
+          "startFrame": 50,
+          "endFrame": 69
+        },
+        {
+          "word": "rhythm.",
+          "start": 2.3,
+          "end": 2.86,
+          "startFrame": 69,
+          "endFrame": 86
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "act": 1,
+      "start": 2.86,
+      "end": 6.82,
+      "startFrame": 86,
+      "endFrame": 205,
+      "text": "This is the one almost nobody notices until they see it visualized.",
+      "words": [
+        {
+          "word": "This",
+          "start": 2.86,
+          "end": 3.1,
+          "startFrame": 86,
+          "endFrame": 93
+        },
+        {
+          "word": "is",
+          "start": 3.1,
+          "end": 3.2,
+          "startFrame": 93,
+          "endFrame": 96
+        },
+        {
+          "word": "the",
+          "start": 3.2,
+          "end": 3.37,
+          "startFrame": 96,
+          "endFrame": 101
+        },
+        {
+          "word": "one",
+          "start": 3.37,
+          "end": 3.54,
+          "startFrame": 101,
+          "endFrame": 106
+        },
+        {
+          "word": "almost",
+          "start": 3.54,
+          "end": 3.89,
+          "startFrame": 106,
+          "endFrame": 117
+        },
+        {
+          "word": "nobody",
+          "start": 3.89,
+          "end": 4.24,
+          "startFrame": 117,
+          "endFrame": 127
+        },
+        {
+          "word": "notices",
+          "start": 4.24,
+          "end": 4.68,
+          "startFrame": 127,
+          "endFrame": 140
+        },
+        {
+          "word": "until",
+          "start": 4.68,
+          "end": 4.96,
+          "startFrame": 140,
+          "endFrame": 149
+        },
+        {
+          "word": "they",
+          "start": 4.96,
+          "end": 5.17,
+          "startFrame": 149,
+          "endFrame": 155
+        },
+        {
+          "word": "see",
+          "start": 5.17,
+          "end": 5.32,
+          "startFrame": 155,
+          "endFrame": 160
+        },
+        {
+          "word": "it",
+          "start": 5.32,
+          "end": 5.43,
+          "startFrame": 160,
+          "endFrame": 163
+        },
+        {
+          "word": "visualized.",
+          "start": 5.43,
+          "end": 6.82,
+          "startFrame": 163,
+          "endFrame": 205
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "start": 6.82,
+      "end": 10.42,
+      "startFrame": 205,
+      "endFrame": 313,
+      "text": "Look at the word count of each sentence in the default AI paragraph.",
+      "words": [
+        {
+          "word": "Look",
+          "start": 6.82,
+          "end": 7.03,
+          "startFrame": 205,
+          "endFrame": 211
+        },
+        {
+          "word": "at",
+          "start": 7.03,
+          "end": 7.13,
+          "startFrame": 211,
+          "endFrame": 214
+        },
+        {
+          "word": "the",
+          "start": 7.13,
+          "end": 7.28,
+          "startFrame": 214,
+          "endFrame": 218
+        },
+        {
+          "word": "word",
+          "start": 7.28,
+          "end": 7.49,
+          "startFrame": 218,
+          "endFrame": 225
+        },
+        {
+          "word": "count",
+          "start": 7.49,
+          "end": 7.75,
+          "startFrame": 225,
+          "endFrame": 233
+        },
+        {
+          "word": "of",
+          "start": 7.75,
+          "end": 7.85,
+          "startFrame": 233,
+          "endFrame": 236
+        },
+        {
+          "word": "each",
+          "start": 7.85,
+          "end": 8.05,
+          "startFrame": 236,
+          "endFrame": 242
+        },
+        {
+          "word": "sentence",
+          "start": 8.05,
+          "end": 8.53,
+          "startFrame": 242,
+          "endFrame": 256
+        },
+        {
+          "word": "in",
+          "start": 8.53,
+          "end": 8.64,
+          "startFrame": 256,
+          "endFrame": 259
+        },
+        {
+          "word": "the",
+          "start": 8.64,
+          "end": 8.83,
+          "startFrame": 259,
+          "endFrame": 265
+        },
+        {
+          "word": "default",
+          "start": 8.83,
+          "end": 9.24,
+          "startFrame": 265,
+          "endFrame": 277
+        },
+        {
+          "word": "AI",
+          "start": 9.24,
+          "end": 9.45,
+          "startFrame": 277,
+          "endFrame": 284
+        },
+        {
+          "word": "paragraph.",
+          "start": 9.45,
+          "end": 10.42,
+          "startFrame": 284,
+          "endFrame": 313
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "act": 1,
+      "start": 10.42,
+      "end": 16.86,
+      "startFrame": 313,
+      "endFrame": 506,
+      "text": "19 words, 18 words, 19 words, 17 words, 18 words.",
+      "words": [
+        {
+          "word": "19",
+          "start": 10.42,
+          "end": 10.95,
+          "startFrame": 313,
+          "endFrame": 329
+        },
+        {
+          "word": "words,",
+          "start": 10.95,
+          "end": 11.69,
+          "startFrame": 329,
+          "endFrame": 351
+        },
+        {
+          "word": "18",
+          "start": 11.69,
+          "end": 12.15,
+          "startFrame": 351,
+          "endFrame": 365
+        },
+        {
+          "word": "words,",
+          "start": 12.15,
+          "end": 12.91,
+          "startFrame": 365,
+          "endFrame": 387
+        },
+        {
+          "word": "19",
+          "start": 12.91,
+          "end": 13.39,
+          "startFrame": 387,
+          "endFrame": 402
+        },
+        {
+          "word": "words,",
+          "start": 13.39,
+          "end": 14.16,
+          "startFrame": 402,
+          "endFrame": 425
+        },
+        {
+          "word": "17",
+          "start": 14.16,
+          "end": 14.63,
+          "startFrame": 425,
+          "endFrame": 439
+        },
+        {
+          "word": "words,",
+          "start": 14.63,
+          "end": 15.39,
+          "startFrame": 439,
+          "endFrame": 462
+        },
+        {
+          "word": "18",
+          "start": 15.39,
+          "end": 15.96,
+          "startFrame": 462,
+          "endFrame": 479
+        },
+        {
+          "word": "words.",
+          "start": 15.96,
+          "end": 16.86,
+          "startFrame": 479,
+          "endFrame": 506
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "act": 1,
+      "start": 16.86,
+      "end": 20.74,
+      "startFrame": 506,
+      "endFrame": 622,
+      "text": "Every sentence has the exact same smooth, medium-length beat.",
+      "words": [
+        {
+          "word": "Every",
+          "start": 16.86,
+          "end": 17.2,
+          "startFrame": 506,
+          "endFrame": 516
+        },
+        {
+          "word": "sentence",
+          "start": 17.2,
+          "end": 17.75,
+          "startFrame": 516,
+          "endFrame": 533
+        },
+        {
+          "word": "has",
+          "start": 17.75,
+          "end": 17.95,
+          "startFrame": 533,
+          "endFrame": 539
+        },
+        {
+          "word": "the",
+          "start": 17.95,
+          "end": 18.15,
+          "startFrame": 539,
+          "endFrame": 545
+        },
+        {
+          "word": "exact",
+          "start": 18.15,
+          "end": 18.49,
+          "startFrame": 545,
+          "endFrame": 555
+        },
+        {
+          "word": "same",
+          "start": 18.49,
+          "end": 18.76,
+          "startFrame": 555,
+          "endFrame": 563
+        },
+        {
+          "word": "smooth,",
+          "start": 18.76,
+          "end": 19.46,
+          "startFrame": 563,
+          "endFrame": 584
+        },
+        {
+          "word": "medium-length",
+          "start": 19.46,
+          "end": 20.19,
+          "startFrame": 584,
+          "endFrame": 606
+        },
+        {
+          "word": "beat.",
+          "start": 20.19,
+          "end": 20.74,
+          "startFrame": 606,
+          "endFrame": 622
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "act": 1,
+      "start": 20.74,
+      "end": 22.78,
+      "startFrame": 622,
+      "endFrame": 683,
+      "text": "Real humans don't write like this way.",
+      "words": [
+        {
+          "word": "Real",
+          "start": 20.74,
+          "end": 20.98,
+          "startFrame": 622,
+          "endFrame": 629
+        },
+        {
+          "word": "humans",
+          "start": 20.98,
+          "end": 21.33,
+          "startFrame": 629,
+          "endFrame": 640
+        },
+        {
+          "word": "don't",
+          "start": 21.33,
+          "end": 21.62,
+          "startFrame": 640,
+          "endFrame": 649
+        },
+        {
+          "word": "write",
+          "start": 21.62,
+          "end": 21.9,
+          "startFrame": 649,
+          "endFrame": 657
+        },
+        {
+          "word": "like",
+          "start": 21.9,
+          "end": 22.15,
+          "startFrame": 657,
+          "endFrame": 665
+        },
+        {
+          "word": "this",
+          "start": 22.15,
+          "end": 22.39,
+          "startFrame": 665,
+          "endFrame": 672
+        },
+        {
+          "word": "way.",
+          "start": 22.39,
+          "end": 22.78,
+          "startFrame": 672,
+          "endFrame": 683
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "act": 1,
+      "start": 22.78,
+      "end": 24.9,
+      "startFrame": 683,
+      "endFrame": 747,
+      "text": "We drop a four-word punch.",
+      "words": [
+        {
+          "word": "We",
+          "start": 22.78,
+          "end": 22.95,
+          "startFrame": 683,
+          "endFrame": 689
+        },
+        {
+          "word": "drop",
+          "start": 22.95,
+          "end": 23.3,
+          "startFrame": 689,
+          "endFrame": 699
+        },
+        {
+          "word": "a",
+          "start": 23.3,
+          "end": 23.48,
+          "startFrame": 699,
+          "endFrame": 704
+        },
+        {
+          "word": "four-word",
+          "start": 23.48,
+          "end": 24.16,
+          "startFrame": 704,
+          "endFrame": 725
+        },
+        {
+          "word": "punch.",
+          "start": 24.16,
+          "end": 24.9,
+          "startFrame": 725,
+          "endFrame": 747
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "act": 1,
+      "start": 24.9,
+      "end": 27.98,
+      "startFrame": 747,
+      "endFrame": 839,
+      "text": "Then we explain a messy detail in 20 words.",
+      "words": [
+        {
+          "word": "Then",
+          "start": 24.9,
+          "end": 25.2,
+          "startFrame": 747,
+          "endFrame": 756
+        },
+        {
+          "word": "we",
+          "start": 25.2,
+          "end": 25.35,
+          "startFrame": 756,
+          "endFrame": 761
+        },
+        {
+          "word": "explain",
+          "start": 25.35,
+          "end": 25.87,
+          "startFrame": 761,
+          "endFrame": 776
+        },
+        {
+          "word": "a",
+          "start": 25.87,
+          "end": 25.94,
+          "startFrame": 776,
+          "endFrame": 778
+        },
+        {
+          "word": "messy",
+          "start": 25.94,
+          "end": 26.31,
+          "startFrame": 778,
+          "endFrame": 789
+        },
+        {
+          "word": "detail",
+          "start": 26.31,
+          "end": 26.76,
+          "startFrame": 789,
+          "endFrame": 803
+        },
+        {
+          "word": "in",
+          "start": 26.76,
+          "end": 26.94,
+          "startFrame": 803,
+          "endFrame": 808
+        },
+        {
+          "word": "20",
+          "start": 26.94,
+          "end": 27.36,
+          "startFrame": 808,
+          "endFrame": 821
+        },
+        {
+          "word": "words.",
+          "start": 27.36,
+          "end": 27.98,
+          "startFrame": 821,
+          "endFrame": 839
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "act": 1,
+      "start": 28.07,
+      "end": 31.98,
+      "startFrame": 842,
+      "endFrame": 959,
+      "text": "Then we stop short, and here is why the popular workaround fails.",
+      "words": [
+        {
+          "word": "Then",
+          "start": 28.07,
+          "end": 28.26,
+          "startFrame": 842,
+          "endFrame": 848
+        },
+        {
+          "word": "we",
+          "start": 28.26,
+          "end": 28.4,
+          "startFrame": 848,
+          "endFrame": 852
+        },
+        {
+          "word": "stop",
+          "start": 28.4,
+          "end": 28.68,
+          "startFrame": 852,
+          "endFrame": 860
+        },
+        {
+          "word": "short,",
+          "start": 28.68,
+          "end": 29.2,
+          "startFrame": 860,
+          "endFrame": 876
+        },
+        {
+          "word": "and",
+          "start": 29.2,
+          "end": 29.38,
+          "startFrame": 876,
+          "endFrame": 881
+        },
+        {
+          "word": "here",
+          "start": 29.38,
+          "end": 29.66,
+          "startFrame": 881,
+          "endFrame": 890
+        },
+        {
+          "word": "is",
+          "start": 29.66,
+          "end": 29.86,
+          "startFrame": 890,
+          "endFrame": 896
+        },
+        {
+          "word": "why",
+          "start": 29.86,
+          "end": 30.06,
+          "startFrame": 896,
+          "endFrame": 902
+        },
+        {
+          "word": "the",
+          "start": 30.06,
+          "end": 30.22,
+          "startFrame": 902,
+          "endFrame": 907
+        },
+        {
+          "word": "popular",
+          "start": 30.22,
+          "end": 30.71,
+          "startFrame": 907,
+          "endFrame": 921
+        },
+        {
+          "word": "workaround",
+          "start": 30.71,
+          "end": 31.76,
+          "startFrame": 921,
+          "endFrame": 953
+        },
+        {
+          "word": "fails.",
+          "start": 31.76,
+          "end": 31.98,
+          "startFrame": 953,
+          "endFrame": 959
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "act": 1,
+      "start": 31.98,
+      "end": 36.67,
+      "startFrame": 959,
+      "endFrame": 1100,
+      "text": "If you just tell chat GPT, Claude, or Gemini to make it sound more human, it",
+      "words": [
+        {
+          "word": "If",
+          "start": 31.98,
+          "end": 32.14,
+          "startFrame": 959,
+          "endFrame": 964
+        },
+        {
+          "word": "you",
+          "start": 32.14,
+          "end": 32.38,
+          "startFrame": 964,
+          "endFrame": 971
+        },
+        {
+          "word": "just",
+          "start": 32.38,
+          "end": 32.7,
+          "startFrame": 971,
+          "endFrame": 981
+        },
+        {
+          "word": "tell",
+          "start": 32.7,
+          "end": 33.02,
+          "startFrame": 981,
+          "endFrame": 991
+        },
+        {
+          "word": "chat",
+          "start": 33.02,
+          "end": 33.35,
+          "startFrame": 991,
+          "endFrame": 1001
+        },
+        {
+          "word": "GPT,",
+          "start": 33.35,
+          "end": 33.89,
+          "startFrame": 1001,
+          "endFrame": 1017
+        },
+        {
+          "word": "Claude,",
+          "start": 33.89,
+          "end": 34.49,
+          "startFrame": 1017,
+          "endFrame": 1035
+        },
+        {
+          "word": "or",
+          "start": 34.49,
+          "end": 34.59,
+          "startFrame": 1035,
+          "endFrame": 1038
+        },
+        {
+          "word": "Gemini",
+          "start": 34.59,
+          "end": 35.1,
+          "startFrame": 1038,
+          "endFrame": 1053
+        },
+        {
+          "word": "to",
+          "start": 35.1,
+          "end": 35.19,
+          "startFrame": 1053,
+          "endFrame": 1056
+        },
+        {
+          "word": "make",
+          "start": 35.19,
+          "end": 35.37,
+          "startFrame": 1056,
+          "endFrame": 1061
+        },
+        {
+          "word": "it",
+          "start": 35.37,
+          "end": 35.49,
+          "startFrame": 1061,
+          "endFrame": 1065
+        },
+        {
+          "word": "sound",
+          "start": 35.49,
+          "end": 35.7,
+          "startFrame": 1065,
+          "endFrame": 1071
+        },
+        {
+          "word": "more",
+          "start": 35.7,
+          "end": 35.99,
+          "startFrame": 1071,
+          "endFrame": 1080
+        },
+        {
+          "word": "human,",
+          "start": 35.99,
+          "end": 36.54,
+          "startFrame": 1080,
+          "endFrame": 1096
+        },
+        {
+          "word": "it",
+          "start": 36.54,
+          "end": 36.67,
+          "startFrame": 1096,
+          "endFrame": 1100
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "act": 1,
+      "start": 36.67,
+      "end": 41.54,
+      "startFrame": 1100,
+      "endFrame": 1246,
+      "text": "swaps corporate jargon for fake exclamation marks, and a cheesy let's dive in.",
+      "words": [
+        {
+          "word": "swaps",
+          "start": 36.67,
+          "end": 37,
+          "startFrame": 1100,
+          "endFrame": 1110
+        },
+        {
+          "word": "corporate",
+          "start": 37,
+          "end": 37.59,
+          "startFrame": 1110,
+          "endFrame": 1128
+        },
+        {
+          "word": "jargon",
+          "start": 37.59,
+          "end": 37.99,
+          "startFrame": 1128,
+          "endFrame": 1140
+        },
+        {
+          "word": "for",
+          "start": 37.99,
+          "end": 38.18,
+          "startFrame": 1140,
+          "endFrame": 1145
+        },
+        {
+          "word": "fake",
+          "start": 38.18,
+          "end": 38.45,
+          "startFrame": 1145,
+          "endFrame": 1154
+        },
+        {
+          "word": "exclamation",
+          "start": 38.45,
+          "end": 39.16,
+          "startFrame": 1154,
+          "endFrame": 1175
+        },
+        {
+          "word": "marks,",
+          "start": 39.16,
+          "end": 39.62,
+          "startFrame": 1175,
+          "endFrame": 1189
+        },
+        {
+          "word": "and",
+          "start": 39.62,
+          "end": 39.74,
+          "startFrame": 1189,
+          "endFrame": 1192
+        },
+        {
+          "word": "a",
+          "start": 39.74,
+          "end": 39.82,
+          "startFrame": 1192,
+          "endFrame": 1195
+        },
+        {
+          "word": "cheesy",
+          "start": 39.82,
+          "end": 40.35,
+          "startFrame": 1195,
+          "endFrame": 1211
+        },
+        {
+          "word": "let's",
+          "start": 40.35,
+          "end": 40.75,
+          "startFrame": 1211,
+          "endFrame": 1223
+        },
+        {
+          "word": "dive",
+          "start": 40.75,
+          "end": 41.26,
+          "startFrame": 1223,
+          "endFrame": 1238
+        },
+        {
+          "word": "in.",
+          "start": 41.26,
+          "end": 41.54,
+          "startFrame": 1238,
+          "endFrame": 1246
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "act": 2,
+      "start": 41.54,
+      "end": 45.34,
+      "startFrame": 1246,
+      "endFrame": 1360,
+      "text": "Different costume, same robot, never prompt from thin air.",
+      "words": [
+        {
+          "word": "Different",
+          "start": 41.54,
+          "end": 42.17,
+          "startFrame": 1246,
+          "endFrame": 1265
+        },
+        {
+          "word": "costume,",
+          "start": 42.17,
+          "end": 42.84,
+          "startFrame": 1265,
+          "endFrame": 1285
+        },
+        {
+          "word": "same",
+          "start": 42.84,
+          "end": 43.08,
+          "startFrame": 1285,
+          "endFrame": 1292
+        },
+        {
+          "word": "robot,",
+          "start": 43.08,
+          "end": 43.63,
+          "startFrame": 1292,
+          "endFrame": 1309
+        },
+        {
+          "word": "never",
+          "start": 43.63,
+          "end": 43.93,
+          "startFrame": 1309,
+          "endFrame": 1318
+        },
+        {
+          "word": "prompt",
+          "start": 43.93,
+          "end": 44.36,
+          "startFrame": 1318,
+          "endFrame": 1331
+        },
+        {
+          "word": "from",
+          "start": 44.36,
+          "end": 44.63,
+          "startFrame": 1331,
+          "endFrame": 1339
+        },
+        {
+          "word": "thin",
+          "start": 44.63,
+          "end": 44.91,
+          "startFrame": 1339,
+          "endFrame": 1347
+        },
+        {
+          "word": "air.",
+          "start": 44.91,
+          "end": 45.34,
+          "startFrame": 1347,
+          "endFrame": 1360
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "act": 2,
+      "start": 45.34,
+      "end": 48.22,
+      "startFrame": 1360,
+      "endFrame": 1447,
+      "text": "Give the model the three specific facts only you know.",
+      "words": [
+        {
+          "word": "Give",
+          "start": 45.34,
+          "end": 45.58,
+          "startFrame": 1360,
+          "endFrame": 1367
+        },
+        {
+          "word": "the",
+          "start": 45.58,
+          "end": 45.76,
+          "startFrame": 1367,
+          "endFrame": 1373
+        },
+        {
+          "word": "model",
+          "start": 45.76,
+          "end": 46.18,
+          "startFrame": 1373,
+          "endFrame": 1385
+        },
+        {
+          "word": "the",
+          "start": 46.18,
+          "end": 46.24,
+          "startFrame": 1385,
+          "endFrame": 1387
+        },
+        {
+          "word": "three",
+          "start": 46.24,
+          "end": 46.53,
+          "startFrame": 1387,
+          "endFrame": 1396
+        },
+        {
+          "word": "specific",
+          "start": 46.53,
+          "end": 47.02,
+          "startFrame": 1396,
+          "endFrame": 1411
+        },
+        {
+          "word": "facts",
+          "start": 47.02,
+          "end": 47.32,
+          "startFrame": 1411,
+          "endFrame": 1420
+        },
+        {
+          "word": "only",
+          "start": 47.32,
+          "end": 47.56,
+          "startFrame": 1420,
+          "endFrame": 1427
+        },
+        {
+          "word": "you",
+          "start": 47.56,
+          "end": 47.74,
+          "startFrame": 1427,
+          "endFrame": 1432
+        },
+        {
+          "word": "know.",
+          "start": 47.74,
+          "end": 48.22,
+          "startFrame": 1432,
+          "endFrame": 1447
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "act": 2,
+      "start": 48.22,
+      "end": 54.1,
+      "startFrame": 1447,
+      "endFrame": 1623,
+      "text": "One concrete number, one friction point or honest observation, and one exact next step.",
+      "words": [
+        {
+          "word": "One",
+          "start": 48.22,
+          "end": 48.43,
+          "startFrame": 1447,
+          "endFrame": 1453
+        },
+        {
+          "word": "concrete",
+          "start": 48.43,
+          "end": 49,
+          "startFrame": 1453,
+          "endFrame": 1470
+        },
+        {
+          "word": "number,",
+          "start": 49,
+          "end": 49.66,
+          "startFrame": 1470,
+          "endFrame": 1490
+        },
+        {
+          "word": "one",
+          "start": 49.66,
+          "end": 49.76,
+          "startFrame": 1490,
+          "endFrame": 1493
+        },
+        {
+          "word": "friction",
+          "start": 49.76,
+          "end": 50.33,
+          "startFrame": 1493,
+          "endFrame": 1510
+        },
+        {
+          "word": "point",
+          "start": 50.33,
+          "end": 50.75,
+          "startFrame": 1510,
+          "endFrame": 1523
+        },
+        {
+          "word": "or",
+          "start": 50.75,
+          "end": 50.81,
+          "startFrame": 1523,
+          "endFrame": 1524
+        },
+        {
+          "word": "honest",
+          "start": 50.81,
+          "end": 51.22,
+          "startFrame": 1524,
+          "endFrame": 1537
+        },
+        {
+          "word": "observation,",
+          "start": 51.22,
+          "end": 52.12,
+          "startFrame": 1537,
+          "endFrame": 1564
+        },
+        {
+          "word": "and",
+          "start": 52.12,
+          "end": 52.22,
+          "startFrame": 1564,
+          "endFrame": 1567
+        },
+        {
+          "word": "one",
+          "start": 52.22,
+          "end": 52.5,
+          "startFrame": 1567,
+          "endFrame": 1575
+        },
+        {
+          "word": "exact",
+          "start": 52.5,
+          "end": 53.03,
+          "startFrame": 1575,
+          "endFrame": 1591
+        },
+        {
+          "word": "next",
+          "start": 53.03,
+          "end": 53.78,
+          "startFrame": 1591,
+          "endFrame": 1613
+        },
+        {
+          "word": "step.",
+          "start": 53.78,
+          "end": 54.1,
+          "startFrame": 1613,
+          "endFrame": 1623
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "act": 2,
+      "start": 54.15,
+      "end": 58.74,
+      "startFrame": 1625,
+      "endFrame": 1762,
+      "text": "That takes 15 seconds, and it strips out 70% of the generic fluff.",
+      "words": [
+        {
+          "word": "That",
+          "start": 54.15,
+          "end": 54.42,
+          "startFrame": 1625,
+          "endFrame": 1633
+        },
+        {
+          "word": "takes",
+          "start": 54.42,
+          "end": 54.75,
+          "startFrame": 1633,
+          "endFrame": 1643
+        },
+        {
+          "word": "15",
+          "start": 54.75,
+          "end": 55.15,
+          "startFrame": 1643,
+          "endFrame": 1655
+        },
+        {
+          "word": "seconds,",
+          "start": 55.15,
+          "end": 55.9,
+          "startFrame": 1655,
+          "endFrame": 1677
+        },
+        {
+          "word": "and",
+          "start": 55.9,
+          "end": 55.99,
+          "startFrame": 1677,
+          "endFrame": 1680
+        },
+        {
+          "word": "it",
+          "start": 55.99,
+          "end": 56.13,
+          "startFrame": 1680,
+          "endFrame": 1684
+        },
+        {
+          "word": "strips",
+          "start": 56.13,
+          "end": 56.55,
+          "startFrame": 1684,
+          "endFrame": 1697
+        },
+        {
+          "word": "out",
+          "start": 56.55,
+          "end": 56.76,
+          "startFrame": 1697,
+          "endFrame": 1703
+        },
+        {
+          "word": "70%",
+          "start": 56.76,
+          "end": 57.26,
+          "startFrame": 1703,
+          "endFrame": 1718
+        },
+        {
+          "word": "of",
+          "start": 57.26,
+          "end": 57.39,
+          "startFrame": 1718,
+          "endFrame": 1722
+        },
+        {
+          "word": "the",
+          "start": 57.39,
+          "end": 57.6,
+          "startFrame": 1722,
+          "endFrame": 1728
+        },
+        {
+          "word": "generic",
+          "start": 57.6,
+          "end": 58.14,
+          "startFrame": 1728,
+          "endFrame": 1744
+        },
+        {
+          "word": "fluff.",
+          "start": 58.14,
+          "end": 58.74,
+          "startFrame": 1744,
+          "endFrame": 1762
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "act": 2,
+      "start": 58.74,
+      "end": 61.3,
+      "startFrame": 1762,
+      "endFrame": 1839,
+      "text": "Step two, apply the voice and rhythm lock.",
+      "words": [
+        {
+          "word": "Step",
+          "start": 58.74,
+          "end": 59,
+          "startFrame": 1762,
+          "endFrame": 1770
+        },
+        {
+          "word": "two,",
+          "start": 59,
+          "end": 59.33,
+          "startFrame": 1770,
+          "endFrame": 1780
+        },
+        {
+          "word": "apply",
+          "start": 59.33,
+          "end": 59.81,
+          "startFrame": 1780,
+          "endFrame": 1794
+        },
+        {
+          "word": "the",
+          "start": 59.81,
+          "end": 59.99,
+          "startFrame": 1794,
+          "endFrame": 1800
+        },
+        {
+          "word": "voice",
+          "start": 59.99,
+          "end": 60.19,
+          "startFrame": 1800,
+          "endFrame": 1806
+        },
+        {
+          "word": "and",
+          "start": 60.19,
+          "end": 60.39,
+          "startFrame": 1806,
+          "endFrame": 1812
+        },
+        {
+          "word": "rhythm",
+          "start": 60.39,
+          "end": 60.79,
+          "startFrame": 1812,
+          "endFrame": 1824
+        },
+        {
+          "word": "lock.",
+          "start": 60.79,
+          "end": 61.3,
+          "startFrame": 1824,
+          "endFrame": 1839
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "act": 2,
+      "start": 61.3,
+      "end": 65.62,
+      "startFrame": 1839,
+      "endFrame": 1969,
+      "text": "Watch what happens to our Friday office update when we run those two steps.",
+      "words": [
+        {
+          "word": "Watch",
+          "start": 61.3,
+          "end": 61.63,
+          "startFrame": 1839,
+          "endFrame": 1849
+        },
+        {
+          "word": "what",
+          "start": 61.63,
+          "end": 61.9,
+          "startFrame": 1849,
+          "endFrame": 1857
+        },
+        {
+          "word": "happens",
+          "start": 61.9,
+          "end": 62.37,
+          "startFrame": 1857,
+          "endFrame": 1871
+        },
+        {
+          "word": "to",
+          "start": 62.37,
+          "end": 62.57,
+          "startFrame": 1871,
+          "endFrame": 1877
+        },
+        {
+          "word": "our",
+          "start": 62.57,
+          "end": 62.7,
+          "startFrame": 1877,
+          "endFrame": 1881
+        },
+        {
+          "word": "Friday",
+          "start": 62.7,
+          "end": 63.09,
+          "startFrame": 1881,
+          "endFrame": 1893
+        },
+        {
+          "word": "office",
+          "start": 63.09,
+          "end": 63.5,
+          "startFrame": 1893,
+          "endFrame": 1905
+        },
+        {
+          "word": "update",
+          "start": 63.5,
+          "end": 63.9,
+          "startFrame": 1905,
+          "endFrame": 1917
+        },
+        {
+          "word": "when",
+          "start": 63.9,
+          "end": 64.17,
+          "startFrame": 1917,
+          "endFrame": 1925
+        },
+        {
+          "word": "we",
+          "start": 64.17,
+          "end": 64.29,
+          "startFrame": 1925,
+          "endFrame": 1929
+        },
+        {
+          "word": "run",
+          "start": 64.29,
+          "end": 64.5,
+          "startFrame": 1929,
+          "endFrame": 1935
+        },
+        {
+          "word": "those",
+          "start": 64.5,
+          "end": 64.83,
+          "startFrame": 1935,
+          "endFrame": 1945
+        },
+        {
+          "word": "two",
+          "start": 64.83,
+          "end": 65.36,
+          "startFrame": 1945,
+          "endFrame": 1961
+        },
+        {
+          "word": "steps.",
+          "start": 65.36,
+          "end": 65.62,
+          "startFrame": 1961,
+          "endFrame": 1969
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "act": 2,
+      "start": 65.62,
+      "end": 72.72,
+      "startFrame": 1969,
+      "endFrame": 2182,
+      "text": "Before, this week marked a significant milestone by streamlining core processes and fostering cross-functional collaboration.",
+      "words": [
+        {
+          "word": "Before,",
+          "start": 65.62,
+          "end": 66.35,
+          "startFrame": 1969,
+          "endFrame": 1990
+        },
+        {
+          "word": "this",
+          "start": 66.35,
+          "end": 66.41,
+          "startFrame": 1990,
+          "endFrame": 1992
+        },
+        {
+          "word": "week",
+          "start": 66.38,
+          "end": 66.59,
+          "startFrame": 1991,
+          "endFrame": 1998
+        },
+        {
+          "word": "marked",
+          "start": 66.59,
+          "end": 66.96,
+          "startFrame": 1998,
+          "endFrame": 2009
+        },
+        {
+          "word": "a",
+          "start": 66.96,
+          "end": 67.09,
+          "startFrame": 2009,
+          "endFrame": 2013
+        },
+        {
+          "word": "significant",
+          "start": 67.09,
+          "end": 67.72,
+          "startFrame": 2013,
+          "endFrame": 2032
+        },
+        {
+          "word": "milestone",
+          "start": 67.72,
+          "end": 68.3,
+          "startFrame": 2032,
+          "endFrame": 2049
+        },
+        {
+          "word": "by",
+          "start": 68.3,
+          "end": 68.5,
+          "startFrame": 2049,
+          "endFrame": 2055
+        },
+        {
+          "word": "streamlining",
+          "start": 68.5,
+          "end": 69.06,
+          "startFrame": 2055,
+          "endFrame": 2072
+        },
+        {
+          "word": "core",
+          "start": 69.06,
+          "end": 69.48,
+          "startFrame": 2072,
+          "endFrame": 2084
+        },
+        {
+          "word": "processes",
+          "start": 69.48,
+          "end": 70.06,
+          "startFrame": 2084,
+          "endFrame": 2102
+        },
+        {
+          "word": "and",
+          "start": 70.06,
+          "end": 70.32,
+          "startFrame": 2102,
+          "endFrame": 2110
+        },
+        {
+          "word": "fostering",
+          "start": 70.32,
+          "end": 70.82,
+          "startFrame": 2110,
+          "endFrame": 2125
+        },
+        {
+          "word": "cross-functional",
+          "start": 70.82,
+          "end": 71.74,
+          "startFrame": 2125,
+          "endFrame": 2152
+        },
+        {
+          "word": "collaboration.",
+          "start": 71.74,
+          "end": 72.72,
+          "startFrame": 2152,
+          "endFrame": 2182
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "act": 2,
+      "start": 72.72,
+      "end": 76.62,
+      "startFrame": 2182,
+      "endFrame": 2299,
+      "text": "After, we cleared the urgent timetable bug on Thursday.",
+      "words": [
+        {
+          "word": "After,",
+          "start": 72.72,
+          "end": 73.41,
+          "startFrame": 2182,
+          "endFrame": 2202
+        },
+        {
+          "word": "we",
+          "start": 73.41,
+          "end": 73.56,
+          "startFrame": 2202,
+          "endFrame": 2207
+        },
+        {
+          "word": "cleared",
+          "start": 73.56,
+          "end": 73.95,
+          "startFrame": 2207,
+          "endFrame": 2219
+        },
+        {
+          "word": "the",
+          "start": 73.95,
+          "end": 74.18,
+          "startFrame": 2219,
+          "endFrame": 2225
+        },
+        {
+          "word": "urgent",
+          "start": 74.18,
+          "end": 74.64,
+          "startFrame": 2225,
+          "endFrame": 2239
+        },
+        {
+          "word": "timetable",
+          "start": 74.64,
+          "end": 75.34,
+          "startFrame": 2239,
+          "endFrame": 2260
+        },
+        {
+          "word": "bug",
+          "start": 75.34,
+          "end": 75.57,
+          "startFrame": 2260,
+          "endFrame": 2267
+        },
+        {
+          "word": "on",
+          "start": 75.57,
+          "end": 75.72,
+          "startFrame": 2267,
+          "endFrame": 2272
+        },
+        {
+          "word": "Thursday.",
+          "start": 75.72,
+          "end": 76.62,
+          "startFrame": 2272,
+          "endFrame": 2299
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "act": 2,
+      "start": 76.62,
+      "end": 78.14,
+      "startFrame": 2299,
+      "endFrame": 2344,
+      "text": "Two items are still open.",
+      "words": [
+        {
+          "word": "Two",
+          "start": 76.62,
+          "end": 76.81,
+          "startFrame": 2299,
+          "endFrame": 2304
+        },
+        {
+          "word": "items",
+          "start": 76.81,
+          "end": 77.14,
+          "startFrame": 2304,
+          "endFrame": 2314
+        },
+        {
+          "word": "are",
+          "start": 77.14,
+          "end": 77.33,
+          "startFrame": 2314,
+          "endFrame": 2320
+        },
+        {
+          "word": "still",
+          "start": 77.33,
+          "end": 77.66,
+          "startFrame": 2320,
+          "endFrame": 2330
+        },
+        {
+          "word": "open.",
+          "start": 77.66,
+          "end": 78.14,
+          "startFrame": 2330,
+          "endFrame": 2344
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "act": 2,
+      "start": 78.14,
+      "end": 82.22,
+      "startFrame": 2344,
+      "endFrame": 2467,
+      "text": "Priya is fixing the mobile table layout tomorrow, and we are waiting on the final sign",
+      "words": [
+        {
+          "word": "Priya",
+          "start": 78.14,
+          "end": 78.45,
+          "startFrame": 2344,
+          "endFrame": 2354
+        },
+        {
+          "word": "is",
+          "start": 78.45,
+          "end": 78.58,
+          "startFrame": 2354,
+          "endFrame": 2357
+        },
+        {
+          "word": "fixing",
+          "start": 78.58,
+          "end": 78.95,
+          "startFrame": 2357,
+          "endFrame": 2369
+        },
+        {
+          "word": "the",
+          "start": 78.95,
+          "end": 79.14,
+          "startFrame": 2369,
+          "endFrame": 2374
+        },
+        {
+          "word": "mobile",
+          "start": 79.14,
+          "end": 79.52,
+          "startFrame": 2374,
+          "endFrame": 2386
+        },
+        {
+          "word": "table",
+          "start": 79.52,
+          "end": 79.83,
+          "startFrame": 2386,
+          "endFrame": 2395
+        },
+        {
+          "word": "layout",
+          "start": 79.83,
+          "end": 80.21,
+          "startFrame": 2395,
+          "endFrame": 2406
+        },
+        {
+          "word": "tomorrow,",
+          "start": 80.21,
+          "end": 80.82,
+          "startFrame": 2406,
+          "endFrame": 2425
+        },
+        {
+          "word": "and",
+          "start": 80.82,
+          "end": 80.88,
+          "startFrame": 2425,
+          "endFrame": 2426
+        },
+        {
+          "word": "we",
+          "start": 80.86,
+          "end": 80.95,
+          "startFrame": 2426,
+          "endFrame": 2429
+        },
+        {
+          "word": "are",
+          "start": 80.95,
+          "end": 81.09,
+          "startFrame": 2429,
+          "endFrame": 2433
+        },
+        {
+          "word": "waiting",
+          "start": 81.09,
+          "end": 81.41,
+          "startFrame": 2433,
+          "endFrame": 2442
+        },
+        {
+          "word": "on",
+          "start": 81.41,
+          "end": 81.54,
+          "startFrame": 2442,
+          "endFrame": 2446
+        },
+        {
+          "word": "the",
+          "start": 81.54,
+          "end": 81.71,
+          "startFrame": 2446,
+          "endFrame": 2451
+        },
+        {
+          "word": "final",
+          "start": 81.71,
+          "end": 81.94,
+          "startFrame": 2451,
+          "endFrame": 2458
+        },
+        {
+          "word": "sign",
+          "start": 81.94,
+          "end": 82.22,
+          "startFrame": 2458,
+          "endFrame": 2467
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "act": 2,
+      "start": 82.22,
+      "end": 84.7,
+      "startFrame": 2467,
+      "endFrame": 2541,
+      "text": "off before Tuesday at 2 p.m.",
+      "words": [
+        {
+          "word": "off",
+          "start": 82.22,
+          "end": 82.46,
+          "startFrame": 2467,
+          "endFrame": 2474
+        },
+        {
+          "word": "before",
+          "start": 82.53,
+          "end": 82.97,
+          "startFrame": 2476,
+          "endFrame": 2489
+        },
+        {
+          "word": "Tuesday",
+          "start": 82.97,
+          "end": 83.63,
+          "startFrame": 2489,
+          "endFrame": 2509
+        },
+        {
+          "word": "at",
+          "start": 83.63,
+          "end": 83.74,
+          "startFrame": 2509,
+          "endFrame": 2512
+        },
+        {
+          "word": "2",
+          "start": 83.74,
+          "end": 84.07,
+          "startFrame": 2512,
+          "endFrame": 2522
+        },
+        {
+          "word": "p.m.",
+          "start": 84.07,
+          "end": 84.7,
+          "startFrame": 2522,
+          "endFrame": 2541
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "act": 2,
+      "start": 84.7,
+      "end": 89.1,
+      "startFrame": 2541,
+      "endFrame": 2673,
+      "text": "Nothing else blocks the May 1 launch, shorter, sharper, zero fluff.",
+      "words": [
+        {
+          "word": "Nothing",
+          "start": 84.7,
+          "end": 85.25,
+          "startFrame": 2541,
+          "endFrame": 2558
+        },
+        {
+          "word": "else",
+          "start": 85.25,
+          "end": 85.52,
+          "startFrame": 2558,
+          "endFrame": 2566
+        },
+        {
+          "word": "blocks",
+          "start": 85.52,
+          "end": 85.87,
+          "startFrame": 2566,
+          "endFrame": 2576
+        },
+        {
+          "word": "the",
+          "start": 85.87,
+          "end": 86.08,
+          "startFrame": 2576,
+          "endFrame": 2582
+        },
+        {
+          "word": "May",
+          "start": 86.08,
+          "end": 86.28,
+          "startFrame": 2582,
+          "endFrame": 2588
+        },
+        {
+          "word": "1",
+          "start": 86.28,
+          "end": 86.5,
+          "startFrame": 2588,
+          "endFrame": 2595
+        },
+        {
+          "word": "launch,",
+          "start": 86.5,
+          "end": 87.04,
+          "startFrame": 2595,
+          "endFrame": 2611
+        },
+        {
+          "word": "shorter,",
+          "start": 87.04,
+          "end": 87.65,
+          "startFrame": 2611,
+          "endFrame": 2630
+        },
+        {
+          "word": "sharper,",
+          "start": 87.65,
+          "end": 88.34,
+          "startFrame": 2630,
+          "endFrame": 2650
+        },
+        {
+          "word": "zero",
+          "start": 88.34,
+          "end": 88.67,
+          "startFrame": 2650,
+          "endFrame": 2660
+        },
+        {
+          "word": "fluff.",
+          "start": 88.67,
+          "end": 89.1,
+          "startFrame": 2660,
+          "endFrame": 2673
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": "Giveaway",
+      "start": 0.17,
+      "end": 0.56,
+      "startFrame": 5,
+      "endFrame": 17
+    },
+    {
+      "word": "number",
+      "start": 0.56,
+      "end": 0.98,
+      "startFrame": 17,
+      "endFrame": 29
+    },
+    {
+      "word": "two,",
+      "start": 0.98,
+      "end": 1.55,
+      "startFrame": 29,
+      "endFrame": 47
+    },
+    {
+      "word": "flat",
+      "start": 1.55,
+      "end": 1.68,
+      "startFrame": 47,
+      "endFrame": 50
+    },
+    {
+      "word": "sentence",
+      "start": 1.68,
+      "end": 2.3,
+      "startFrame": 50,
+      "endFrame": 69
+    },
+    {
+      "word": "rhythm.",
+      "start": 2.3,
+      "end": 2.86,
+      "startFrame": 69,
+      "endFrame": 86
+    },
+    {
+      "word": "This",
+      "start": 2.86,
+      "end": 3.1,
+      "startFrame": 86,
+      "endFrame": 93
+    },
+    {
+      "word": "is",
+      "start": 3.1,
+      "end": 3.2,
+      "startFrame": 93,
+      "endFrame": 96
+    },
+    {
+      "word": "the",
+      "start": 3.2,
+      "end": 3.37,
+      "startFrame": 96,
+      "endFrame": 101
+    },
+    {
+      "word": "one",
+      "start": 3.37,
+      "end": 3.54,
+      "startFrame": 101,
+      "endFrame": 106
+    },
+    {
+      "word": "almost",
+      "start": 3.54,
+      "end": 3.89,
+      "startFrame": 106,
+      "endFrame": 117
+    },
+    {
+      "word": "nobody",
+      "start": 3.89,
+      "end": 4.24,
+      "startFrame": 117,
+      "endFrame": 127
+    },
+    {
+      "word": "notices",
+      "start": 4.24,
+      "end": 4.68,
+      "startFrame": 127,
+      "endFrame": 140
+    },
+    {
+      "word": "until",
+      "start": 4.68,
+      "end": 4.96,
+      "startFrame": 140,
+      "endFrame": 149
+    },
+    {
+      "word": "they",
+      "start": 4.96,
+      "end": 5.17,
+      "startFrame": 149,
+      "endFrame": 155
+    },
+    {
+      "word": "see",
+      "start": 5.17,
+      "end": 5.32,
+      "startFrame": 155,
+      "endFrame": 160
+    },
+    {
+      "word": "it",
+      "start": 5.32,
+      "end": 5.43,
+      "startFrame": 160,
+      "endFrame": 163
+    },
+    {
+      "word": "visualized.",
+      "start": 5.43,
+      "end": 6.82,
+      "startFrame": 163,
+      "endFrame": 205
+    },
+    {
+      "word": "Look",
+      "start": 6.82,
+      "end": 7.03,
+      "startFrame": 205,
+      "endFrame": 211
+    },
+    {
+      "word": "at",
+      "start": 7.03,
+      "end": 7.13,
+      "startFrame": 211,
+      "endFrame": 214
+    },
+    {
+      "word": "the",
+      "start": 7.13,
+      "end": 7.28,
+      "startFrame": 214,
+      "endFrame": 218
+    },
+    {
+      "word": "word",
+      "start": 7.28,
+      "end": 7.49,
+      "startFrame": 218,
+      "endFrame": 225
+    },
+    {
+      "word": "count",
+      "start": 7.49,
+      "end": 7.75,
+      "startFrame": 225,
+      "endFrame": 233
+    },
+    {
+      "word": "of",
+      "start": 7.75,
+      "end": 7.85,
+      "startFrame": 233,
+      "endFrame": 236
+    },
+    {
+      "word": "each",
+      "start": 7.85,
+      "end": 8.05,
+      "startFrame": 236,
+      "endFrame": 242
+    },
+    {
+      "word": "sentence",
+      "start": 8.05,
+      "end": 8.53,
+      "startFrame": 242,
+      "endFrame": 256
+    },
+    {
+      "word": "in",
+      "start": 8.53,
+      "end": 8.64,
+      "startFrame": 256,
+      "endFrame": 259
+    },
+    {
+      "word": "the",
+      "start": 8.64,
+      "end": 8.83,
+      "startFrame": 259,
+      "endFrame": 265
+    },
+    {
+      "word": "default",
+      "start": 8.83,
+      "end": 9.24,
+      "startFrame": 265,
+      "endFrame": 277
+    },
+    {
+      "word": "AI",
+      "start": 9.24,
+      "end": 9.45,
+      "startFrame": 277,
+      "endFrame": 284
+    },
+    {
+      "word": "paragraph.",
+      "start": 9.45,
+      "end": 10.42,
+      "startFrame": 284,
+      "endFrame": 313
+    },
+    {
+      "word": "19",
+      "start": 10.42,
+      "end": 10.95,
+      "startFrame": 313,
+      "endFrame": 329
+    },
+    {
+      "word": "words,",
+      "start": 10.95,
+      "end": 11.69,
+      "startFrame": 329,
+      "endFrame": 351
+    },
+    {
+      "word": "18",
+      "start": 11.69,
+      "end": 12.15,
+      "startFrame": 351,
+      "endFrame": 365
+    },
+    {
+      "word": "words,",
+      "start": 12.15,
+      "end": 12.91,
+      "startFrame": 365,
+      "endFrame": 387
+    },
+    {
+      "word": "19",
+      "start": 12.91,
+      "end": 13.39,
+      "startFrame": 387,
+      "endFrame": 402
+    },
+    {
+      "word": "words,",
+      "start": 13.39,
+      "end": 14.16,
+      "startFrame": 402,
+      "endFrame": 425
+    },
+    {
+      "word": "17",
+      "start": 14.16,
+      "end": 14.63,
+      "startFrame": 425,
+      "endFrame": 439
+    },
+    {
+      "word": "words,",
+      "start": 14.63,
+      "end": 15.39,
+      "startFrame": 439,
+      "endFrame": 462
+    },
+    {
+      "word": "18",
+      "start": 15.39,
+      "end": 15.96,
+      "startFrame": 462,
+      "endFrame": 479
+    },
+    {
+      "word": "words.",
+      "start": 15.96,
+      "end": 16.86,
+      "startFrame": 479,
+      "endFrame": 506
+    },
+    {
+      "word": "Every",
+      "start": 16.86,
+      "end": 17.2,
+      "startFrame": 506,
+      "endFrame": 516
+    },
+    {
+      "word": "sentence",
+      "start": 17.2,
+      "end": 17.75,
+      "startFrame": 516,
+      "endFrame": 533
+    },
+    {
+      "word": "has",
+      "start": 17.75,
+      "end": 17.95,
+      "startFrame": 533,
+      "endFrame": 539
+    },
+    {
+      "word": "the",
+      "start": 17.95,
+      "end": 18.15,
+      "startFrame": 539,
+      "endFrame": 545
+    },
+    {
+      "word": "exact",
+      "start": 18.15,
+      "end": 18.49,
+      "startFrame": 545,
+      "endFrame": 555
+    },
+    {
+      "word": "same",
+      "start": 18.49,
+      "end": 18.76,
+      "startFrame": 555,
+      "endFrame": 563
+    },
+    {
+      "word": "smooth,",
+      "start": 18.76,
+      "end": 19.46,
+      "startFrame": 563,
+      "endFrame": 584
+    },
+    {
+      "word": "medium-length",
+      "start": 19.46,
+      "end": 20.19,
+      "startFrame": 584,
+      "endFrame": 606
+    },
+    {
+      "word": "beat.",
+      "start": 20.19,
+      "end": 20.74,
+      "startFrame": 606,
+      "endFrame": 622
+    },
+    {
+      "word": "Real",
+      "start": 20.74,
+      "end": 20.98,
+      "startFrame": 622,
+      "endFrame": 629
+    },
+    {
+      "word": "humans",
+      "start": 20.98,
+      "end": 21.33,
+      "startFrame": 629,
+      "endFrame": 640
+    },
+    {
+      "word": "don't",
+      "start": 21.33,
+      "end": 21.62,
+      "startFrame": 640,
+      "endFrame": 649
+    },
+    {
+      "word": "write",
+      "start": 21.62,
+      "end": 21.9,
+      "startFrame": 649,
+      "endFrame": 657
+    },
+    {
+      "word": "like",
+      "start": 21.9,
+      "end": 22.15,
+      "startFrame": 657,
+      "endFrame": 665
+    },
+    {
+      "word": "this",
+      "start": 22.15,
+      "end": 22.39,
+      "startFrame": 665,
+      "endFrame": 672
+    },
+    {
+      "word": "way.",
+      "start": 22.39,
+      "end": 22.78,
+      "startFrame": 672,
+      "endFrame": 683
+    },
+    {
+      "word": "We",
+      "start": 22.78,
+      "end": 22.95,
+      "startFrame": 683,
+      "endFrame": 689
+    },
+    {
+      "word": "drop",
+      "start": 22.95,
+      "end": 23.3,
+      "startFrame": 689,
+      "endFrame": 699
+    },
+    {
+      "word": "a",
+      "start": 23.3,
+      "end": 23.48,
+      "startFrame": 699,
+      "endFrame": 704
+    },
+    {
+      "word": "four-word",
+      "start": 23.48,
+      "end": 24.16,
+      "startFrame": 704,
+      "endFrame": 725
+    },
+    {
+      "word": "punch.",
+      "start": 24.16,
+      "end": 24.9,
+      "startFrame": 725,
+      "endFrame": 747
+    },
+    {
+      "word": "Then",
+      "start": 24.9,
+      "end": 25.2,
+      "startFrame": 747,
+      "endFrame": 756
+    },
+    {
+      "word": "we",
+      "start": 25.2,
+      "end": 25.35,
+      "startFrame": 756,
+      "endFrame": 761
+    },
+    {
+      "word": "explain",
+      "start": 25.35,
+      "end": 25.87,
+      "startFrame": 761,
+      "endFrame": 776
+    },
+    {
+      "word": "a",
+      "start": 25.87,
+      "end": 25.94,
+      "startFrame": 776,
+      "endFrame": 778
+    },
+    {
+      "word": "messy",
+      "start": 25.94,
+      "end": 26.31,
+      "startFrame": 778,
+      "endFrame": 789
+    },
+    {
+      "word": "detail",
+      "start": 26.31,
+      "end": 26.76,
+      "startFrame": 789,
+      "endFrame": 803
+    },
+    {
+      "word": "in",
+      "start": 26.76,
+      "end": 26.94,
+      "startFrame": 803,
+      "endFrame": 808
+    },
+    {
+      "word": "20",
+      "start": 26.94,
+      "end": 27.36,
+      "startFrame": 808,
+      "endFrame": 821
+    },
+    {
+      "word": "words.",
+      "start": 27.36,
+      "end": 27.98,
+      "startFrame": 821,
+      "endFrame": 839
+    },
+    {
+      "word": "Then",
+      "start": 28.07,
+      "end": 28.26,
+      "startFrame": 842,
+      "endFrame": 848
+    },
+    {
+      "word": "we",
+      "start": 28.26,
+      "end": 28.4,
+      "startFrame": 848,
+      "endFrame": 852
+    },
+    {
+      "word": "stop",
+      "start": 28.4,
+      "end": 28.68,
+      "startFrame": 852,
+      "endFrame": 860
+    },
+    {
+      "word": "short,",
+      "start": 28.68,
+      "end": 29.2,
+      "startFrame": 860,
+      "endFrame": 876
+    },
+    {
+      "word": "and",
+      "start": 29.2,
+      "end": 29.38,
+      "startFrame": 876,
+      "endFrame": 881
+    },
+    {
+      "word": "here",
+      "start": 29.38,
+      "end": 29.66,
+      "startFrame": 881,
+      "endFrame": 890
+    },
+    {
+      "word": "is",
+      "start": 29.66,
+      "end": 29.86,
+      "startFrame": 890,
+      "endFrame": 896
+    },
+    {
+      "word": "why",
+      "start": 29.86,
+      "end": 30.06,
+      "startFrame": 896,
+      "endFrame": 902
+    },
+    {
+      "word": "the",
+      "start": 30.06,
+      "end": 30.22,
+      "startFrame": 902,
+      "endFrame": 907
+    },
+    {
+      "word": "popular",
+      "start": 30.22,
+      "end": 30.71,
+      "startFrame": 907,
+      "endFrame": 921
+    },
+    {
+      "word": "workaround",
+      "start": 30.71,
+      "end": 31.76,
+      "startFrame": 921,
+      "endFrame": 953
+    },
+    {
+      "word": "fails.",
+      "start": 31.76,
+      "end": 31.98,
+      "startFrame": 953,
+      "endFrame": 959
+    },
+    {
+      "word": "If",
+      "start": 31.98,
+      "end": 32.14,
+      "startFrame": 959,
+      "endFrame": 964
+    },
+    {
+      "word": "you",
+      "start": 32.14,
+      "end": 32.38,
+      "startFrame": 964,
+      "endFrame": 971
+    },
+    {
+      "word": "just",
+      "start": 32.38,
+      "end": 32.7,
+      "startFrame": 971,
+      "endFrame": 981
+    },
+    {
+      "word": "tell",
+      "start": 32.7,
+      "end": 33.02,
+      "startFrame": 981,
+      "endFrame": 991
+    },
+    {
+      "word": "chat",
+      "start": 33.02,
+      "end": 33.35,
+      "startFrame": 991,
+      "endFrame": 1001
+    },
+    {
+      "word": "GPT,",
+      "start": 33.35,
+      "end": 33.89,
+      "startFrame": 1001,
+      "endFrame": 1017
+    },
+    {
+      "word": "Claude,",
+      "start": 33.89,
+      "end": 34.49,
+      "startFrame": 1017,
+      "endFrame": 1035
+    },
+    {
+      "word": "or",
+      "start": 34.49,
+      "end": 34.59,
+      "startFrame": 1035,
+      "endFrame": 1038
+    },
+    {
+      "word": "Gemini",
+      "start": 34.59,
+      "end": 35.1,
+      "startFrame": 1038,
+      "endFrame": 1053
+    },
+    {
+      "word": "to",
+      "start": 35.1,
+      "end": 35.19,
+      "startFrame": 1053,
+      "endFrame": 1056
+    },
+    {
+      "word": "make",
+      "start": 35.19,
+      "end": 35.37,
+      "startFrame": 1056,
+      "endFrame": 1061
+    },
+    {
+      "word": "it",
+      "start": 35.37,
+      "end": 35.49,
+      "startFrame": 1061,
+      "endFrame": 1065
+    },
+    {
+      "word": "sound",
+      "start": 35.49,
+      "end": 35.7,
+      "startFrame": 1065,
+      "endFrame": 1071
+    },
+    {
+      "word": "more",
+      "start": 35.7,
+      "end": 35.99,
+      "startFrame": 1071,
+      "endFrame": 1080
+    },
+    {
+      "word": "human,",
+      "start": 35.99,
+      "end": 36.54,
+      "startFrame": 1080,
+      "endFrame": 1096
+    },
+    {
+      "word": "it",
+      "start": 36.54,
+      "end": 36.67,
+      "startFrame": 1096,
+      "endFrame": 1100
+    },
+    {
+      "word": "swaps",
+      "start": 36.67,
+      "end": 37,
+      "startFrame": 1100,
+      "endFrame": 1110
+    },
+    {
+      "word": "corporate",
+      "start": 37,
+      "end": 37.59,
+      "startFrame": 1110,
+      "endFrame": 1128
+    },
+    {
+      "word": "jargon",
+      "start": 37.59,
+      "end": 37.99,
+      "startFrame": 1128,
+      "endFrame": 1140
+    },
+    {
+      "word": "for",
+      "start": 37.99,
+      "end": 38.18,
+      "startFrame": 1140,
+      "endFrame": 1145
+    },
+    {
+      "word": "fake",
+      "start": 38.18,
+      "end": 38.45,
+      "startFrame": 1145,
+      "endFrame": 1154
+    },
+    {
+      "word": "exclamation",
+      "start": 38.45,
+      "end": 39.16,
+      "startFrame": 1154,
+      "endFrame": 1175
+    },
+    {
+      "word": "marks,",
+      "start": 39.16,
+      "end": 39.62,
+      "startFrame": 1175,
+      "endFrame": 1189
+    },
+    {
+      "word": "and",
+      "start": 39.62,
+      "end": 39.74,
+      "startFrame": 1189,
+      "endFrame": 1192
+    },
+    {
+      "word": "a",
+      "start": 39.74,
+      "end": 39.82,
+      "startFrame": 1192,
+      "endFrame": 1195
+    },
+    {
+      "word": "cheesy",
+      "start": 39.82,
+      "end": 40.35,
+      "startFrame": 1195,
+      "endFrame": 1211
+    },
+    {
+      "word": "let's",
+      "start": 40.35,
+      "end": 40.75,
+      "startFrame": 1211,
+      "endFrame": 1223
+    },
+    {
+      "word": "dive",
+      "start": 40.75,
+      "end": 41.26,
+      "startFrame": 1223,
+      "endFrame": 1238
+    },
+    {
+      "word": "in.",
+      "start": 41.26,
+      "end": 41.54,
+      "startFrame": 1238,
+      "endFrame": 1246
+    },
+    {
+      "word": "Different",
+      "start": 41.54,
+      "end": 42.17,
+      "startFrame": 1246,
+      "endFrame": 1265
+    },
+    {
+      "word": "costume,",
+      "start": 42.17,
+      "end": 42.84,
+      "startFrame": 1265,
+      "endFrame": 1285
+    },
+    {
+      "word": "same",
+      "start": 42.84,
+      "end": 43.08,
+      "startFrame": 1285,
+      "endFrame": 1292
+    },
+    {
+      "word": "robot,",
+      "start": 43.08,
+      "end": 43.63,
+      "startFrame": 1292,
+      "endFrame": 1309
+    },
+    {
+      "word": "never",
+      "start": 43.63,
+      "end": 43.93,
+      "startFrame": 1309,
+      "endFrame": 1318
+    },
+    {
+      "word": "prompt",
+      "start": 43.93,
+      "end": 44.36,
+      "startFrame": 1318,
+      "endFrame": 1331
+    },
+    {
+      "word": "from",
+      "start": 44.36,
+      "end": 44.63,
+      "startFrame": 1331,
+      "endFrame": 1339
+    },
+    {
+      "word": "thin",
+      "start": 44.63,
+      "end": 44.91,
+      "startFrame": 1339,
+      "endFrame": 1347
+    },
+    {
+      "word": "air.",
+      "start": 44.91,
+      "end": 45.34,
+      "startFrame": 1347,
+      "endFrame": 1360
+    },
+    {
+      "word": "Give",
+      "start": 45.34,
+      "end": 45.58,
+      "startFrame": 1360,
+      "endFrame": 1367
+    },
+    {
+      "word": "the",
+      "start": 45.58,
+      "end": 45.76,
+      "startFrame": 1367,
+      "endFrame": 1373
+    },
+    {
+      "word": "model",
+      "start": 45.76,
+      "end": 46.18,
+      "startFrame": 1373,
+      "endFrame": 1385
+    },
+    {
+      "word": "the",
+      "start": 46.18,
+      "end": 46.24,
+      "startFrame": 1385,
+      "endFrame": 1387
+    },
+    {
+      "word": "three",
+      "start": 46.24,
+      "end": 46.53,
+      "startFrame": 1387,
+      "endFrame": 1396
+    },
+    {
+      "word": "specific",
+      "start": 46.53,
+      "end": 47.02,
+      "startFrame": 1396,
+      "endFrame": 1411
+    },
+    {
+      "word": "facts",
+      "start": 47.02,
+      "end": 47.32,
+      "startFrame": 1411,
+      "endFrame": 1420
+    },
+    {
+      "word": "only",
+      "start": 47.32,
+      "end": 47.56,
+      "startFrame": 1420,
+      "endFrame": 1427
+    },
+    {
+      "word": "you",
+      "start": 47.56,
+      "end": 47.74,
+      "startFrame": 1427,
+      "endFrame": 1432
+    },
+    {
+      "word": "know.",
+      "start": 47.74,
+      "end": 48.22,
+      "startFrame": 1432,
+      "endFrame": 1447
+    },
+    {
+      "word": "One",
+      "start": 48.22,
+      "end": 48.43,
+      "startFrame": 1447,
+      "endFrame": 1453
+    },
+    {
+      "word": "concrete",
+      "start": 48.43,
+      "end": 49,
+      "startFrame": 1453,
+      "endFrame": 1470
+    },
+    {
+      "word": "number,",
+      "start": 49,
+      "end": 49.66,
+      "startFrame": 1470,
+      "endFrame": 1490
+    },
+    {
+      "word": "one",
+      "start": 49.66,
+      "end": 49.76,
+      "startFrame": 1490,
+      "endFrame": 1493
+    },
+    {
+      "word": "friction",
+      "start": 49.76,
+      "end": 50.33,
+      "startFrame": 1493,
+      "endFrame": 1510
+    },
+    {
+      "word": "point",
+      "start": 50.33,
+      "end": 50.75,
+      "startFrame": 1510,
+      "endFrame": 1523
+    },
+    {
+      "word": "or",
+      "start": 50.75,
+      "end": 50.81,
+      "startFrame": 1523,
+      "endFrame": 1524
+    },
+    {
+      "word": "honest",
+      "start": 50.81,
+      "end": 51.22,
+      "startFrame": 1524,
+      "endFrame": 1537
+    },
+    {
+      "word": "observation,",
+      "start": 51.22,
+      "end": 52.12,
+      "startFrame": 1537,
+      "endFrame": 1564
+    },
+    {
+      "word": "and",
+      "start": 52.12,
+      "end": 52.22,
+      "startFrame": 1564,
+      "endFrame": 1567
+    },
+    {
+      "word": "one",
+      "start": 52.22,
+      "end": 52.5,
+      "startFrame": 1567,
+      "endFrame": 1575
+    },
+    {
+      "word": "exact",
+      "start": 52.5,
+      "end": 53.03,
+      "startFrame": 1575,
+      "endFrame": 1591
+    },
+    {
+      "word": "next",
+      "start": 53.03,
+      "end": 53.78,
+      "startFrame": 1591,
+      "endFrame": 1613
+    },
+    {
+      "word": "step.",
+      "start": 53.78,
+      "end": 54.1,
+      "startFrame": 1613,
+      "endFrame": 1623
+    },
+    {
+      "word": "That",
+      "start": 54.15,
+      "end": 54.42,
+      "startFrame": 1625,
+      "endFrame": 1633
+    },
+    {
+      "word": "takes",
+      "start": 54.42,
+      "end": 54.75,
+      "startFrame": 1633,
+      "endFrame": 1643
+    },
+    {
+      "word": "15",
+      "start": 54.75,
+      "end": 55.15,
+      "startFrame": 1643,
+      "endFrame": 1655
+    },
+    {
+      "word": "seconds,",
+      "start": 55.15,
+      "end": 55.9,
+      "startFrame": 1655,
+      "endFrame": 1677
+    },
+    {
+      "word": "and",
+      "start": 55.9,
+      "end": 55.99,
+      "startFrame": 1677,
+      "endFrame": 1680
+    },
+    {
+      "word": "it",
+      "start": 55.99,
+      "end": 56.13,
+      "startFrame": 1680,
+      "endFrame": 1684
+    },
+    {
+      "word": "strips",
+      "start": 56.13,
+      "end": 56.55,
+      "startFrame": 1684,
+      "endFrame": 1697
+    },
+    {
+      "word": "out",
+      "start": 56.55,
+      "end": 56.76,
+      "startFrame": 1697,
+      "endFrame": 1703
+    },
+    {
+      "word": "70%",
+      "start": 56.76,
+      "end": 57.26,
+      "startFrame": 1703,
+      "endFrame": 1718
+    },
+    {
+      "word": "of",
+      "start": 57.26,
+      "end": 57.39,
+      "startFrame": 1718,
+      "endFrame": 1722
+    },
+    {
+      "word": "the",
+      "start": 57.39,
+      "end": 57.6,
+      "startFrame": 1722,
+      "endFrame": 1728
+    },
+    {
+      "word": "generic",
+      "start": 57.6,
+      "end": 58.14,
+      "startFrame": 1728,
+      "endFrame": 1744
+    },
+    {
+      "word": "fluff.",
+      "start": 58.14,
+      "end": 58.74,
+      "startFrame": 1744,
+      "endFrame": 1762
+    },
+    {
+      "word": "Step",
+      "start": 58.74,
+      "end": 59,
+      "startFrame": 1762,
+      "endFrame": 1770
+    },
+    {
+      "word": "two,",
+      "start": 59,
+      "end": 59.33,
+      "startFrame": 1770,
+      "endFrame": 1780
+    },
+    {
+      "word": "apply",
+      "start": 59.33,
+      "end": 59.81,
+      "startFrame": 1780,
+      "endFrame": 1794
+    },
+    {
+      "word": "the",
+      "start": 59.81,
+      "end": 59.99,
+      "startFrame": 1794,
+      "endFrame": 1800
+    },
+    {
+      "word": "voice",
+      "start": 59.99,
+      "end": 60.19,
+      "startFrame": 1800,
+      "endFrame": 1806
+    },
+    {
+      "word": "and",
+      "start": 60.19,
+      "end": 60.39,
+      "startFrame": 1806,
+      "endFrame": 1812
+    },
+    {
+      "word": "rhythm",
+      "start": 60.39,
+      "end": 60.79,
+      "startFrame": 1812,
+      "endFrame": 1824
+    },
+    {
+      "word": "lock.",
+      "start": 60.79,
+      "end": 61.3,
+      "startFrame": 1824,
+      "endFrame": 1839
+    },
+    {
+      "word": "Watch",
+      "start": 61.3,
+      "end": 61.63,
+      "startFrame": 1839,
+      "endFrame": 1849
+    },
+    {
+      "word": "what",
+      "start": 61.63,
+      "end": 61.9,
+      "startFrame": 1849,
+      "endFrame": 1857
+    },
+    {
+      "word": "happens",
+      "start": 61.9,
+      "end": 62.37,
+      "startFrame": 1857,
+      "endFrame": 1871
+    },
+    {
+      "word": "to",
+      "start": 62.37,
+      "end": 62.57,
+      "startFrame": 1871,
+      "endFrame": 1877
+    },
+    {
+      "word": "our",
+      "start": 62.57,
+      "end": 62.7,
+      "startFrame": 1877,
+      "endFrame": 1881
+    },
+    {
+      "word": "Friday",
+      "start": 62.7,
+      "end": 63.09,
+      "startFrame": 1881,
+      "endFrame": 1893
+    },
+    {
+      "word": "office",
+      "start": 63.09,
+      "end": 63.5,
+      "startFrame": 1893,
+      "endFrame": 1905
+    },
+    {
+      "word": "update",
+      "start": 63.5,
+      "end": 63.9,
+      "startFrame": 1905,
+      "endFrame": 1917
+    },
+    {
+      "word": "when",
+      "start": 63.9,
+      "end": 64.17,
+      "startFrame": 1917,
+      "endFrame": 1925
+    },
+    {
+      "word": "we",
+      "start": 64.17,
+      "end": 64.29,
+      "startFrame": 1925,
+      "endFrame": 1929
+    },
+    {
+      "word": "run",
+      "start": 64.29,
+      "end": 64.5,
+      "startFrame": 1929,
+      "endFrame": 1935
+    },
+    {
+      "word": "those",
+      "start": 64.5,
+      "end": 64.83,
+      "startFrame": 1935,
+      "endFrame": 1945
+    },
+    {
+      "word": "two",
+      "start": 64.83,
+      "end": 65.36,
+      "startFrame": 1945,
+      "endFrame": 1961
+    },
+    {
+      "word": "steps.",
+      "start": 65.36,
+      "end": 65.62,
+      "startFrame": 1961,
+      "endFrame": 1969
+    },
+    {
+      "word": "Before,",
+      "start": 65.62,
+      "end": 66.35,
+      "startFrame": 1969,
+      "endFrame": 1990
+    },
+    {
+      "word": "this",
+      "start": 66.35,
+      "end": 66.41,
+      "startFrame": 1990,
+      "endFrame": 1992
+    },
+    {
+      "word": "week",
+      "start": 66.38,
+      "end": 66.59,
+      "startFrame": 1991,
+      "endFrame": 1998
+    },
+    {
+      "word": "marked",
+      "start": 66.59,
+      "end": 66.96,
+      "startFrame": 1998,
+      "endFrame": 2009
+    },
+    {
+      "word": "a",
+      "start": 66.96,
+      "end": 67.09,
+      "startFrame": 2009,
+      "endFrame": 2013
+    },
+    {
+      "word": "significant",
+      "start": 67.09,
+      "end": 67.72,
+      "startFrame": 2013,
+      "endFrame": 2032
+    },
+    {
+      "word": "milestone",
+      "start": 67.72,
+      "end": 68.3,
+      "startFrame": 2032,
+      "endFrame": 2049
+    },
+    {
+      "word": "by",
+      "start": 68.3,
+      "end": 68.5,
+      "startFrame": 2049,
+      "endFrame": 2055
+    },
+    {
+      "word": "streamlining",
+      "start": 68.5,
+      "end": 69.06,
+      "startFrame": 2055,
+      "endFrame": 2072
+    },
+    {
+      "word": "core",
+      "start": 69.06,
+      "end": 69.48,
+      "startFrame": 2072,
+      "endFrame": 2084
+    },
+    {
+      "word": "processes",
+      "start": 69.48,
+      "end": 70.06,
+      "startFrame": 2084,
+      "endFrame": 2102
+    },
+    {
+      "word": "and",
+      "start": 70.06,
+      "end": 70.32,
+      "startFrame": 2102,
+      "endFrame": 2110
+    },
+    {
+      "word": "fostering",
+      "start": 70.32,
+      "end": 70.82,
+      "startFrame": 2110,
+      "endFrame": 2125
+    },
+    {
+      "word": "cross-functional",
+      "start": 70.82,
+      "end": 71.74,
+      "startFrame": 2125,
+      "endFrame": 2152
+    },
+    {
+      "word": "collaboration.",
+      "start": 71.74,
+      "end": 72.72,
+      "startFrame": 2152,
+      "endFrame": 2182
+    },
+    {
+      "word": "After,",
+      "start": 72.72,
+      "end": 73.41,
+      "startFrame": 2182,
+      "endFrame": 2202
+    },
+    {
+      "word": "we",
+      "start": 73.41,
+      "end": 73.56,
+      "startFrame": 2202,
+      "endFrame": 2207
+    },
+    {
+      "word": "cleared",
+      "start": 73.56,
+      "end": 73.95,
+      "startFrame": 2207,
+      "endFrame": 2219
+    },
+    {
+      "word": "the",
+      "start": 73.95,
+      "end": 74.18,
+      "startFrame": 2219,
+      "endFrame": 2225
+    },
+    {
+      "word": "urgent",
+      "start": 74.18,
+      "end": 74.64,
+      "startFrame": 2225,
+      "endFrame": 2239
+    },
+    {
+      "word": "timetable",
+      "start": 74.64,
+      "end": 75.34,
+      "startFrame": 2239,
+      "endFrame": 2260
+    },
+    {
+      "word": "bug",
+      "start": 75.34,
+      "end": 75.57,
+      "startFrame": 2260,
+      "endFrame": 2267
+    },
+    {
+      "word": "on",
+      "start": 75.57,
+      "end": 75.72,
+      "startFrame": 2267,
+      "endFrame": 2272
+    },
+    {
+      "word": "Thursday.",
+      "start": 75.72,
+      "end": 76.62,
+      "startFrame": 2272,
+      "endFrame": 2299
+    },
+    {
+      "word": "Two",
+      "start": 76.62,
+      "end": 76.81,
+      "startFrame": 2299,
+      "endFrame": 2304
+    },
+    {
+      "word": "items",
+      "start": 76.81,
+      "end": 77.14,
+      "startFrame": 2304,
+      "endFrame": 2314
+    },
+    {
+      "word": "are",
+      "start": 77.14,
+      "end": 77.33,
+      "startFrame": 2314,
+      "endFrame": 2320
+    },
+    {
+      "word": "still",
+      "start": 77.33,
+      "end": 77.66,
+      "startFrame": 2320,
+      "endFrame": 2330
+    },
+    {
+      "word": "open.",
+      "start": 77.66,
+      "end": 78.14,
+      "startFrame": 2330,
+      "endFrame": 2344
+    },
+    {
+      "word": "Priya",
+      "start": 78.14,
+      "end": 78.45,
+      "startFrame": 2344,
+      "endFrame": 2354
+    },
+    {
+      "word": "is",
+      "start": 78.45,
+      "end": 78.58,
+      "startFrame": 2354,
+      "endFrame": 2357
+    },
+    {
+      "word": "fixing",
+      "start": 78.58,
+      "end": 78.95,
+      "startFrame": 2357,
+      "endFrame": 2369
+    },
+    {
+      "word": "the",
+      "start": 78.95,
+      "end": 79.14,
+      "startFrame": 2369,
+      "endFrame": 2374
+    },
+    {
+      "word": "mobile",
+      "start": 79.14,
+      "end": 79.52,
+      "startFrame": 2374,
+      "endFrame": 2386
+    },
+    {
+      "word": "table",
+      "start": 79.52,
+      "end": 79.83,
+      "startFrame": 2386,
+      "endFrame": 2395
+    },
+    {
+      "word": "layout",
+      "start": 79.83,
+      "end": 80.21,
+      "startFrame": 2395,
+      "endFrame": 2406
+    },
+    {
+      "word": "tomorrow,",
+      "start": 80.21,
+      "end": 80.82,
+      "startFrame": 2406,
+      "endFrame": 2425
+    },
+    {
+      "word": "and",
+      "start": 80.82,
+      "end": 80.88,
+      "startFrame": 2425,
+      "endFrame": 2426
+    },
+    {
+      "word": "we",
+      "start": 80.86,
+      "end": 80.95,
+      "startFrame": 2426,
+      "endFrame": 2429
+    },
+    {
+      "word": "are",
+      "start": 80.95,
+      "end": 81.09,
+      "startFrame": 2429,
+      "endFrame": 2433
+    },
+    {
+      "word": "waiting",
+      "start": 81.09,
+      "end": 81.41,
+      "startFrame": 2433,
+      "endFrame": 2442
+    },
+    {
+      "word": "on",
+      "start": 81.41,
+      "end": 81.54,
+      "startFrame": 2442,
+      "endFrame": 2446
+    },
+    {
+      "word": "the",
+      "start": 81.54,
+      "end": 81.71,
+      "startFrame": 2446,
+      "endFrame": 2451
+    },
+    {
+      "word": "final",
+      "start": 81.71,
+      "end": 81.94,
+      "startFrame": 2451,
+      "endFrame": 2458
+    },
+    {
+      "word": "sign",
+      "start": 81.94,
+      "end": 82.22,
+      "startFrame": 2458,
+      "endFrame": 2467
+    },
+    {
+      "word": "off",
+      "start": 82.22,
+      "end": 82.46,
+      "startFrame": 2467,
+      "endFrame": 2474
+    },
+    {
+      "word": "before",
+      "start": 82.53,
+      "end": 82.97,
+      "startFrame": 2476,
+      "endFrame": 2489
+    },
+    {
+      "word": "Tuesday",
+      "start": 82.97,
+      "end": 83.63,
+      "startFrame": 2489,
+      "endFrame": 2509
+    },
+    {
+      "word": "at",
+      "start": 83.63,
+      "end": 83.74,
+      "startFrame": 2509,
+      "endFrame": 2512
+    },
+    {
+      "word": "2",
+      "start": 83.74,
+      "end": 84.07,
+      "startFrame": 2512,
+      "endFrame": 2522
+    },
+    {
+      "word": "p.m.",
+      "start": 84.07,
+      "end": 84.7,
+      "startFrame": 2522,
+      "endFrame": 2541
+    },
+    {
+      "word": "Nothing",
+      "start": 84.7,
+      "end": 85.25,
+      "startFrame": 2541,
+      "endFrame": 2558
+    },
+    {
+      "word": "else",
+      "start": 85.25,
+      "end": 85.52,
+      "startFrame": 2558,
+      "endFrame": 2566
+    },
+    {
+      "word": "blocks",
+      "start": 85.52,
+      "end": 85.87,
+      "startFrame": 2566,
+      "endFrame": 2576
+    },
+    {
+      "word": "the",
+      "start": 85.87,
+      "end": 86.08,
+      "startFrame": 2576,
+      "endFrame": 2582
+    },
+    {
+      "word": "May",
+      "start": 86.08,
+      "end": 86.28,
+      "startFrame": 2582,
+      "endFrame": 2588
+    },
+    {
+      "word": "1",
+      "start": 86.28,
+      "end": 86.5,
+      "startFrame": 2588,
+      "endFrame": 2595
+    },
+    {
+      "word": "launch,",
+      "start": 86.5,
+      "end": 87.04,
+      "startFrame": 2595,
+      "endFrame": 2611
+    },
+    {
+      "word": "shorter,",
+      "start": 87.04,
+      "end": 87.65,
+      "startFrame": 2611,
+      "endFrame": 2630
+    },
+    {
+      "word": "sharper,",
+      "start": 87.65,
+      "end": 88.34,
+      "startFrame": 2630,
+      "endFrame": 2650
+    },
+    {
+      "word": "zero",
+      "start": 88.34,
+      "end": 88.67,
+      "startFrame": 2650,
+      "endFrame": 2660
+    },
+    {
+      "word": "fluff.",
+      "start": 88.67,
+      "end": 89.1,
+      "startFrame": 2660,
+      "endFrame": 2673
+    }
+  ]
+}
