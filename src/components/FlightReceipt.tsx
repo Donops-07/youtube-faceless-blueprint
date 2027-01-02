@@ -7,13 +7,20 @@ import {
   formatCents,
 } from '../data/flightMath';
 import type {BoilSeed} from '../lib/drawnLogicAnimation';
-import {buildBoilVariants, buildRoughRectPaths, evolveRoughStroke} from '../lib/roughPaths';
+import {getFillSweepClipPath, stageProgress} from '../lib/drawEngine';
+import {buildBoilVariants, buildRoughRectPaths} from '../lib/roughPaths';
 import {SketchAnnotation} from './sketch/SketchAnnotation';
+import {DrawLine} from './sketch/SketchDrawSvg';
+import {SketchPathGroup} from './sketch/SketchPathGroup';
+import {SketchText} from './sketch/SketchText';
 
 export interface FlightReceiptProps {
   readonly revealCount?: number; // 0..5
   readonly showTotal?: boolean;
   readonly showPerSeat?: boolean;
+  readonly drawProgress?: number; // 0..1
+  readonly totalProgress?: number; // 0..1
+  readonly perSeatProgress?: number; // 0..1
   readonly compact?: boolean;
   readonly boilSeed?: BoilSeed;
   readonly style?: React.CSSProperties;
@@ -23,12 +30,27 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
   revealCount = 5,
   showTotal = true,
   showPerSeat = false,
+  drawProgress = 1,
+  totalProgress,
+  perSeatProgress,
   compact = false,
   boilSeed = 1,
   style,
 }) => {
   const {colors, fonts} = DRAWN_AIRPLANE_THEME;
   const clamped = Math.max(0, Math.min(FIXED_COST_ITEMS.length, revealCount));
+  const effectiveTotalP = totalProgress !== undefined ? totalProgress : showTotal ? 1 : 0;
+  const effectivePerSeatP = perSeatProgress !== undefined ? perSeatProgress : showPerSeat ? 1 : 0;
+
+  const outlineP = stageProgress(drawProgress, 0, 0.56);
+  const bgSweepP = stageProgress(drawProgress, 0.24, 0.62);
+  const headerP = stageProgress(drawProgress, 0.34, 0.85);
+  const dividerP = stageProgress(drawProgress, 0.38, 0.86);
+  const stampP = stageProgress(drawProgress, 0.5, 0.96);
+
+  const bgClip = getFillSweepClipPath(bgSweepP, 'diag');
+  const stampClip = getFillSweepClipPath(stampP, 'ltr');
+  const perSeatClip = getFillSweepClipPath(stageProgress(effectivePerSeatP, 0, 0.65), 'ltr');
 
   const borderVariants = useMemo(
     () =>
@@ -53,7 +75,6 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
     <div
       style={{
         position: 'relative',
-        backgroundColor: colors.cardBg,
         borderRadius: 6,
         padding: compact ? '22px 26px' : '30px 38px',
         display: 'flex',
@@ -63,6 +84,21 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
         ...style,
       }}
     >
+      {/* Swept cream paper backing */}
+      {bgSweepP > 0.001 ? (
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 6,
+            backgroundColor: colors.cardBg,
+            borderRadius: 4,
+            pointerEvents: 'none',
+            ...(bgClip ? {clipPath: bgClip} : {}),
+          }}
+        />
+      ) : null}
+
       <svg
         width="100%"
         height="100%"
@@ -71,22 +107,10 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
         aria-hidden="true"
         style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}
       >
-        {borderVariants[boilSeed].strokePaths.map((p) => {
-          const ev = evolveRoughStroke(p.d, 1);
-          return (
-            <path
-              key={p.key}
-              d={p.d}
-              fill="none"
-              stroke={p.stroke}
-              strokeWidth={p.strokeWidth}
-              strokeDasharray={ev.strokeDasharray}
-              strokeDashoffset={ev.strokeDashoffset}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          );
-        })}
+        <SketchPathGroup
+          strokePaths={borderVariants[boilSeed].strokePaths}
+          progress={outlineP}
+        />
       </svg>
 
       <div
@@ -95,12 +119,12 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          borderBottom: `2px dashed ${colors.pencil}`,
           paddingBottom: compact ? 10 : 14,
         }}
       >
         <div>
-          <div
+          <SketchText
+            progress={stageProgress(headerP, 0, 0.7)}
             style={{
               fontFamily: fonts.hand,
               fontSize: compact ? 20 : 22,
@@ -110,8 +134,9 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
             }}
           >
             Flight Operating Ledger
-          </div>
-          <div
+          </SketchText>
+          <SketchText
+            progress={stageProgress(headerP, 0.22, 1.0)}
             style={{
               fontFamily: fonts.headline,
               fontSize: compact ? 38 : 48,
@@ -121,7 +146,7 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
             }}
           >
             Fixed Flight Cost (180 Seats)
-          </div>
+          </SketchText>
         </div>
         <div
           style={{
@@ -133,26 +158,51 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
             borderRadius: 6,
             padding: '4px 12px',
             transform: 'rotate(-2deg)',
+            visibility: stampP <= 0.001 ? 'hidden' : 'visible',
+            ...(stampClip ? {clipPath: stampClip} : {}),
           }}
         >
-          SUNK BEFORE TAKEOFF
+          <SketchText as="span" progress={stageProgress(stampP, 0.25, 1.0)} style={{display: 'inline-block'}}>
+            SUNK BEFORE TAKEOFF
+          </SketchText>
         </div>
+
+        {/* Dashed header divider drawn left-to-right */}
+        <svg
+          width="100%"
+          height={4}
+          viewBox="0 0 820 4"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          style={{position: 'absolute', left: 0, right: 0, bottom: 0, pointerEvents: 'none'}}
+        >
+          <DrawLine
+            x1={0}
+            y1={2}
+            x2={820}
+            y2={2}
+            stroke={colors.pencil}
+            strokeWidth={2.5}
+            strokeDasharray="10 7"
+            progress={dividerP}
+          />
+        </svg>
       </div>
 
       <div style={{position: 'relative', display: 'flex', flexDirection: 'column', gap: compact ? 10 : 14}}>
         {FIXED_COST_ITEMS.map((item, idx) => {
           const itemProgress = Math.max(0, Math.min(1, clamped - idx));
-          const barWidthPct = (item.sharePct / 35) * 100 * itemProgress;
+          const rowTextP = stageProgress(itemProgress, 0, 0.72);
+          const barWidthPct = (item.sharePct / 35) * 100 * stageProgress(itemProgress, 0.15, 1.0);
 
           return (
             <div
               key={item.id}
               style={{
-                opacity: itemProgress,
-                transform: `translateX(${((1 - itemProgress) * 16).toFixed(2)}px)`,
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 5,
+                visibility: itemProgress <= 0.001 ? 'hidden' : 'visible',
               }}
             >
               <div
@@ -163,18 +213,24 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
                   gap: 12,
                 }}
               >
-                <span
+                <SketchText
+                  as="span"
+                  progress={stageProgress(rowTextP, 0, 0.8)}
                   style={{
+                    display: 'inline-block',
                     fontFamily: fonts.hand,
                     fontSize: compact ? 24 : 29,
                     color: colors.ink,
                   }}
                 >
                   {compact ? item.shortLabel : item.label}
-                </span>
+                </SketchText>
                 <div style={{display: 'flex', alignItems: 'baseline', gap: 14}}>
-                  <span
+                  <SketchText
+                    as="span"
+                    progress={stageProgress(rowTextP, 0.35, 0.9)}
                     style={{
+                      display: 'inline-block',
                       fontFamily: fonts.hand,
                       fontSize: compact ? 19 : 22,
                       color: colors.inkMuted,
@@ -182,9 +238,12 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
                     }}
                   >
                     {item.sharePct}%
-                  </span>
-                  <span
+                  </SketchText>
+                  <SketchText
+                    as="span"
+                    progress={stageProgress(rowTextP, 0.45, 1.0)}
                     style={{
+                      display: 'inline-block',
                       fontFamily: fonts.number,
                       fontSize: compact ? 22 : 26,
                       fontWeight: 700,
@@ -195,7 +254,7 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
                     }}
                   >
                     {formatCents(item.amountCents, {showDecimals: false})}
-                  </span>
+                  </SketchText>
                 </div>
               </div>
 
@@ -223,11 +282,10 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
         })}
       </div>
 
-      {showTotal ? (
+      {effectiveTotalP > 0.001 ? (
         <div
           style={{
             position: 'relative',
-            borderTop: `3px solid ${colors.red}`,
             marginTop: 6,
             paddingTop: compact ? 12 : 16,
             display: 'flex',
@@ -235,8 +293,22 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
             alignItems: 'center',
           }}
         >
-          <span
+          <div
+            aria-hidden="true"
             style={{
+              position: 'absolute',
+              left: 0,
+              top: 0,
+              height: 3,
+              width: `${(stageProgress(effectiveTotalP, 0, 0.5) * 100).toFixed(1)}%`,
+              backgroundColor: colors.red,
+            }}
+          />
+          <SketchText
+            as="span"
+            progress={stageProgress(effectiveTotalP, 0.15, 0.78)}
+            style={{
+              display: 'inline-block',
               fontFamily: fonts.hand,
               fontSize: compact ? 26 : 30,
               letterSpacing: '0.06em',
@@ -244,7 +316,7 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
             }}
           >
             TOTAL FIXED COST
-          </span>
+          </SketchText>
           <div style={{position: 'relative', display: 'inline-block'}}>
             <svg
               width={260}
@@ -262,14 +334,17 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
                 height={12}
                 color={colors.red}
                 opacity={0.35}
-                progress={1}
+                progress={effectiveTotalP}
                 boilSeed={boilSeed}
                 strokeWidth={12}
               />
             </svg>
-            <span
+            <SketchText
+              as="span"
+              progress={stageProgress(effectiveTotalP, 0.25, 1.0)}
               style={{
                 position: 'relative',
+                display: 'inline-block',
                 fontFamily: fonts.number,
                 fontSize: compact ? 36 : 46,
                 fontWeight: 700,
@@ -278,12 +353,12 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
               }}
             >
               {formatCents(FIXED_COST_CENTS)}
-            </span>
+            </SketchText>
           </div>
         </div>
       ) : null}
 
-      {showPerSeat ? (
+      {effectivePerSeatP > 0.001 ? (
         <div
           style={{
             position: 'relative',
@@ -294,19 +369,26 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
+            ...(perSeatClip ? {clipPath: perSeatClip} : {}),
           }}
         >
-          <span
+          <SketchText
+            as="span"
+            progress={stageProgress(effectivePerSeatP, 0.2, 0.8)}
             style={{
+              display: 'inline-block',
               fontFamily: fonts.hand,
               fontSize: compact ? 22 : 26,
               color: colors.ink,
             }}
           >
             $32,400 ÷ 180 SEATS
-          </span>
-          <span
+          </SketchText>
+          <SketchText
+            as="span"
+            progress={stageProgress(effectivePerSeatP, 0.4, 1.0)}
             style={{
+              display: 'inline-block',
               fontFamily: fonts.number,
               fontSize: compact ? 26 : 32,
               fontWeight: 700,
@@ -315,7 +397,7 @@ export const FlightReceipt: React.FC<FlightReceiptProps> = ({
             }}
           >
             {formatCents(AVG_COST_PER_SEAT_CENTS, {showDecimals: false})} / seat avg
-          </span>
+          </SketchText>
         </div>
       ) : null}
     </div>

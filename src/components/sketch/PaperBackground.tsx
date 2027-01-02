@@ -5,9 +5,11 @@ import {DRAWN_LOGIC_BRAND} from '../../config/drawnLogicBrand';
 import {SKETCH_THEME} from '../../config/sketchTheme';
 import type {BoilSeed} from '../../lib/drawnLogicAnimation';
 import {SketchAnnotation} from './SketchAnnotation';
+import {SketchText} from './SketchText';
 
 export interface PaperBackgroundProps {
   readonly actTag?: string;
+  readonly actTagDrawProgress?: number;
   readonly episodeLabel?: string;
   readonly footerLabel?: string;
   readonly progress?: number; // 0..1
@@ -18,6 +20,7 @@ export interface PaperBackgroundProps {
 
 export const PaperBackground: React.FC<PaperBackgroundProps> = ({
   actTag,
+  actTagDrawProgress = 1,
   episodeLabel,
   footerLabel,
   progress,
@@ -92,14 +95,17 @@ export const PaperBackground: React.FC<PaperBackgroundProps> = ({
                   height={14}
                   color={colors.amber}
                   opacity={0.42}
-                  progress={1}
+                  progress={actTagDrawProgress}
                   boilSeed={boilSeed}
                   strokeWidth={14}
                 />
               </svg>
-              <span
+              <SketchText
+                as="span"
+                progress={actTagDrawProgress}
                 style={{
                   position: 'relative',
+                  display: 'inline-block',
                   fontFamily: fonts.hand,
                   fontSize: portrait ? 30 : 28,
                   letterSpacing: '0.08em',
@@ -108,7 +114,7 @@ export const PaperBackground: React.FC<PaperBackgroundProps> = ({
                 }}
               >
                 {actTag}
-              </span>
+              </SketchText>
             </div>
           ) : (
             <div />

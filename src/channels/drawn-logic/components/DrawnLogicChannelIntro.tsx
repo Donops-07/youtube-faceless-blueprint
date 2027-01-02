@@ -4,21 +4,22 @@ import {
   Audio,
   Img,
   interpolate,
-  spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
 import {ErrorBoundary} from '../../../components/ErrorBoundary';
 import {PaperBackground} from '../../../components/sketch/PaperBackground';
+import {SketchPathGroup} from '../../../components/sketch/SketchPathGroup';
+import {SketchText} from '../../../components/sketch/SketchText';
 import {SKETCH_THEME} from '../../../config/sketchTheme';
+import {getFillSweepClipPath} from '../../../lib/drawEngine';
 import type {BoilSeed} from '../../../lib/drawnLogicAnimation';
 import {
   buildBoilVariants,
   buildRoughEllipsePaths,
   buildRoughHighlighterPath,
   buildRoughLinePaths,
-  evolveRoughStroke,
 } from '../../../lib/roughPaths';
 import {SKETCH_FONTS} from '../../../lib/sketchFonts';
 
@@ -74,7 +75,7 @@ export const DrawnLogicChannelIntro: React.FC<DrawnLogicChannelIntroProps> = ({
   fadeOut = true,
 }) => {
   const frame = useCurrentFrame();
-  const {fps, durationInFrames} = useVideoConfig();
+  const {durationInFrames} = useVideoConfig();
   const boilSeed = (1 + (Math.floor(frame / 5) % 3)) as BoilSeed;
 
   // Hand-drawn double ink circle around logo
@@ -185,27 +186,20 @@ export const DrawnLogicChannelIntro: React.FC<DrawnLogicChannelIntroProps> = ({
     []
   );
 
-  // Frames 0-22: logo pop-in + circle draw-on + margin arrows
-  const logoSpring = spring({frame, fps, config: {damping: 12, stiffness: 155}});
-  const logoScale = interpolate(logoSpring, [0, 1], [0.7, 1], CLAMP);
-  const logoOpacity = interpolate(frame, [0, 10], [0, 1], CLAMP);
+  // Frames 0-26: circle draw-on + sequential margin arrows + diagonal logo fill sweep
   const circleProgress = interpolate(frame, [2, 22], [0, 1], CLAMP);
   const arrowProgress = interpolate(frame, [6, 26], [0, 1], CLAMP);
+  const logoSweepProgress = interpolate(frame, [8, 22], [0, 1], CLAMP);
+  const logoClip = getFillSweepClipPath(logoSweepProgress, 'diag');
 
-  // Frames 12-42: headline + amber highlighter sweep
-  const titleSpring = spring({
-    frame: Math.max(0, frame - 12),
-    fps,
-    config: {damping: 14, stiffness: 140},
-  });
-  const titleOpacity = interpolate(frame, [12, 22], [0, 1], CLAMP);
-  const titleY = interpolate(titleSpring, [0, 1], [28, 0], CLAMP);
+  // Frames 12-42: headline left-to-right ink write + amber highlighter sweep
+  const titleWriteProgress = interpolate(frame, [12, 30], [0, 1], CLAMP);
   const highlightProgress = interpolate(frame, [18, 42], [0, 1], CLAMP);
 
-  // Frames 28-62: tagline + optional episode tag
-  const taglineOpacity = interpolate(frame, [28, 44], [0, 1], CLAMP);
-  const taglineY = interpolate(frame, [28, 44], [14, 0], CLAMP);
-  const epTagOpacity = interpolate(frame, [38, 52], [0, 1], CLAMP);
+  // Frames 28-54: tagline + optional episode tag ink write
+  const taglineWriteProgress = interpolate(frame, [28, 48], [0, 1], CLAMP);
+  const epTagProgress = interpolate(frame, [38, 54], [0, 1], CLAMP);
+  const epTagClip = getFillSweepClipPath(epTagProgress, 'ltr');
 
   // Frames 68-84: gentle push + fade-out
   const cameraScale = interpolate(frame, [68, durationInFrames - 1], [1, 1.03], CLAMP);
@@ -224,7 +218,7 @@ export const DrawnLogicChannelIntro: React.FC<DrawnLogicChannelIntroProps> = ({
         <Audio src={staticFile('drawn-logic/brand/sfx_channel_intro.wav')} volume={0.85} />
       ) : null}
 
-      {/* Margin sketched arrows */}
+      {/* Margin sketched arrows (sequential shaft -> barb 1 -> barb 2) */}
       <svg
         aria-hidden="true"
         width={SKETCH_THEME.layout.width}
@@ -232,26 +226,11 @@ export const DrawnLogicChannelIntro: React.FC<DrawnLogicChannelIntroProps> = ({
         viewBox={`0 0 ${SKETCH_THEME.layout.width} ${SKETCH_THEME.layout.height}`}
         style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}
       >
-        {arrowVariants[boilSeed].map((entry) => {
-          const evolved = evolveRoughStroke(entry.d, arrowProgress);
-          if (!evolved.visible) {
-            return null;
-          }
-          return (
-            <path
-              key={entry.key}
-              d={entry.d}
-              stroke={entry.stroke}
-              strokeWidth={entry.strokeWidth}
-              strokeOpacity={0.62}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              fill="none"
-              strokeDasharray={evolved.strokeDasharray}
-              strokeDashoffset={evolved.strokeDashoffset}
-            />
-          );
-        })}
+        <SketchPathGroup
+          strokePaths={arrowVariants[boilSeed]}
+          progress={arrowProgress}
+          strokeOpacity={0.62}
+        />
       </svg>
 
       {/* Main centered lockup */}
@@ -287,8 +266,8 @@ export const DrawnLogicChannelIntro: React.FC<DrawnLogicChannelIntroProps> = ({
               borderRadius: '50%',
               overflow: 'hidden',
               backgroundColor: SKETCH_THEME.colors.paper,
-              opacity: logoOpacity,
-              transform: `scale(${logoScale})`,
+              visibility: logoSweepProgress <= 0.001 ? 'hidden' : 'visible',
+              ...(logoClip ? {clipPath: logoClip} : {}),
             }}
           >
             <Img
@@ -311,30 +290,18 @@ export const DrawnLogicChannelIntro: React.FC<DrawnLogicChannelIntroProps> = ({
             viewBox="0 0 272 272"
             style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}
           >
-            {circleVariants[boilSeed].map((entry) => {
-              const evolved = evolveRoughStroke(entry.d, circleProgress);
-              if (!evolved.visible) {
-                return null;
-              }
-              return (
-                <path
-                  key={entry.key}
-                  d={entry.d}
-                  stroke={entry.stroke}
-                  strokeWidth={entry.strokeWidth}
-                  strokeLinecap="round"
-                  fill="none"
-                  strokeDasharray={evolved.strokeDasharray}
-                  strokeDashoffset={evolved.strokeDashoffset}
-                />
-              );
-            })}
+            <SketchPathGroup
+              strokePaths={circleVariants[boilSeed]}
+              progress={circleProgress}
+            />
           </svg>
         </div>
 
         {/* Bold Caveat title + sweeping amber highlighter bar */}
         <div style={{position: 'relative', display: 'inline-block', padding: '0 24px'}}>
-          <h1
+          <SketchText
+            as="h1"
+            progress={titleWriteProgress}
             style={{
               margin: 0,
               position: 'relative',
@@ -346,12 +313,10 @@ export const DrawnLogicChannelIntro: React.FC<DrawnLogicChannelIntroProps> = ({
               letterSpacing: '0.04em',
               color: SKETCH_THEME.colors.ink,
               textTransform: 'uppercase',
-              opacity: titleOpacity,
-              transform: `translateY(${titleY}px)`,
             }}
           >
             {brandName}
-          </h1>
+          </SketchText>
 
           <svg
             aria-hidden="true"
@@ -364,31 +329,19 @@ export const DrawnLogicChannelIntro: React.FC<DrawnLogicChannelIntroProps> = ({
               overflow: 'visible',
             }}
           >
-            {highlighterVariants[boilSeed].map((entry) => {
-              const evolved = evolveRoughStroke(entry.d, highlightProgress);
-              if (!evolved.visible) {
-                return null;
-              }
-              return (
-                <path
-                  key={entry.key}
-                  d={entry.d}
-                  stroke={entry.stroke}
-                  strokeWidth={entry.strokeWidth}
-                  strokeOpacity={0.45}
-                  strokeLinecap="round"
-                  fill="none"
-                  strokeDasharray={evolved.strokeDasharray}
-                  strokeDashoffset={evolved.strokeDashoffset}
-                />
-              );
-            })}
+            <SketchPathGroup
+              strokePaths={highlighterVariants[boilSeed]}
+              progress={highlightProgress}
+              strokeOpacity={0.45}
+            />
           </svg>
         </div>
 
         {/* Tagline */}
         {hasTagline ? (
-          <p
+          <SketchText
+            as="p"
+            progress={taglineWriteProgress}
             style={{
               margin: '6px 0 0 0',
               fontFamily: SKETCH_FONTS.hand,
@@ -396,12 +349,10 @@ export const DrawnLogicChannelIntro: React.FC<DrawnLogicChannelIntroProps> = ({
               letterSpacing: '0.08em',
               color: SKETCH_THEME.colors.ink,
               textTransform: 'uppercase',
-              opacity: taglineOpacity,
-              transform: `translateY(${taglineY}px)`,
             }}
           >
             {tagline}
-          </p>
+          </SketchText>
         ) : null}
 
         {/* Optional episode pill badge */}
@@ -419,7 +370,8 @@ export const DrawnLogicChannelIntro: React.FC<DrawnLogicChannelIntroProps> = ({
               letterSpacing: '0.12em',
               color: SKETCH_THEME.colors.ink,
               textTransform: 'uppercase',
-              opacity: epTagOpacity,
+              visibility: epTagProgress <= 0.001 ? 'hidden' : 'visible',
+              ...(epTagClip ? {clipPath: epTagClip} : {}),
             }}
           >
             {episodeTag}

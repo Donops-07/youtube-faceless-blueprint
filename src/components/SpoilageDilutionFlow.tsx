@@ -1,11 +1,17 @@
 import React, {useMemo} from 'react';
 import {DRAWN_AIRPLANE_THEME, TABULAR_NUMS} from '../config/drawnAirplaneTheme';
 import type {BoilSeed} from '../lib/drawnLogicAnimation';
+import {getFillSweepClipPath, stageProgress} from '../lib/drawEngine';
 import {buildBoilVariants, buildCurvedArrowData, buildRoughRectPaths} from '../lib/roughPaths';
+import {DrawRect, DrawSvgText} from './sketch/SketchDrawSvg';
+import {SketchPathGroup} from './sketch/SketchPathGroup';
+import {SketchText} from './sketch/SketchText';
 
 export interface SpoilageDilutionFlowProps {
   readonly activeFocus: 'spoilage' | 'dilution' | 'both';
   readonly revealProgress?: number;
+  readonly leftDrawProgress?: number;
+  readonly rightDrawProgress?: number;
   readonly compact?: boolean;
   readonly boilSeed?: BoilSeed;
   readonly style?: React.CSSProperties;
@@ -14,14 +20,42 @@ export interface SpoilageDilutionFlowProps {
 export const SpoilageDilutionFlow: React.FC<SpoilageDilutionFlowProps> = ({
   activeFocus,
   revealProgress = 1,
+  leftDrawProgress,
+  rightDrawProgress,
   compact = false,
   boilSeed = 1,
   style,
 }) => {
   const {colors, fonts} = DRAWN_AIRPLANE_THEME;
-  const clamped = Math.max(0, Math.min(1, revealProgress));
+  const leftP = Math.max(0, Math.min(1, leftDrawProgress ?? revealProgress));
+  const rightP = Math.max(0, Math.min(1, rightDrawProgress ?? revealProgress));
   const leftOpacity = activeFocus === 'dilution' ? 0.36 : 1;
   const rightOpacity = activeFocus === 'spoilage' ? 0.36 : 1;
+
+  // Left card phases
+  const lOutlineP = stageProgress(leftP, 0, 0.62);
+  const lBgP = stageProgress(leftP, 0.22, 0.58);
+  const lHachureP = stageProgress(leftP, 0.36, 0.82);
+  const lHeadP = stageProgress(leftP, 0.3, 0.72);
+  const lBox1P = stageProgress(leftP, 0.42, 0.68);
+  const lArrP = stageProgress(leftP, 0.55, 0.82);
+  const lArrHeadP = stageProgress(leftP, 0.76, 0.92);
+  const lBox2P = stageProgress(leftP, 0.72, 0.95);
+  const lBodyP = stageProgress(leftP, 0.68, 1.0);
+  const lBgClip = getFillSweepClipPath(lBgP, 'diag');
+  const lBadgeClip = getFillSweepClipPath(stageProgress(lHeadP, 0, 0.7), 'ltr');
+
+  // Right card phases
+  const rOutlineP = stageProgress(rightP, 0, 0.62);
+  const rBgP = stageProgress(rightP, 0.22, 0.58);
+  const rHeadP = stageProgress(rightP, 0.3, 0.72);
+  const rBox1P = stageProgress(rightP, 0.42, 0.68);
+  const rArrP = stageProgress(rightP, 0.55, 0.82);
+  const rArrHeadP = stageProgress(rightP, 0.76, 0.92);
+  const rBox2P = stageProgress(rightP, 0.72, 0.95);
+  const rBodyP = stageProgress(rightP, 0.68, 1.0);
+  const rBgClip = getFillSweepClipPath(rBgP, 'diag');
+  const rBadgeClip = getFillSweepClipPath(stageProgress(rHeadP, 0, 0.7), 'ltr');
 
   const sketches = useMemo(() => {
     const leftCard = buildBoilVariants((seed) =>
@@ -82,8 +116,6 @@ export const SpoilageDilutionFlow: React.FC<SpoilageDilutionFlowProps> = ({
         display: 'grid',
         gridTemplateColumns: compact ? '1fr' : '1fr 1fr',
         gap: compact ? 24 : 36,
-        opacity: clamped,
-        transform: `translateY(${((1 - clamped) * 20).toFixed(2)}px)`,
         ...style,
       }}
     >
@@ -91,15 +123,29 @@ export const SpoilageDilutionFlow: React.FC<SpoilageDilutionFlowProps> = ({
       <div
         style={{
           position: 'relative',
-          backgroundColor: colors.cardBg,
           borderRadius: 6,
           padding: compact ? '26px' : '34px 36px',
-          opacity: leftOpacity,
+          opacity: leftP <= 0.001 ? 0 : leftOpacity,
+          visibility: leftP <= 0.001 ? 'hidden' : 'visible',
           display: 'flex',
           flexDirection: 'column',
           gap: 18,
         }}
       >
+        {lBgP > 0.001 ? (
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              inset: 5,
+              backgroundColor: colors.cardBg,
+              borderRadius: 4,
+              pointerEvents: 'none',
+              ...(lBgClip ? {clipPath: lBgClip} : {}),
+            }}
+          />
+        ) : null}
+
         <svg
           width="100%"
           height="100%"
@@ -108,12 +154,13 @@ export const SpoilageDilutionFlow: React.FC<SpoilageDilutionFlowProps> = ({
           aria-hidden="true"
           style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}
         >
-          {sketches.leftCard[boilSeed].fillPaths.map((p) => (
-            <path key={p.key} d={p.d} fill="none" stroke={p.stroke} strokeWidth={p.strokeWidth} opacity={0.5} />
-          ))}
-          {sketches.leftCard[boilSeed].strokePaths.map((p) => (
-            <path key={p.key} d={p.d} fill="none" stroke={p.stroke} strokeWidth={p.strokeWidth} strokeLinecap="round" />
-          ))}
+          <SketchPathGroup
+            strokePaths={sketches.leftCard[boilSeed].strokePaths}
+            fillPaths={sketches.leftCard[boilSeed].fillPaths}
+            progress={lOutlineP}
+            fillProgress={lHachureP}
+            fillOpacity={0.5}
+          />
         </svg>
 
         <div style={{position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
@@ -126,14 +173,21 @@ export const SpoilageDilutionFlow: React.FC<SpoilageDilutionFlowProps> = ({
               backgroundColor: colors.paper,
               borderRadius: 6,
               padding: '2px 12px',
+              visibility: stageProgress(lHeadP, 0, 0.7) <= 0.001 ? 'hidden' : 'visible',
+              ...(lBadgeClip ? {clipPath: lBadgeClip} : {}),
             }}
           >
-            ENEMY 01 · SPOILAGE
+            <SketchText as="span" progress={stageProgress(lHeadP, 0.12, 0.8)} style={{display: 'inline-block'}}>
+              ENEMY 01 · SPOILAGE
+            </SketchText>
           </span>
-          <span style={{fontFamily: fonts.hand, fontSize: 19, color: colors.inkMuted}}>DOOR CLOSES</span>
+          <SketchText as="span" progress={stageProgress(lHeadP, 0.35, 1.0)} style={{display: 'inline-block', fontFamily: fonts.hand, fontSize: 19, color: colors.inkMuted}}>
+            DOOR CLOSES
+          </SketchText>
         </div>
 
-        <div
+        <SketchText
+          progress={stageProgress(lHeadP, 0.25, 1.0)}
           style={{
             position: 'relative',
             fontFamily: fonts.headline,
@@ -145,7 +199,7 @@ export const SpoilageDilutionFlow: React.FC<SpoilageDilutionFlowProps> = ({
           }}
         >
           Empty Seat = <span style={{color: colors.red}}>$0</span>
-        </div>
+        </SketchText>
 
         <svg width="100%" viewBox="0 0 460 116" style={{display: 'block', position: 'relative'}} aria-hidden="true">
           <defs>
@@ -154,48 +208,66 @@ export const SpoilageDilutionFlow: React.FC<SpoilageDilutionFlowProps> = ({
               <stop offset="100%" stopColor={colors.red} />
             </linearGradient>
           </defs>
-          <rect x={14} y={24} width={98} height={68} rx={8} fill={colors.paper} stroke={colors.ink} strokeWidth={2.6} />
-          <text x={63} y={54} textAnchor="middle" fontFamily={fonts.hand} fontSize={18} fill={colors.skyPen}>
+          <DrawRect x={14} y={24} width={98} height={68} rx={8} fill={colors.paper} stroke={colors.ink} strokeWidth={2.6} progress={lBox1P} />
+          <DrawSvgText x={63} y={54} clipX={16} clipY={30} clipWidth={94} clipHeight={32} progress={stageProgress(lBox1P, 0.4, 1.0)} textAnchor="middle" fontFamily={fonts.hand} fontSize={18} fill={colors.skyPen}>
             SEAT
-          </text>
-          <text x={63} y={77} textAnchor="middle" fontFamily={fonts.hand} fontSize={19} fill={colors.ink}>
+          </DrawSvgText>
+          <DrawSvgText x={63} y={77} clipX={16} clipY={54} clipWidth={94} clipHeight={32} progress={stageProgress(lBox1P, 0.55, 1.0)} textAnchor="middle" fontFamily={fonts.hand} fontSize={19} fill={colors.ink}>
             UNSOLD
-          </text>
+          </DrawSvgText>
 
-          {sketches.leftArrow[boilSeed].shaftPaths.map((p) => (
-            <path key={p.key} d={p.d} fill="none" stroke="url(#sd-grad-l)" strokeWidth={p.strokeWidth} strokeLinecap="round" />
-          ))}
-          {sketches.leftArrow[boilSeed].headPaths.map((p) => (
-            <path key={p.key} d={p.d} fill="none" stroke={colors.red} strokeWidth={p.strokeWidth} strokeLinecap="round" />
-          ))}
-          <text x={228} y={28} textAnchor="middle" fontFamily={fonts.hand} fontSize={17} fill={colors.inkMuted}>
+          <SketchPathGroup
+            strokePaths={sketches.leftArrow[boilSeed].shaftPaths}
+            progress={lArrP}
+            strokeColorOverride="url(#sd-grad-l)"
+          />
+          <SketchPathGroup
+            strokePaths={sketches.leftArrow[boilSeed].headPaths}
+            progress={lArrHeadP}
+            strokeColorOverride={colors.red}
+          />
+          <DrawSvgText x={228} y={28} clipX={170} clipY={6} clipWidth={116} clipHeight={30} progress={lArrP} textAnchor="middle" fontFamily={fonts.hand} fontSize={17} fill={colors.inkMuted}>
             TAKEOFF
-          </text>
+          </DrawSvgText>
 
-          <rect x={348} y={24} width={98} height={68} rx={8} fill={colors.redTint} stroke={colors.red} strokeWidth={2.6} />
-          <text x={397} y={68} textAnchor="middle" fontFamily={fonts.number} fontSize={32} fontWeight={700} fill={colors.red} style={TABULAR_NUMS}>
+          <DrawRect x={348} y={24} width={98} height={68} rx={8} fill={colors.redTint} stroke={colors.red} strokeWidth={2.6} progress={lBox2P} />
+          <DrawSvgText x={397} y={68} clipX={352} clipY={32} clipWidth={90} clipHeight={50} progress={stageProgress(lBox2P, 0.4, 1.0)} textAnchor="middle" fontFamily={fonts.number} fontSize={32} fontWeight={700} fill={colors.red} style={TABULAR_NUMS}>
             $0
-          </text>
+          </DrawSvgText>
         </svg>
 
-        <div style={{position: 'relative', fontFamily: fonts.hand, fontSize: compact ? 23 : 26, color: colors.ink, lineHeight: 1.32}}>
+        <SketchText progress={lBodyP} style={{position: 'relative', fontFamily: fonts.hand, fontSize: compact ? 23 : 26, color: colors.ink, lineHeight: 1.32}}>
           Once the jet bridge pulls back, an unsold seat expires forever — you can&apos;t sell it tomorrow.
-        </div>
+        </SketchText>
       </div>
 
       {/* Right: DILUTION */}
       <div
         style={{
           position: 'relative',
-          backgroundColor: colors.cardBg,
           borderRadius: 6,
           padding: compact ? '26px' : '34px 36px',
-          opacity: rightOpacity,
+          opacity: rightP <= 0.001 ? 0 : rightOpacity,
+          visibility: rightP <= 0.001 ? 'hidden' : 'visible',
           display: 'flex',
           flexDirection: 'column',
           gap: 18,
         }}
       >
+        {rBgP > 0.001 ? (
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              inset: 5,
+              backgroundColor: colors.cardBg,
+              borderRadius: 4,
+              pointerEvents: 'none',
+              ...(rBgClip ? {clipPath: rBgClip} : {}),
+            }}
+          />
+        ) : null}
+
         <svg
           width="100%"
           height="100%"
@@ -204,9 +276,10 @@ export const SpoilageDilutionFlow: React.FC<SpoilageDilutionFlowProps> = ({
           aria-hidden="true"
           style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}
         >
-          {sketches.rightCard[boilSeed].strokePaths.map((p) => (
-            <path key={p.key} d={p.d} fill="none" stroke={p.stroke} strokeWidth={p.strokeWidth} strokeLinecap="round" />
-          ))}
+          <SketchPathGroup
+            strokePaths={sketches.rightCard[boilSeed].strokePaths}
+            progress={rOutlineP}
+          />
         </svg>
 
         <div style={{position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
@@ -219,14 +292,21 @@ export const SpoilageDilutionFlow: React.FC<SpoilageDilutionFlowProps> = ({
               backgroundColor: colors.amberHighlight,
               borderRadius: 6,
               padding: '2px 12px',
+              visibility: stageProgress(rHeadP, 0, 0.7) <= 0.001 ? 'hidden' : 'visible',
+              ...(rBadgeClip ? {clipPath: rBadgeClip} : {}),
             }}
           >
-            ENEMY 02 · DILUTION
+            <SketchText as="span" progress={stageProgress(rHeadP, 0.12, 0.8)} style={{display: 'inline-block'}}>
+              ENEMY 02 · DILUTION
+            </SketchText>
           </span>
-          <span style={{fontFamily: fonts.hand, fontSize: 19, color: colors.inkMuted}}>NO FARE CAPS</span>
+          <SketchText as="span" progress={stageProgress(rHeadP, 0.35, 1.0)} style={{display: 'inline-block', fontFamily: fonts.hand, fontSize: 19, color: colors.inkMuted}}>
+            NO FARE CAPS
+          </SketchText>
         </div>
 
-        <div
+        <SketchText
+          progress={stageProgress(rHeadP, 0.25, 1.0)}
           style={{
             position: 'relative',
             fontFamily: fonts.headline,
@@ -238,7 +318,7 @@ export const SpoilageDilutionFlow: React.FC<SpoilageDilutionFlowProps> = ({
           }}
         >
           $140 vs $680 = <span style={{color: colors.red}}>-$540</span>
-        </div>
+        </SketchText>
 
         <svg width="100%" viewBox="0 0 460 116" style={{display: 'block', position: 'relative'}} aria-hidden="true">
           <defs>
@@ -247,33 +327,37 @@ export const SpoilageDilutionFlow: React.FC<SpoilageDilutionFlowProps> = ({
               <stop offset="100%" stopColor={colors.red} />
             </linearGradient>
           </defs>
-          <rect x={14} y={24} width={114} height={68} rx={8} fill={colors.amberHighlight} stroke={colors.ink} strokeWidth={2.6} />
-          <text x={71} y={48} textAnchor="middle" fontFamily={fonts.hand} fontSize={16} fill={colors.ink}>
+          <DrawRect x={14} y={24} width={114} height={68} rx={8} fill={colors.amberHighlight} stroke={colors.ink} strokeWidth={2.6} progress={rBox1P} />
+          <DrawSvgText x={71} y={48} clipX={18} clipY={28} clipWidth={106} clipHeight={28} progress={stageProgress(rBox1P, 0.4, 1.0)} textAnchor="middle" fontFamily={fonts.hand} fontSize={16} fill={colors.ink}>
             WILL PAY
-          </text>
-          <text x={71} y={79} textAnchor="middle" fontFamily={fonts.number} fontSize={28} fontWeight={700} fill={colors.ink} style={TABULAR_NUMS}>
+          </DrawSvgText>
+          <DrawSvgText x={71} y={79} clipX={18} clipY={50} clipWidth={106} clipHeight={38} progress={stageProgress(rBox1P, 0.55, 1.0)} textAnchor="middle" fontFamily={fonts.number} fontSize={28} fontWeight={700} fill={colors.ink} style={TABULAR_NUMS}>
             $680
-          </text>
+          </DrawSvgText>
 
-          {sketches.rightArrow[boilSeed].shaftPaths.map((p) => (
-            <path key={p.key} d={p.d} fill="none" stroke="url(#sd-grad-r)" strokeWidth={p.strokeWidth} strokeLinecap="round" />
-          ))}
-          {sketches.rightArrow[boilSeed].headPaths.map((p) => (
-            <path key={p.key} d={p.d} fill="none" stroke={colors.red} strokeWidth={p.strokeWidth} strokeLinecap="round" />
-          ))}
-          <text x={232} y={102} textAnchor="middle" fontFamily={fonts.hand} fontSize={17} fill={colors.ink}>
+          <SketchPathGroup
+            strokePaths={sketches.rightArrow[boilSeed].shaftPaths}
+            progress={rArrP}
+            strokeColorOverride="url(#sd-grad-r)"
+          />
+          <SketchPathGroup
+            strokePaths={sketches.rightArrow[boilSeed].headPaths}
+            progress={rArrHeadP}
+            strokeColorOverride={colors.red}
+          />
+          <DrawSvgText x={232} y={102} clipX={156} clipY={80} clipWidth={152} clipHeight={30} progress={rArrP} textAnchor="middle" fontFamily={fonts.hand} fontSize={17} fill={colors.ink}>
             BUYS AT $140
-          </text>
+          </DrawSvgText>
 
-          <rect x={346} y={24} width={100} height={68} rx={8} fill={colors.redTint} stroke={colors.red} strokeWidth={2.6} />
-          <text x={396} y={68} textAnchor="middle" fontFamily={fonts.number} fontSize={26} fontWeight={700} fill={colors.red} style={TABULAR_NUMS}>
+          <DrawRect x={346} y={24} width={100} height={68} rx={8} fill={colors.redTint} stroke={colors.red} strokeWidth={2.6} progress={rBox2P} />
+          <DrawSvgText x={396} y={68} clipX={350} clipY={34} clipWidth={92} clipHeight={46} progress={stageProgress(rBox2P, 0.4, 1.0)} textAnchor="middle" fontFamily={fonts.number} fontSize={26} fontWeight={700} fill={colors.red} style={TABULAR_NUMS}>
             -$540
-          </text>
+          </DrawSvgText>
         </svg>
 
-        <div style={{position: 'relative', fontFamily: fonts.hand, fontSize: compact ? 23 : 26, color: colors.ink, lineHeight: 1.32}}>
+        <SketchText progress={rBodyP} style={{position: 'relative', fontFamily: fonts.hand, fontSize: compact ? 23 : 26, color: colors.ink, lineHeight: 1.32}}>
           If every seat stayed cheap, urgent buyers pay $140 instead of $680 — leaving $540 on the table.
-        </div>
+        </SketchText>
       </div>
     </div>
   );

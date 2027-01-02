@@ -4,7 +4,6 @@ import {
   Audio,
   Easing,
   interpolate,
-  spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
@@ -24,6 +23,8 @@ import {SpoilageDilutionFlow} from '../components/SpoilageDilutionFlow';
 import {SubscribeOutroCard} from '../components/SubscribeOutroCard';
 import {PaperBackground} from '../components/sketch/PaperBackground';
 import {SfxCue} from '../components/sketch/SfxCue';
+import {SketchCard} from '../components/sketch/SketchCard';
+import {SketchText} from '../components/sketch/SketchText';
 import {CLAMP, DRAWN_AIRPLANE_THEME, TABULAR_NUMS} from '../config/drawnAirplaneTheme';
 import {EXPLAINER_TIMELINE, TRANSCRIPT} from '../data/airplaneTimeline';
 import {
@@ -37,27 +38,30 @@ import {
   getRevenueAtSeatCount,
   type FareBucketCode,
 } from '../data/flightMath';
+import {drawProgress} from '../lib/drawEngine';
 import {getBoilSeed} from '../lib/drawnLogicAnimation';
 
 function getActInfo(frame: number): {
   readonly act: 1 | 2 | 3 | 4;
   readonly tag: string;
+  readonly startFrame: number;
 } {
   const {acts} = EXPLAINER_TIMELINE;
   if (frame < acts.act2.startFrame) {
-    return {act: 1, tag: 'Act 1 · The $540 Paradox'};
+    return {act: 1, tag: 'Act 1 · The $540 Paradox', startFrame: acts.act1.startFrame};
   }
   if (frame < acts.act3.startFrame) {
-    return {act: 2, tag: 'Act 2 · The $32,400 Wall'};
+    return {act: 2, tag: 'Act 2 · The $32,400 Wall', startFrame: acts.act2.startFrame};
   }
   if (frame < acts.act4.startFrame) {
-    return {act: 3, tag: 'Act 3 · Seat-Map Math'};
+    return {act: 3, tag: 'Act 3 · Seat-Map Math', startFrame: acts.act3.startFrame};
   }
-  return {act: 4, tag: 'Act 4 · The Revenue Twist'};
+  return {act: 4, tag: 'Act 4 · The Revenue Twist', startFrame: acts.act4.startFrame};
 }
 
 function computeAct3BookingState(frame: number): {
   readonly soldSeats: number;
+  readonly soldSeatsExact: number;
   readonly currentDay: number;
   readonly activeBucket: FareBucketCode | null;
   readonly isDramaticPause143: boolean;
@@ -69,6 +73,7 @@ function computeAct3BookingState(frame: number): {
   if (frame < cues.bucketQStart) {
     return {
       soldSeats: 0,
+      soldSeatsExact: 0,
       currentDay: -90,
       activeBucket: 'Q',
       isDramaticPause143: false,
@@ -81,8 +86,10 @@ function computeAct3BookingState(frame: number): {
       ...CLAMP,
       easing: Easing.out(Easing.cubic),
     });
+    const exact = t * 45;
     return {
-      soldSeats: Math.round(t * 45),
+      soldSeats: Math.round(exact),
+      soldSeatsExact: exact,
       currentDay: interpolate(frame, [cues.bucketQStart, cues.bucketKStart], [-90, -45], CLAMP),
       activeBucket: 'Q',
       isDramaticPause143: false,
@@ -95,8 +102,10 @@ function computeAct3BookingState(frame: number): {
       ...CLAMP,
       easing: Easing.out(Easing.cubic),
     });
+    const exact = 45 + t * 50;
     return {
-      soldSeats: 45 + Math.round(t * 50),
+      soldSeats: Math.round(exact),
+      soldSeatsExact: exact,
       currentDay: interpolate(frame, [cues.bucketKStart, cues.bucketMStart], [-45, -21], CLAMP),
       activeBucket: 'K',
       isDramaticPause143: false,
@@ -109,8 +118,10 @@ function computeAct3BookingState(frame: number): {
       ...CLAMP,
       easing: Easing.out(Easing.cubic),
     });
+    const exact = 95 + t * 30;
     return {
-      soldSeats: 95 + Math.round(t * 30),
+      soldSeats: Math.round(exact),
+      soldSeatsExact: exact,
       currentDay: interpolate(frame, [cues.bucketMStart, cues.bucketBStart], [-21, -10], CLAMP),
       activeBucket: 'M',
       isDramaticPause143: false,
@@ -123,8 +134,10 @@ function computeAct3BookingState(frame: number): {
       ...CLAMP,
       easing: Easing.out(Easing.cubic),
     });
+    const exact = 125 + t * 18;
     return {
-      soldSeats: 125 + Math.round(t * 18),
+      soldSeats: Math.round(exact),
+      soldSeatsExact: exact,
       currentDay: interpolate(frame, [cues.bucketBStart, cues.pause143Start], [-10, -3], CLAMP),
       activeBucket: 'B',
       isDramaticPause143: false,
@@ -135,6 +148,7 @@ function computeAct3BookingState(frame: number): {
   if (frame < cues.bucketYStart) {
     return {
       soldSeats: 143,
+      soldSeatsExact: 143,
       currentDay: -3,
       activeBucket: 'B',
       isDramaticPause143: true,
@@ -144,16 +158,21 @@ function computeAct3BookingState(frame: number): {
   }
 
   let soldSeats = 143;
+  let soldSeatsExact = 143;
   if (frame < cues.seat148Frame) {
     const step = interpolate(frame, [cues.bucketYStart, cues.seat148Frame], [0, 5], CLAMP);
     soldSeats = Math.min(148, 143 + Math.min(5, Math.floor(step) + (step > 0.2 ? 1 : 0)));
+    soldSeatsExact = Math.min(148, 143 + step);
   } else if (frame < cues.seat149Frame) {
     soldSeats = 148;
+    soldSeatsExact = 148;
   } else if (frame < cues.seat153Frame) {
     const afterFlip = interpolate(frame, [cues.seat149Frame, cues.seat153Frame - 18], [0, 4], CLAMP);
     soldSeats = Math.min(SOLD_SEATS, 149 + Math.floor(afterFlip));
+    soldSeatsExact = Math.min(SOLD_SEATS, 149 + afterFlip);
   } else {
     soldSeats = SOLD_SEATS;
+    soldSeatsExact = SOLD_SEATS;
   }
 
   const breakEvenFlash =
@@ -165,6 +184,7 @@ function computeAct3BookingState(frame: number): {
 
   return {
     soldSeats,
+    soldSeatsExact,
     currentDay: interpolate(frame, [cues.bucketYStart, cues.seat153Frame], [-3, 0], CLAMP),
     activeBucket: soldSeats >= SOLD_SEATS ? null : getBucketForSeatIndex(Math.min(SOLD_SEATS, soldSeats + 1)),
     isDramaticPause143: false,
@@ -194,6 +214,7 @@ const AirplaneSeatExplainerScene: React.FC = () => {
           <PaperBackground
             showBrandLogo
             actTag={actInfo.tag}
+            actTagDrawProgress={drawProgress(frame, actInfo.startFrame, 18)}
             episodeLabel="Drawn Logic · 180-Seat Math"
             progress={overallProgress}
             boilSeed={boilSeed}
@@ -212,17 +233,32 @@ const AirplaneSeatExplainerScene: React.FC = () => {
             {frame < cues.receiptStart ? (
               <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24}}>
                 <div style={{textAlign: 'center'}}>
-                  <div style={{fontFamily: fonts.hand, fontSize: 26, letterSpacing: '0.08em', color: colors.inkMuted}}>
+                  <SketchText
+                    progress={drawProgress(frame, acts.act2.startFrame, 18)}
+                    style={{fontFamily: fonts.hand, fontSize: 26, letterSpacing: '0.08em', color: colors.inkMuted}}
+                  >
                     SINGLE-AISLE NARROWBODY · 30 ROWS × 6 SEATS
-                  </div>
-                  <h2 style={{margin: '6px 0 0', fontFamily: fonts.headline, fontSize: 78, fontWeight: 700, color: colors.ink}}>
+                  </SketchText>
+                  <SketchText
+                    as="h2"
+                    progress={drawProgress(frame, acts.act2.startFrame + 4, 20)}
+                    style={{margin: '6px 0 0', fontFamily: fonts.headline, fontSize: 78, fontWeight: 700, color: colors.ink}}
+                  >
                     Imagine Running One <span style={{color: colors.skyPen, fontFamily: fonts.number, fontSize: 64}}>180-Seat</span> Flight Yourself
-                  </h2>
+                  </SketchText>
                 </div>
                 {frame < acts.act2.startFrame + 136 ? (
                   <CruisingJetSimulation frame={Math.max(0, frame - acts.act2.startFrame)} boilSeed={boilSeed} />
                 ) : (
-                  <SeatGrid mode="wireframe" soldSeats={0} orientation="horizontal" width={1500} height={460} boilSeed={boilSeed} />
+                  <SeatGrid
+                    mode="wireframe"
+                    soldSeats={0}
+                    orientation="horizontal"
+                    width={1500}
+                    height={460}
+                    boilSeed={boilSeed}
+                    drawProgress={drawProgress(frame, acts.act2.startFrame + 136, 26)}
+                  />
                 )}
               </div>
             ) : frame < cues.flatStressStart ? (
@@ -231,6 +267,9 @@ const AirplaneSeatExplainerScene: React.FC = () => {
                   revealCount={interpolate(frame, [cues.receiptStart, cues.receiptTotal - 10], [0.5, 5], CLAMP)}
                   showTotal={frame >= cues.receiptStart + 45}
                   showPerSeat={frame >= cues.avg180Start}
+                  drawProgress={drawProgress(frame, cues.receiptStart, 22)}
+                  totalProgress={drawProgress(frame, cues.receiptStart + 45, 16)}
+                  perSeatProgress={drawProgress(frame, cues.avg180Start, 16)}
                   boilSeed={boilSeed}
                 />
 
@@ -242,38 +281,40 @@ const AirplaneSeatExplainerScene: React.FC = () => {
                     showSign={false}
                     size="lg"
                     boilSeed={boilSeed}
+                    drawProgress={drawProgress(frame, cues.receiptStart + 6, 22)}
                     statusOverride="DUE REGARDLESS"
                     sublabel="Locked in before passenger #1 boards"
                   />
 
-                  <div
-                    style={{
-                      opacity: interpolate(frame, [cues.avg180Start, cues.avg180Start + 20], [0, 1], CLAMP),
-                      transform: `translateY(${interpolate(frame, [cues.avg180Start, cues.avg180Start + 20], [18, 0], CLAMP)}px)`,
-                    }}
-                  >
-                    <ProfitCounter
-                      label="Break-Even Per Seat (180)"
-                      cents={AVG_COST_PER_SEAT_CENTS}
-                      mode="gold"
-                      showSign={false}
-                      size="lg"
-                      boilSeed={boilSeed}
-                      statusOverride="$32,400 ÷ 180"
-                      sublabel="Every $140 seat sits $40 below avg cost"
-                    />
-                  </div>
+                  <ProfitCounter
+                    label="Break-Even Per Seat (180)"
+                    cents={AVG_COST_PER_SEAT_CENTS}
+                    mode="gold"
+                    showSign={false}
+                    size="lg"
+                    boilSeed={boilSeed}
+                    drawProgress={drawProgress(frame, cues.avg180Start, 22)}
+                    statusOverride="$32,400 ÷ 180"
+                    sublabel="Every $140 seat sits $40 below avg cost"
+                  />
                 </div>
               </div>
             ) : frame < cues.spoilageStart ? (
               <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18}}>
                 <div style={{textAlign: 'center'}}>
-                  <div style={{fontFamily: fonts.hand, fontSize: 24, letterSpacing: '0.1em', color: colors.red}}>
+                  <SketchText
+                    progress={drawProgress(frame, cues.flatStressStart, 18)}
+                    style={{fontFamily: fonts.hand, fontSize: 24, letterSpacing: '0.1em', color: colors.red}}
+                  >
                     FLAT-PRICE STRESS TEST
-                  </div>
-                  <h2 style={{margin: '4px 0 0', fontFamily: fonts.headline, fontSize: 72, fontWeight: 700, color: colors.ink}}>
+                  </SketchText>
+                  <SketchText
+                    as="h2"
+                    progress={drawProgress(frame, cues.flatStressStart + 4, 20)}
+                    style={{margin: '4px 0 0', fontFamily: fonts.headline, fontSize: 72, fontWeight: 700, color: colors.ink}}
+                  >
                     Why Charging Everyone <span style={{color: colors.skyPen, fontFamily: fonts.number, fontSize: 58}}>$140</span> Loses Money
-                  </h2>
+                  </SketchText>
                 </div>
 
                 <BreakEvenBars
@@ -281,6 +322,7 @@ const AirplaneSeatExplainerScene: React.FC = () => {
                   width={1540}
                   height={560}
                   boilSeed={boilSeed}
+                  drawProgress={drawProgress(frame, cues.flatStressStart, 24)}
                   show180Bar={interpolate(frame, [cues.flat180Bar - 20, cues.flat180Bar + 25], [0, 1], {
                     ...CLAMP,
                     easing: Easing.out(Easing.cubic),
@@ -298,17 +340,25 @@ const AirplaneSeatExplainerScene: React.FC = () => {
             ) : (
               <div style={{display: 'flex', flexDirection: 'column', gap: 26}}>
                 <div style={{textAlign: 'center'}}>
-                  <div style={{fontFamily: fonts.hand, fontSize: 24, letterSpacing: '0.1em', color: colors.orangePen}}>
+                  <SketchText
+                    progress={drawProgress(frame, cues.spoilageStart, 18)}
+                    style={{fontFamily: fonts.hand, fontSize: 24, letterSpacing: '0.1em', color: colors.orangePen}}
+                  >
                     THE PRICING DILEMMA
-                  </div>
-                  <h2 style={{margin: '4px 0 0', fontFamily: fonts.headline, fontSize: 72, fontWeight: 700, color: colors.ink}}>
+                  </SketchText>
+                  <SketchText
+                    as="h2"
+                    progress={drawProgress(frame, cues.spoilageStart + 4, 20)}
+                    style={{margin: '4px 0 0', fontFamily: fonts.headline, fontSize: 72, fontWeight: 700, color: colors.ink}}
+                  >
                     Two Opposite Enemies Every Flight Must Balance
-                  </h2>
+                  </SketchText>
                 </div>
 
                 <SpoilageDilutionFlow
                   activeFocus={frame >= cues.bothTrapsStart ? 'both' : frame >= cues.dilutionStart ? 'dilution' : 'spoilage'}
-                  revealProgress={interpolate(frame, [cues.spoilageStart, cues.spoilageStart + 24], [0, 1], CLAMP)}
+                  leftDrawProgress={drawProgress(frame, cues.spoilageStart, 24)}
+                  rightDrawProgress={drawProgress(frame, cues.dilutionStart, 24)}
                   boilSeed={boilSeed}
                 />
               </div>
@@ -331,117 +381,168 @@ const AirplaneSeatExplainerScene: React.FC = () => {
                   : bk.soldSeats >= SOLD_SEATS
                     ? 'MARGIN ~8.0%'
                     : undefined;
+            const boardDrawP = drawProgress(frame, acts.act3.startFrame + 6, 22);
 
             return (
               <div style={{position: 'absolute', inset: '82px 76px 66px 76px', display: 'flex', flexDirection: 'column', gap: 18}}>
-                <BookingTimeline currentDay={bk.currentDay} activeBucket={bk.activeBucket} soldSeats={bk.soldSeats} boilSeed={boilSeed} />
+                <BookingTimeline
+                  currentDay={bk.currentDay}
+                  activeBucket={bk.activeBucket}
+                  soldSeats={bk.soldSeats}
+                  boilSeed={boilSeed}
+                  drawProgress={drawProgress(frame, acts.act3.startFrame, 24)}
+                />
 
                 <div style={{flex: 1, display: 'grid', gridTemplateColumns: '1.22fr 0.78fr', gap: 26, alignItems: 'stretch'}}>
-                  <div
-                    style={{
-                      backgroundColor: colors.cardBg,
-                      border: `3px solid ${bk.isDramaticPause143 ? colors.red : bk.soldSeats >= 149 ? colors.green : colors.ink}`,
-                      borderRadius: 8,
+                  <SketchCard
+                    id="act3-seat-board"
+                    width={1060}
+                    height={690}
+                    responsive
+                    borderRadius={8}
+                    backgroundColor={colors.cardBg}
+                    strokeColor={bk.isDramaticPause143 ? colors.red : bk.soldSeats >= 149 ? colors.green : colors.ink}
+                    strokeWidth={3.2}
+                    roughness={1.0}
+                    progress={boardDrawP}
+                    boilSeed={boilSeed}
+                    style={{display: 'flex', flexDirection: 'column'}}
+                    contentStyle={{
+                      flex: 1,
                       padding: '18px 22px',
                       display: 'flex',
                       flexDirection: 'column',
                       justifyContent: 'space-between',
                     }}
                   >
-                    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-                      <span style={{fontFamily: fonts.hand, fontSize: 26, color: colors.ink, ...TABULAR_NUMS}}>
-                        SEATS SOLD: <span style={{color: colors.skyPen, fontFamily: fonts.number, fontWeight: 700}}>{bk.soldSeats}</span> / 180
-                      </span>
-                      {bk.showUnsoldOverlay ? (
-                        <span
-                          style={{
-                            fontFamily: fonts.hand,
-                            fontSize: 22,
-                            color: colors.red,
-                            backgroundColor: colors.redTint,
-                            border: `2px solid ${colors.red}`,
-                            borderRadius: 6,
-                            padding: '2px 12px',
-                            ...TABULAR_NUMS,
-                          }}
-                        >
-                          {UNSOLD_SEATS} EMPTY SEATS SPOILED ($0)
-                        </span>
-                      ) : bk.isDramaticPause143 ? (
-                        <span
-                          style={{
-                            fontFamily: fonts.hand,
-                            fontSize: 22,
-                            color: colors.red,
-                            backgroundColor: colors.redTint,
-                            border: `2px solid ${colors.red}`,
-                            borderRadius: 6,
-                            padding: '2px 12px',
-                          }}
-                        >
-                          79% FULL · STILL -$3,970
-                        </span>
-                      ) : (
-                        <span style={{fontFamily: fonts.number, fontSize: 20, fontWeight: 700, color: colors.ink, ...TABULAR_NUMS}}>
-                          REV: {formatCents(cumRev, {showDecimals: false})}
-                        </span>
-                      )}
-                    </div>
+                    {(contentP) => (
+                      <>
+                        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                          <SketchText
+                            as="span"
+                            progress={contentP}
+                            style={{fontFamily: fonts.hand, fontSize: 26, color: colors.ink, ...TABULAR_NUMS}}
+                          >
+                            SEATS SOLD: <span style={{color: colors.skyPen, fontFamily: fonts.number, fontWeight: 700}}>{bk.soldSeats}</span> / 180
+                          </SketchText>
+                          {bk.showUnsoldOverlay ? (
+                            <span
+                              style={{
+                                fontFamily: fonts.hand,
+                                fontSize: 22,
+                                color: colors.red,
+                                backgroundColor: colors.redTint,
+                                border: `2px solid ${colors.red}`,
+                                borderRadius: 6,
+                                padding: '2px 12px',
+                                ...TABULAR_NUMS,
+                              }}
+                            >
+                              {UNSOLD_SEATS} EMPTY SEATS SPOILED ($0)
+                            </span>
+                          ) : bk.isDramaticPause143 ? (
+                            <span
+                              style={{
+                                fontFamily: fonts.hand,
+                                fontSize: 22,
+                                color: colors.red,
+                                backgroundColor: colors.redTint,
+                                border: `2px solid ${colors.red}`,
+                                borderRadius: 6,
+                                padding: '2px 12px',
+                              }}
+                            >
+                              79% FULL · STILL -$3,970
+                            </span>
+                          ) : (
+                            <SketchText
+                              as="span"
+                              progress={contentP}
+                              style={{fontFamily: fonts.number, fontSize: 20, fontWeight: 700, color: colors.ink, ...TABULAR_NUMS}}
+                            >
+                              REV: {formatCents(cumRev, {showDecimals: false})}
+                            </SketchText>
+                          )}
+                        </div>
 
-                    <SeatGrid
-                      mode="buckets"
-                      soldSeats={bk.soldSeats}
-                      activeBucket={bk.activeBucket}
-                      highlightSeat149Progress={bk.soldSeats >= 149 ? Math.max(0.4, bk.isBreakEvenFlash) : 0}
-                      showUnsoldOverlay={bk.showUnsoldOverlay}
-                      orientation="horizontal"
-                      width={960}
-                      height={318}
-                      boilSeed={boilSeed}
-                      style={{margin: '0 auto'}}
-                    />
+                        <SeatGrid
+                          mode="buckets"
+                          soldSeats={bk.soldSeatsExact}
+                          activeBucket={bk.activeBucket}
+                          highlightSeat149Progress={bk.soldSeats >= 149 ? Math.max(0.4, bk.isBreakEvenFlash) : 0}
+                          showUnsoldOverlay={bk.showUnsoldOverlay}
+                          orientation="horizontal"
+                          width={960}
+                          height={318}
+                          boilSeed={boilSeed}
+                          drawProgress={drawProgress(frame, acts.act3.startFrame + 8, 26)}
+                          style={{margin: '0 auto'}}
+                        />
 
-                    <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16}}>
-                      <ProfitCounter
-                        label="Flight P&L vs $32,400"
-                        cents={pnl}
-                        mode="pnl"
-                        size="md"
-                        boilSeed={boilSeed}
-                        breakEvenFlash={bk.isBreakEvenFlash}
-                        {...(statusOverride ? {statusOverride} : {})}
-                        sublabel={`Rev ${formatCents(cumRev, {showDecimals: false})} − Cost $32,400`}
-                      />
-                      <ProfitCounter
-                        label="Cumulative Revenue"
-                        cents={cumRev}
-                        mode="gold"
-                        showSign={false}
-                        size="md"
-                        boilSeed={boilSeed}
-                        statusOverride={bk.activeBucket ? `BUCKET ${bk.activeBucket}` : 'CLOSED'}
-                        sublabel={
-                          bk.soldSeats >= SOLD_SEATS
-                            ? 'Final: 153 sold, 27 empty (8.0% margin)'
-                            : 'Target break-even: Seat #149'
-                        }
-                      />
-                    </div>
-                  </div>
+                        <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16}}>
+                          <ProfitCounter
+                            label="Flight P&L vs $32,400"
+                            cents={pnl}
+                            mode="pnl"
+                            size="md"
+                            boilSeed={boilSeed}
+                            drawProgress={drawProgress(frame, acts.act3.startFrame + 14, 22)}
+                            breakEvenFlash={bk.isBreakEvenFlash}
+                            {...(statusOverride ? {statusOverride} : {})}
+                            sublabel={`Rev ${formatCents(cumRev, {showDecimals: false})} − Cost $32,400`}
+                          />
+                          <ProfitCounter
+                            label="Cumulative Revenue"
+                            cents={cumRev}
+                            mode="gold"
+                            showSign={false}
+                            size="md"
+                            boilSeed={boilSeed}
+                            drawProgress={drawProgress(frame, acts.act3.startFrame + 14, 22)}
+                            statusOverride={bk.activeBucket ? `BUCKET ${bk.activeBucket}` : 'CLOSED'}
+                            sublabel={
+                              bk.soldSeats >= SOLD_SEATS
+                                ? 'Final: 153 sold, 27 empty (8.0% margin)'
+                                : 'Target break-even: Seat #149'
+                            }
+                          />
+                        </div>
+                      </>
+                    )}
+                  </SketchCard>
 
-                  <div
-                    style={{
-                      backgroundColor: colors.cardBg,
-                      border: `3px solid ${colors.ink}`,
-                      borderRadius: 8,
+                  <SketchCard
+                    id="act3-bars-board"
+                    width={680}
+                    height={690}
+                    responsive
+                    borderRadius={8}
+                    backgroundColor={colors.cardBg}
+                    strokeColor={colors.ink}
+                    strokeWidth={3.2}
+                    roughness={1.0}
+                    progress={boardDrawP}
+                    boilSeed={boilSeed}
+                    style={{display: 'flex', flexDirection: 'column'}}
+                    contentStyle={{
+                      flex: 1,
                       padding: '12px 10px',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                     }}
                   >
-                    <BreakEvenBars mode="bucket-stack" soldSeats={bk.soldSeats} width={660} height={600} boilSeed={boilSeed} />
-                  </div>
+                    {() => (
+                      <BreakEvenBars
+                        mode="bucket-stack"
+                        soldSeats={bk.soldSeats}
+                        width={660}
+                        height={600}
+                        boilSeed={boilSeed}
+                        drawProgress={drawProgress(frame, acts.act3.startFrame + 10, 24)}
+                      />
+                    )}
+                  </SketchCard>
                 </div>
               </div>
             );
@@ -453,15 +554,12 @@ const AirplaneSeatExplainerScene: React.FC = () => {
           <div style={{position: 'absolute', inset: '90px 84px 72px 84px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 30}}>
             {frame < cues.payoffStart ? (
               <ComparisonBars
+                drawProgress={drawProgress(frame, cues.comparisonStart, 22)}
                 barProgress={interpolate(frame, [cues.comparisonStart, cues.comparisonStart + 65], [0, 1], {
                   ...CLAMP,
                   easing: Easing.out(Easing.cubic),
                 })}
-                deltaBadgeProgress={spring({
-                  frame: Math.max(0, frame - cues.delta500Frame),
-                  fps,
-                  config: {damping: 14, stiffness: 150, mass: 0.8},
-                })}
+                deltaBadgeProgress={drawProgress(frame, cues.delta500Frame, 16)}
                 boilSeed={boilSeed}
                 style={{width: '100%', maxWidth: 1480}}
               />
@@ -471,6 +569,7 @@ const AirplaneSeatExplainerScene: React.FC = () => {
                 kicker="The Seat-Map Rule"
                 headline="14A isn't kindness. 14B isn't random greed."
                 revealText="Base + Margin = Flight Flies"
+                drawProgress={drawProgress(frame, cues.payoffStart, 20)}
                 revealProgress={interpolate(frame, [cues.payoffStart + 18, cues.payoffStart + 46], [0, 1], {
                   ...CLAMP,
                   easing: Easing.out(Easing.cubic),
@@ -485,6 +584,7 @@ const AirplaneSeatExplainerScene: React.FC = () => {
                 kicker="Up Next · Invisible Pricing"
                 headline="When Buy Now, Pay Later Charges..."
                 revealText='"0% Interest" BNPL'
+                drawProgress={drawProgress(frame, cues.teaserStart, 20)}
                 revealProgress={interpolate(frame, [cues.teaserStart + 8, cues.teaserStart + 32], [0, 1], {
                   ...CLAMP,
                   easing: Easing.out(Easing.cubic),
@@ -623,6 +723,7 @@ const AirplaneSeatExplainerScene: React.FC = () => {
 
         {/* Act 1 tactile sketchbook SFX cues */}
         <SfxCue file="sfx_paper_whoosh.wav" from={cues.beat1Start} volume={0.42} />
+        <SfxCue file="sfx_pencil_draw.wav" from={cues.beat1Start + 2} volume={0.30} />
         <SfxCue file="sfx_pop.wav" from={cues.seat14BPricePop} volume={0.48} />
         <SfxCue file="sfx_pop.wav" from={cues.seat14APricePop} volume={0.48} />
         <SfxCue file="sfx_alert_red.wav" from={cues.seat14APricePop + 6} volume={0.34} />
@@ -634,32 +735,40 @@ const AirplaneSeatExplainerScene: React.FC = () => {
         <SfxCue file="sfx_alert_red.wav" from={cues.losingMoneyStampFrame} volume={0.52} />
         <SfxCue file="sfx_stamp.wav" from={cues.losingMoneyStampFrame + 2} volume={0.50} />
 
-        {/* Acts 2-4 transitions, keyword pops, and math milestones */}
+        {/* Acts 2-4 transitions, pencil draw-ons, and math milestones */}
         <SfxCue file="sfx_paper_whoosh.wav" from={acts.act2.startFrame} volume={0.4} />
+        <SfxCue file="sfx_pencil_draw.wav" from={acts.act2.startFrame + 2} volume={0.28} />
         <SfxCue file="sfx_paper_whoosh.wav" from={acts.act2.startFrame + 136} volume={0.38} />
+        <SfxCue file="sfx_pencil_draw.wav" from={acts.act2.startFrame + 136} volume={0.26} />
         <SfxCue file="sfx_paper_whoosh.wav" from={cues.receiptStart} volume={0.38} />
-        <SfxCue file="sfx_pop.wav" from={cues.receiptStart + 90} volume={0.34} />
-        <SfxCue file="sfx_pop.wav" from={cues.avg180Start} volume={0.34} />
+        <SfxCue file="sfx_pencil_draw.wav" from={cues.receiptStart + 2} volume={0.30} />
+        <SfxCue file="sfx_pencil_draw.wav" from={cues.receiptStart + 90} volume={0.30} />
+        <SfxCue file="sfx_pencil_draw.wav" from={cues.avg180Start} volume={0.30} />
         <SfxCue file="sfx_paper_whoosh.wav" from={cues.flatStressStart} volume={0.38} />
+        <SfxCue file="sfx_pencil_draw.wav" from={cues.flatStressStart + 2} volume={0.28} />
         <SfxCue file="sfx_alert_red.wav" from={cues.flat180Bar} volume={0.42} />
         <SfxCue file="sfx_alert_red.wav" from={cues.flat153Bar} volume={0.44} />
         <SfxCue file="sfx_paper_whoosh.wav" from={cues.spoilageStart} volume={0.38} />
-        <SfxCue file="sfx_pop.wav" from={cues.spoilageStart + 65} volume={0.34} />
-        <SfxCue file="sfx_pop.wav" from={cues.dilutionStart + 45} volume={0.34} />
+        <SfxCue file="sfx_pencil_draw.wav" from={cues.spoilageStart + 2} volume={0.28} />
+        <SfxCue file="sfx_pencil_draw.wav" from={cues.dilutionStart + 2} volume={0.28} />
+        <SfxCue file="sfx_pencil_draw.wav" from={cues.spoilageStart + 65} volume={0.30} />
+        <SfxCue file="sfx_pencil_draw.wav" from={cues.dilutionStart + 45} volume={0.30} />
         <SfxCue file="sfx_paper_whoosh.wav" from={acts.act3.startFrame} volume={0.4} />
+        <SfxCue file="sfx_pencil_draw.wav" from={acts.act3.startFrame + 4} volume={0.30} />
         <SfxCue file="sfx_marker_swipe.wav" from={cues.bucketQStart} volume={0.38} />
         <SfxCue file="sfx_stamp.wav" from={cues.bucketQLock} volume={0.42} />
         <SfxCue file="sfx_marker_swipe.wav" from={cues.bucketKStart} volume={0.38} />
         <SfxCue file="sfx_marker_swipe.wav" from={cues.bucketMStart} volume={0.38} />
         <SfxCue file="sfx_marker_swipe.wav" from={cues.bucketBStart} volume={0.38} />
         <SfxCue file="sfx_alert_red.wav" from={cues.pause143Start} volume={0.48} />
-        <SfxCue file="sfx_pop.wav" from={cues.pause143Start + 60} volume={0.34} />
+        <SfxCue file="sfx_pencil_draw.wav" from={cues.pause143Start + 60} volume={0.30} />
         <SfxCue file="sfx_marker_swipe.wav" from={cues.bucketYStart} volume={0.4} />
         <SfxCue file="sfx_chime.wav" from={cues.seat149Frame} volume={0.52} />
         <SfxCue file="sfx_paper_whoosh.wav" from={acts.act4.startFrame} volume={0.4} />
+        <SfxCue file="sfx_pencil_draw.wav" from={cues.comparisonStart + 2} volume={0.28} />
         <SfxCue file="sfx_chime.wav" from={cues.delta500Frame} volume={0.5} />
         <SfxCue file="sfx_stamp.wav" from={cues.payoffStart} volume={0.44} />
-        <SfxCue file="sfx_pop.wav" from={cues.teaserStart + 18} volume={0.34} />
+        <SfxCue file="sfx_pencil_draw.wav" from={cues.teaserStart + 18} volume={0.30} />
 
         {/* Subscribe outro click & ringing bell cues */}
         <SfxCue file="sfx_paper_whoosh.wav" from={cues.subscribeStart} volume={0.42} />

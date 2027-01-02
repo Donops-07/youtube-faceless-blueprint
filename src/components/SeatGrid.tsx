@@ -10,6 +10,12 @@ import {
 } from '../data/flightMath';
 import type {BoilSeed} from '../lib/drawnLogicAnimation';
 import {
+  clamp01,
+  evolveSvgPrimitive,
+  stageProgress,
+  staggerProgress,
+} from '../lib/drawEngine';
+import {
   buildBoilVariants,
   buildCurvedArrowData,
   buildRoughEllipsePaths,
@@ -18,6 +24,8 @@ import {
   evolveRoughStroke,
 } from '../lib/roughPaths';
 import rough from 'roughjs';
+import {DrawLine, DrawPath, DrawRect, DrawSvgText} from './sketch/SketchDrawSvg';
+import {SketchPathGroup} from './sketch/SketchPathGroup';
 
 export interface SeatGridProps {
   readonly mode: 'wireframe' | 'hook-row14' | 'flat140' | 'buckets';
@@ -31,6 +39,7 @@ export interface SeatGridProps {
   readonly seat680Opacity?: number;
   readonly gapBadgeOpacity?: number;
   readonly boilSeed?: BoilSeed;
+  readonly drawProgress?: number; // 0..1
   readonly width?: number;
   readonly height?: number;
   readonly style?: React.CSSProperties;
@@ -50,14 +59,23 @@ export const SeatGrid: React.FC<SeatGridProps> = ({
   seat680Opacity = 1,
   gapBadgeOpacity = 0,
   boilSeed = 1,
+  drawProgress = 1,
   width,
   height,
   style,
 }) => {
   const {colors, fonts} = DRAWN_AIRPLANE_THEME;
-  const clampedSold = Math.max(0, Math.min(SOLD_SEATS, Math.floor(soldSeats)));
+  const clampedSoldFloat = Math.max(0, Math.min(SOLD_SEATS, soldSeats));
+  const clampedSold = Math.floor(clampedSoldFloat);
   const zoom = Math.max(0, Math.min(1, zoomRow14Progress));
   const pulse149 = Math.max(0, Math.min(1, highlightSeat149Progress));
+  const dp = clamp01(drawProgress);
+
+  const planeOutlineP = stageProgress(dp, 0, 0.48);
+  const planeFillP = stageProgress(dp, 0.32, 0.58);
+  const aisleP = stageProgress(dp, 0.36, 0.66);
+  const labelsP = stageProgress(dp, 0.42, 0.75);
+  const seatsP = stageProgress(dp, 0.4, 1.0);
 
   const isHorizontal = orientation === 'horizontal';
   const vw = isHorizontal ? 1360 : 520;
@@ -324,51 +342,107 @@ export const SeatGrid: React.FC<SeatGridProps> = ({
         }
       }
 
-      seats.push(
-        <rect
-          key={seatNum}
-          x={coords.x}
-          y={coords.y}
-          width={coords.w}
-          height={coords.h}
-          rx={4}
-          fill={fill}
-          fillOpacity={fillOpacity}
-          stroke={stroke}
-          strokeWidth={strokeWidth}
-        />
-      );
+      const rowDrawP = dp >= 0.999 ? 1 : staggerProgress(seatsP, r, SEAT_ROWS, 0.72);
+      if (rowDrawP <= 0.001) {
+        continue;
+      }
+      const seatEv = rowDrawP < 0.999 ? evolveSvgPrimitive(stageProgress(rowDrawP, 0, 0.7)) : undefined;
+      const partialBucketFill =
+        mode === 'buckets' ? clamp01(clampedSoldFloat - (seatNum - 1)) : seatNum <= clampedSold ? 1 : 0;
+      const drawFillScale = rowDrawP < 0.999 ? stageProgress(rowDrawP, 0.35, 1.0) : 1;
+
+      if (mode === 'buckets' && partialBucketFill > 0.001 && partialBucketFill < 0.999) {
+        const activeColor = is149 && pulse149 > 0.05 ? colors.green : PAPER_BUCKET_COLORS[bucketCode];
+        seats.push(
+          <g key={seatNum}>
+            <rect
+              x={coords.x}
+              y={coords.y}
+              width={coords.w}
+              height={coords.h}
+              rx={4}
+              fill={colors.paper}
+              stroke="rgba(31, 35, 40, 0.45)"
+              strokeWidth={1.2}
+            />
+            <rect
+              x={coords.x}
+              y={coords.y}
+              width={coords.w * partialBucketFill * drawFillScale}
+              height={coords.h}
+              rx={3}
+              fill={activeColor}
+              fillOpacity={0.92}
+            />
+          </g>
+        );
+      } else {
+        seats.push(
+          <rect
+            key={seatNum}
+            x={coords.x}
+            y={coords.y}
+            width={coords.w}
+            height={coords.h}
+            rx={4}
+            fill={fill}
+            fillOpacity={fillOpacity * drawFillScale}
+            stroke={stroke}
+            strokeWidth={strokeWidth}
+            {...(seatEv && seatEv.visible && seatEv.strokeDasharray !== 'none'
+              ? {
+                  pathLength: seatEv.pathLength,
+                  strokeDasharray: seatEv.strokeDasharray,
+                  strokeDashoffset: seatEv.strokeDashoffset,
+                  strokeLinecap: 'round' as const,
+                }
+              : {})}
+          />
+        );
+      }
     }
 
-    if (ROW_MARKERS.has(rowNum)) {
+    if (ROW_MARKERS.has(rowNum) && labelsP > 0.001) {
       const markerColor = mode === 'hook-row14' && isRow14 ? colors.red : colors.inkMuted;
       if (isHorizontal) {
+        const mx = cabinStart + r * pitch + seatW / 2;
         seats.push(
-          <text
+          <DrawSvgText
             key={`row-${rowNum}`}
-            x={cabinStart + r * pitch + seatW / 2}
+            x={mx}
             y={56}
+            clipX={mx - 24}
+            clipY={34}
+            clipWidth={48}
+            clipHeight={32}
+            progress={labelsP}
             textAnchor="middle"
             fontFamily={fonts.hand}
             fontSize={isRow14 && mode === 'hook-row14' ? 22 : 16}
             fill={markerColor}
           >
             {rowNum}
-          </text>
+          </DrawSvgText>
         );
       } else {
+        const my = cabinStart + r * pitch + seatH / 2 + 6;
         seats.push(
-          <text
+          <DrawSvgText
             key={`row-${rowNum}`}
             x={38}
-            y={cabinStart + r * pitch + seatH / 2 + 6}
+            y={my}
+            clipX={10}
+            clipY={my - 22}
+            clipWidth={56}
+            clipHeight={32}
+            progress={labelsP}
             textAnchor="middle"
             fontFamily={fonts.hand}
             fontSize={isRow14 && mode === 'hook-row14' ? 22 : 17}
             fill={markerColor}
           >
             {rowNum}
-          </text>
+          </DrawSvgText>
         );
       }
     }
@@ -377,29 +451,39 @@ export const SeatGrid: React.FC<SeatGridProps> = ({
   const colLabels = SEAT_COLUMNS.map((letter, idx) => {
     const p = getSeatCoords(0, idx);
     return isHorizontal ? (
-      <text
+      <DrawSvgText
         key={`col-${letter}`}
         x={76}
         y={p.y + p.h / 2 + 6}
+        clipX={56}
+        clipY={p.y - 4}
+        clipWidth={40}
+        clipHeight={p.h + 8}
+        progress={labelsP}
         textAnchor="middle"
         fontFamily={fonts.hand}
         fontSize={20}
         fill={colors.inkMuted}
       >
         {letter}
-      </text>
+      </DrawSvgText>
     ) : (
-      <text
+      <DrawSvgText
         key={`col-${letter}`}
         x={p.x + p.w / 2}
         y={72}
+        clipX={p.x}
+        clipY={48}
+        clipWidth={p.w}
+        clipHeight={32}
+        progress={labelsP}
         textAnchor="middle"
         fontFamily={fonts.hand}
         fontSize={20}
         fill={colors.inkMuted}
       >
         {letter}
-      </text>
+      </DrawSvgText>
     );
   });
 
@@ -422,6 +506,30 @@ export const SeatGrid: React.FC<SeatGridProps> = ({
   );
 
   const curPlane = planeSketch.variants[boilSeed];
+  const wingFills = curPlane.wings.filter((e) => e.fill !== 'none');
+  const wingStrokes = curPlane.wings
+    .filter((e) => e.stroke !== 'none')
+    .map((e, idx) => ({
+      key: `sg-wing-s-${boilSeed}-${idx}`,
+      d: e.d,
+      stroke: e.stroke,
+      strokeWidth: e.strokeWidth,
+      fill: 'none',
+      role: 'stroke' as const,
+    }));
+  const bodyFills = curPlane.body.filter((e) => e.fill !== 'none');
+  const bodyStrokes = curPlane.body
+    .filter((e) => e.stroke !== 'none')
+    .map((e, idx) => ({
+      key: `sg-body-s-${boilSeed}-${idx}`,
+      d: e.d,
+      stroke: e.stroke,
+      strokeWidth: e.strokeWidth,
+      fill: 'none',
+      role: 'stroke' as const,
+    }));
+  const planeBBox = {x: 0, y: 0, w: vw, h: vh};
+
   const hookVisible = mode === 'hook-row14' && zoom > 0.35;
   const hookOpacity = Math.min(1, Math.max(0, (zoom - 0.35) / 0.4));
 
@@ -451,32 +559,47 @@ export const SeatGrid: React.FC<SeatGridProps> = ({
       <g
         transform={`translate(${vw / 2}, ${vh / 2}) scale(${scaleFactor.toFixed(4)}) translate(${(-vw / 2 + tx).toFixed(2)}, ${(-vh / 2 + ty).toFixed(2)})`}
       >
-        {curPlane.wings.map((entry, idx) => (
-          <path
-            key={`wing-${boilSeed}-${idx}`}
-            d={entry.d}
-            fill={entry.fill === 'none' ? 'none' : entry.fill}
-            stroke={entry.stroke === 'none' ? 'none' : entry.stroke}
-            strokeWidth={entry.strokeWidth}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        ))}
-        {curPlane.body.map((entry, idx) => (
-          <path
-            key={`body-${boilSeed}-${idx}`}
-            d={entry.d}
-            fill={entry.fill === 'none' ? 'none' : entry.fill}
-            stroke={entry.stroke === 'none' ? 'none' : entry.stroke}
-            strokeWidth={entry.strokeWidth}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        ))}
+        {/* Solid wing & body fills sweep in after outlines */}
+        {planeFillP > 0.001 ? (
+          <>
+            {wingFills.map((entry, idx) => (
+              <DrawPath
+                key={`wing-fill-${boilSeed}-${idx}`}
+                d={entry.d}
+                fill={entry.fill}
+                bbox={planeBBox}
+                fillDirection="ltr"
+                progress={planeFillP}
+                fillStart={0}
+              />
+            ))}
+            {bodyFills.map((entry, idx) => (
+              <DrawPath
+                key={`body-fill-${boilSeed}-${idx}`}
+                d={entry.d}
+                fill={entry.fill}
+                bbox={planeBBox}
+                fillDirection="ltr"
+                progress={planeFillP}
+                fillStart={0}
+              />
+            ))}
+          </>
+        ) : null}
+
+        {/* Sequential RoughJS wing & fuselage outlines */}
+        <SketchPathGroup
+          strokePaths={wingStrokes}
+          progress={stageProgress(planeOutlineP, 0, 0.65)}
+        />
+        <SketchPathGroup
+          strokePaths={bodyStrokes}
+          progress={stageProgress(planeOutlineP, 0.25, 1.0)}
+        />
 
         {/* Dashed pencil aisle centerline */}
         {isHorizontal ? (
-          <line
+          <DrawLine
             x1={108}
             y1={cabinCrossStart + 3 * seatH + 2 * seatGap + aisleGap / 2}
             x2={1252}
@@ -484,9 +607,10 @@ export const SeatGrid: React.FC<SeatGridProps> = ({
             stroke={colors.pencil}
             strokeWidth={2}
             strokeDasharray="10 8"
+            progress={aisleP}
           />
         ) : (
-          <line
+          <DrawLine
             x1={cabinCrossStart + 3 * seatW + 2 * seatGap + aisleGap / 2}
             y1={96}
             x2={cabinCrossStart + 3 * seatW + 2 * seatGap + aisleGap / 2}
@@ -494,6 +618,7 @@ export const SeatGrid: React.FC<SeatGridProps> = ({
             stroke={colors.pencil}
             strokeWidth={2}
             strokeDasharray="10 8"
+            progress={aisleP}
           />
         )}
 
@@ -513,13 +638,14 @@ export const SeatGrid: React.FC<SeatGridProps> = ({
                   fill="none"
                   stroke="url(#seat149-paper-grad)"
                   strokeWidth={p.strokeWidth}
-                  strokeDasharray={ev.strokeDasharray}
-                  strokeDashoffset={ev.strokeDashoffset}
+                  {...(ev.strokeDasharray !== 'none'
+                    ? {strokeDasharray: ev.strokeDasharray, strokeDashoffset: ev.strokeDashoffset}
+                    : {})}
                   strokeLinecap="round"
                 />
               );
             })}
-            <rect
+            <DrawRect
               x={seat149Center.x - 108}
               y={seat149Center.y - 86}
               width={216}
@@ -528,10 +654,16 @@ export const SeatGrid: React.FC<SeatGridProps> = ({
               fill={colors.cardBg}
               stroke={colors.green}
               strokeWidth={2.6}
+              progress={Math.min(1, pulse149 * 1.5)}
             />
-            <text
+            <DrawSvgText
               x={seat149Center.x}
               y={seat149Center.y - 59}
+              clipX={seat149Center.x - 104}
+              clipY={seat149Center.y - 84}
+              clipWidth={208}
+              clipHeight={38}
+              progress={stageProgress(Math.min(1, pulse149 * 1.5), 0.35, 1.0)}
               textAnchor="middle"
               fontFamily={fonts.hand}
               fontSize={22}
@@ -539,7 +671,7 @@ export const SeatGrid: React.FC<SeatGridProps> = ({
               style={TABULAR_NUMS}
             >
               SEAT #149 · +$110!
-            </text>
+            </DrawSvgText>
           </g>
         ) : null}
       </g>

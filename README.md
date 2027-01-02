@@ -5,6 +5,7 @@ Local code-driven YouTube explainer studio supporting two channels — **Drawn-L
 ## Channels
 
 - **Drawn-Logic (`@drawnlogiclab`)** — Hand-drawn paper-sketchbook math explainers (`AirplaneSeatExplainer`, `AirplaneSeatShort`, `MoneyFlowTest`, `DrawnLogicSketchTest`, `DrawnLogic-ChannelIntro`, `DrawnLogic-SubscribeOutro`) using `roughjs`, `@remotion/paths`, and `@remotion/google-fonts`. Includes reusable brand & retention components:
+  - `src/lib/drawEngine.ts` + `SketchPathGroup`, `SketchDrawSvg`, `SketchText`, `SketchCard` (pure self-drawing ink engine: stroke-by-stroke outlines → hachure scribbles/marker-sweep fills → left-to-right ink text writing, no visible pen/hand)
   - `src/config/drawnLogicBrand.ts` + `assets/drawn-logic/brand/voice-config.json` (canonical logo, channel profile screenshot, Subscribe button bounding box, and default **Miles** voice config)
   - `PaperBackground` (cached SVG dot-grid tile + optional `showBrandLogo` top-right branding)
   - `CabinPassengerSimulation` (clutter-free 2-seat cabin cutaway + cruising narrowbody jetliner)

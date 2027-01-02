@@ -1,8 +1,11 @@
-import {evolvePath, getLength, getPointAtLength} from '@remotion/paths';
+import {getLength, getPointAtLength} from '@remotion/paths';
 import rough from 'roughjs';
 import type {Drawable, Options, PathInfo} from 'roughjs/bin/core';
 import {SKETCH_THEME} from '../config/sketchTheme';
+import {evolvePathFast, type EvolvedStroke} from './drawEngine';
 import type {BoilSeed} from './drawnLogicAnimation';
+
+export type {EvolvedStroke};
 
 export interface SketchPathEntry {
   readonly key: string;
@@ -11,12 +14,6 @@ export interface SketchPathEntry {
   readonly strokeWidth: number;
   readonly fill: string;
   readonly role: 'fill' | 'stroke';
-}
-
-export interface EvolvedStroke {
-  readonly visible: boolean;
-  readonly strokeDasharray: string;
-  readonly strokeDashoffset: number;
 }
 
 export interface CurvedArrowVariant {
@@ -36,6 +33,22 @@ export function buildBoilVariants<T>(factory: (seed: BoilSeed) => T): Record<Boi
   return result;
 }
 
+function splitAbsoluteSubpaths(d: string): readonly string[] {
+  const trimmed = d.trim();
+  if (trimmed.length === 0) {
+    return [];
+  }
+  // RoughJS emits absolute M/L/C/Q/Z paths. Only split when multiple uppercase 'M'
+  // subpaths exist and no relative 'm' command is present so coordinates stay exact.
+  if (!trimmed.includes('m') && trimmed.indexOf('M', 1) !== -1) {
+    return trimmed
+      .split(/(?=M)/)
+      .map((part) => part.trim())
+      .filter((part) => part.length > 0);
+  }
+  return [trimmed];
+}
+
 function toSketchEntries(
   generator: ReturnType<typeof rough.generator>,
   drawable: Drawable,
@@ -44,43 +57,33 @@ function toSketchEntries(
   role: 'fill' | 'stroke'
 ): readonly SketchPathEntry[] {
   const rawPaths: PathInfo[] = generator.toPaths(drawable);
-  return rawPaths
-    .filter((entry) => typeof entry.d === 'string' && entry.d.trim().length > 0)
-    .map((entry, slot) => ({
-      key: `${id}-s${seed}-${role}-${slot}`,
-      d: entry.d,
-      stroke: entry.stroke,
-      strokeWidth: entry.strokeWidth,
-      fill: entry.fill ?? 'none',
-      role,
-    }));
+  const entries: SketchPathEntry[] = [];
+  rawPaths.forEach((entry, slot) => {
+    if (typeof entry.d !== 'string') {
+      return;
+    }
+    const strokeVal = entry.stroke ?? 'none';
+    const fillVal = entry.fill ?? 'none';
+    if (strokeVal === 'none' && fillVal === 'none') {
+      return;
+    }
+    const subpaths = splitAbsoluteSubpaths(entry.d);
+    subpaths.forEach((subD, subIdx) => {
+      entries.push({
+        key: `${id}-s${seed}-${role}-${slot}-${subIdx}`,
+        d: subD,
+        stroke: strokeVal,
+        strokeWidth: entry.strokeWidth,
+        fill: fillVal,
+        role,
+      });
+    });
+  });
+  return entries;
 }
 
 export function evolveRoughStroke(d: string, progress: number): EvolvedStroke {
-  if (!Number.isFinite(progress)) {
-    throw new Error(`evolveRoughStroke received non-finite progress: ${String(progress)}`);
-  }
-  const clamped = Math.max(0, Math.min(1, progress));
-  if (clamped <= 0.001 || d.trim().length === 0) {
-    return {
-      visible: false,
-      strokeDasharray: '0 0',
-      strokeDashoffset: 0,
-    };
-  }
-  if (clamped >= 0.999) {
-    return {
-      visible: true,
-      strokeDasharray: 'none',
-      strokeDashoffset: 0,
-    };
-  }
-  const {strokeDasharray, strokeDashoffset} = evolvePath(clamped, d);
-  return {
-    visible: true,
-    strokeDasharray,
-    strokeDashoffset,
-  };
+  return evolvePathFast(d, progress);
 }
 
 export function sampleSpinePoint(spineD: string, spineLength: number, progress: number): {
@@ -136,7 +139,6 @@ export function buildRoughRectPaths(params: {
     strokeWidth,
     roughness,
     bowing,
-    fill: 'none',
     seed: params.seed,
   });
   const strokePaths = toSketchEntries(gen, borderDrawable, `${params.id}-border`, params.seed, 'stroke');
@@ -162,7 +164,6 @@ export function buildRoughEllipsePaths(params: {
     strokeWidth: params.strokeWidth ?? SKETCH_THEME.rough.strokeWidth,
     roughness: params.roughness ?? SKETCH_THEME.rough.roughness,
     bowing: params.bowing ?? SKETCH_THEME.rough.bowing,
-    fill: 'none',
     seed: params.seed,
   });
   return toSketchEntries(gen, drawable, params.id, params.seed, 'stroke');
@@ -354,5 +355,98 @@ export function buildRoughCoinPaths(params: {
     bowing: 1.0,
     seed: params.seed,
   });
+  return toSketchEntries(gen, drawable, params.id, params.seed, 'stroke');
+}
+
+export function buildRoughRoundedRectPaths(params: {
+  readonly id: string;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+  readonly rx: number;
+  readonly stroke: string;
+  readonly strokeWidth?: number;
+  readonly roughness?: number;
+  readonly bowing?: number;
+  readonly hachureFillColor?: string;
+  readonly seed: BoilSeed;
+}): {
+  readonly fillPaths: readonly SketchPathEntry[];
+  readonly strokePaths: readonly SketchPathEntry[];
+} {
+  const gen = rough.generator();
+  const roughness = params.roughness ?? SKETCH_THEME.rough.roughness;
+  const bowing = params.bowing ?? SKETCH_THEME.rough.bowing;
+  const strokeWidth = params.strokeWidth ?? SKETCH_THEME.rough.strokeWidth;
+  const r = Math.max(0, Math.min(params.rx, params.width / 2, params.height / 2));
+  const {x, y, width, height} = params;
+
+  const d =
+    r <= 0.1
+      ? `M ${x} ${y} L ${x + width} ${y} L ${x + width} ${y + height} L ${x} ${y + height} Z`
+      : [
+          `M ${x + r} ${y}`,
+          `L ${x + width - r} ${y}`,
+          `Q ${x + width} ${y} ${x + width} ${y + r}`,
+          `L ${x + width} ${y + height - r}`,
+          `Q ${x + width} ${y + height} ${x + width - r} ${y + height}`,
+          `L ${x + r} ${y + height}`,
+          `Q ${x} ${y + height} ${x} ${y + height - r}`,
+          `L ${x} ${y + r}`,
+          `Q ${x} ${y} ${x + r} ${y}`,
+          'Z',
+        ].join(' ');
+
+  let fillPaths: readonly SketchPathEntry[] = [];
+  if (params.hachureFillColor) {
+    const pad = Math.min(4, Math.min(width, height) * 0.1);
+    const fillDrawable = gen.rectangle(x + pad, y + pad, width - pad * 2, height - pad * 2, {
+      stroke: 'none',
+      fill: params.hachureFillColor,
+      fillStyle: 'hachure',
+      hachureAngle: -41,
+      hachureGap: 14,
+      fillWeight: 2,
+      roughness: 1.1,
+      seed: params.seed + 20,
+    });
+    fillPaths = toSketchEntries(gen, fillDrawable, `${params.id}-hachure`, params.seed, 'fill');
+  }
+
+  const borderDrawable = gen.path(d, {
+    stroke: params.stroke,
+    strokeWidth,
+    roughness,
+    bowing,
+    fill: 'none',
+    seed: params.seed,
+  });
+  const strokePaths = toSketchEntries(gen, borderDrawable, `${params.id}-border`, params.seed, 'stroke');
+
+  return {fillPaths, strokePaths};
+}
+
+export function buildRoughPathEntries(params: {
+  readonly id: string;
+  readonly d: string;
+  readonly stroke: string;
+  readonly strokeWidth?: number;
+  readonly roughness?: number;
+  readonly bowing?: number;
+  readonly disableMultiStroke?: boolean;
+  readonly seed: BoilSeed;
+}): readonly SketchPathEntry[] {
+  const gen = rough.generator();
+  const options: Options = {
+    stroke: params.stroke,
+    strokeWidth: params.strokeWidth ?? SKETCH_THEME.rough.strokeWidth,
+    roughness: params.roughness ?? SKETCH_THEME.rough.roughness,
+    bowing: params.bowing ?? SKETCH_THEME.rough.bowing,
+    fill: 'none',
+    seed: params.seed,
+    ...(params.disableMultiStroke !== undefined ? {disableMultiStroke: params.disableMultiStroke} : {}),
+  };
+  const drawable = gen.path(params.d, options);
   return toSketchEntries(gen, drawable, params.id, params.seed, 'stroke');
 }

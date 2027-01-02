@@ -1,8 +1,11 @@
 import React, {useMemo} from 'react';
 import {DRAWN_AIRPLANE_THEME} from '../config/drawnAirplaneTheme';
 import type {BoilSeed} from '../lib/drawnLogicAnimation';
-import {buildBoilVariants, buildRoughLinePaths, buildRoughRectPaths, evolveRoughStroke} from '../lib/roughPaths';
+import {getFillSweepClipPath, stageProgress} from '../lib/drawEngine';
+import {buildBoilVariants, buildRoughLinePaths, buildRoughRectPaths} from '../lib/roughPaths';
 import {SketchAnnotation} from './sketch/SketchAnnotation';
+import {SketchPathGroup} from './sketch/SketchPathGroup';
+import {SketchText} from './sketch/SketchText';
 
 export interface KineticQuoteProps {
   readonly variant: 'myth-buster' | 'takeaway' | 'teaser' | 'short-cta';
@@ -14,6 +17,7 @@ export interface KineticQuoteProps {
   readonly subtext?: string;
   readonly portrait?: boolean;
   readonly boilSeed?: BoilSeed;
+  readonly drawProgress?: number; // 0..1
   readonly style?: React.CSSProperties;
 }
 
@@ -27,11 +31,23 @@ export const KineticQuote: React.FC<KineticQuoteProps> = ({
   subtext,
   portrait = false,
   boilSeed = 1,
+  drawProgress = 1,
   style,
 }) => {
   const {colors, fonts} = DRAWN_AIRPLANE_THEME;
   const strike = Math.max(0, Math.min(1, strikeProgress));
   const reveal = Math.max(0, Math.min(1, revealProgress));
+  const dp = Math.max(0, Math.min(1, drawProgress));
+
+  const borderP = stageProgress(dp, 0, 0.48);
+  const bgSweepP = stageProgress(dp, 0.22, 0.56);
+  const kickerP = stageProgress(dp, 0.3, 0.62);
+  const headlineP = stageProgress(dp, 0.4, 0.84);
+  const revealTextP = stageProgress(reveal, 0.1, 0.9);
+  const subtextP = stageProgress(reveal, 0.35, 1.0);
+
+  const bgClip = getFillSweepClipPath(bgSweepP, 'diag');
+  const kickerClip = getFillSweepClipPath(kickerP, 'ltr');
 
   const borderColor =
     variant === 'myth-buster'
@@ -88,7 +104,6 @@ export const KineticQuote: React.FC<KineticQuoteProps> = ({
     <div
       style={{
         position: 'relative',
-        backgroundColor: colors.cardBg,
         borderRadius: 6,
         padding: portrait ? '46px 38px' : '50px 64px',
         display: 'flex',
@@ -101,6 +116,20 @@ export const KineticQuote: React.FC<KineticQuoteProps> = ({
         ...style,
       }}
     >
+      {bgSweepP > 0.001 ? (
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 6,
+            backgroundColor: colors.cardBg,
+            borderRadius: 4,
+            pointerEvents: 'none',
+            ...(bgClip ? {clipPath: bgClip} : {}),
+          }}
+        />
+      ) : null}
+
       <svg
         width="100%"
         height="100%"
@@ -109,9 +138,10 @@ export const KineticQuote: React.FC<KineticQuoteProps> = ({
         aria-hidden="true"
         style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}
       >
-        {sketches.border[boilSeed].strokePaths.map((p) => (
-          <path key={p.key} d={p.d} fill="none" stroke={p.stroke} strokeWidth={p.strokeWidth} strokeLinecap="round" />
-        ))}
+        <SketchPathGroup
+          strokePaths={sketches.border[boilSeed].strokePaths}
+          progress={borderP}
+        />
       </svg>
 
       {kicker ? (
@@ -119,7 +149,7 @@ export const KineticQuote: React.FC<KineticQuoteProps> = ({
           style={{
             position: 'relative',
             fontFamily: fonts.hand,
-            fontSize: portrait ? 24 : 24,
+            fontSize: 24,
             letterSpacing: '0.1em',
             color: kickerColor,
             textTransform: 'uppercase',
@@ -128,15 +158,22 @@ export const KineticQuote: React.FC<KineticQuoteProps> = ({
             padding: '4px 16px',
             backgroundColor: colors.paper,
             transform: 'rotate(-1.5deg)',
+            visibility: kickerP <= 0.001 ? 'hidden' : 'visible',
+            ...(kickerClip ? {clipPath: kickerClip} : {}),
           }}
         >
-          {kicker}
+          <SketchText as="span" progress={stageProgress(kickerP, 0.25, 1.0)} style={{display: 'inline-block'}}>
+            {kicker}
+          </SketchText>
         </span>
       ) : null}
 
       <div style={{position: 'relative', display: 'inline-block', padding: '0 14px'}}>
-        <span
+        <SketchText
+          as="span"
+          progress={headlineP}
           style={{
+            display: 'inline-block',
             fontFamily: fonts.headline,
             fontSize: portrait ? 74 : variant === 'myth-buster' ? 92 : 76,
             fontWeight: 700,
@@ -145,7 +182,7 @@ export const KineticQuote: React.FC<KineticQuoteProps> = ({
           }}
         >
           {headline}
-        </span>
+        </SketchText>
 
         {variant === 'myth-buster' && strike > 0.01 ? (
           <svg
@@ -156,22 +193,7 @@ export const KineticQuote: React.FC<KineticQuoteProps> = ({
             aria-hidden="true"
             style={{position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'visible'}}
           >
-            {sketches.slash[boilSeed].map((p) => {
-              const ev = evolveRoughStroke(p.d, strike);
-              if (!ev.visible) return null;
-              return (
-                <path
-                  key={p.key}
-                  d={p.d}
-                  fill="none"
-                  stroke={p.stroke}
-                  strokeWidth={p.strokeWidth}
-                  strokeDasharray={ev.strokeDasharray}
-                  strokeDashoffset={ev.strokeDashoffset}
-                  strokeLinecap="round"
-                />
-              );
-            })}
+            <SketchPathGroup strokePaths={sketches.slash[boilSeed]} progress={strike} />
           </svg>
         ) : null}
       </div>
@@ -181,8 +203,6 @@ export const KineticQuote: React.FC<KineticQuoteProps> = ({
           style={{
             position: 'relative',
             display: 'inline-block',
-            opacity: reveal,
-            transform: `translateY(${((1 - reveal) * 16).toFixed(2)}px)`,
             padding: '6px 26px',
           }}
         >
@@ -208,9 +228,12 @@ export const KineticQuote: React.FC<KineticQuoteProps> = ({
               strokeWidth={64}
             />
           </svg>
-          <span
+          <SketchText
+            as="span"
+            progress={revealTextP}
             style={{
               position: 'relative',
+              display: 'inline-block',
               fontFamily: fonts.number,
               fontSize: portrait ? 58 : 76,
               fontWeight: 700,
@@ -220,15 +243,15 @@ export const KineticQuote: React.FC<KineticQuoteProps> = ({
             }}
           >
             {revealText}
-          </span>
+          </SketchText>
         </div>
       ) : null}
 
       {subtext ? (
-        <div
+        <SketchText
+          progress={subtextP}
           style={{
             position: 'relative',
-            opacity: reveal,
             fontFamily: fonts.hand,
             fontSize: portrait ? 29 : 31,
             lineHeight: 1.32,
@@ -237,7 +260,7 @@ export const KineticQuote: React.FC<KineticQuoteProps> = ({
           }}
         >
           {subtext}
-        </div>
+        </SketchText>
       ) : null}
     </div>
   );

@@ -3,6 +3,7 @@ import {SKETCH_THEME} from '../../config/sketchTheme';
 import type {BoilSeed} from '../../lib/drawnLogicAnimation';
 import {SKETCH_FONTS} from '../../lib/sketchFonts';
 import {SketchAnnotation} from './SketchAnnotation';
+import {SketchText} from './SketchText';
 
 interface SketchStampBadgeProps {
   readonly text: string;
@@ -19,7 +20,6 @@ export const SketchStampBadge: React.FC<SketchStampBadgeProps> = ({
   boxProgress,
   highlightProgress,
   textOpacity,
-  scale,
 }) => {
   const {width, height, stampBadge} = SKETCH_THEME.layout;
 
@@ -34,8 +34,6 @@ export const SketchStampBadge: React.FC<SketchStampBadgeProps> = ({
         position: 'absolute',
         inset: 0,
         pointerEvents: 'none',
-        transform: `scale(${scale})`,
-        transformOrigin: `960px ${stampBadge.y + stampBadge.height / 2}px`,
       }}
     >
       <svg
@@ -87,11 +85,13 @@ export const SketchStampBadge: React.FC<SketchStampBadgeProps> = ({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          opacity: textOpacity,
         }}
       >
-        <span
+        <SketchText
+          as="span"
+          progress={textOpacity}
           style={{
+            display: 'inline-block',
             fontFamily: SKETCH_FONTS.hand,
             fontSize: 40,
             fontWeight: 400,
@@ -102,7 +102,7 @@ export const SketchStampBadge: React.FC<SketchStampBadgeProps> = ({
           }}
         >
           {text}
-        </span>
+        </SketchText>
       </div>
     </footer>
   );

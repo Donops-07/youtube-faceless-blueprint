@@ -4,14 +4,16 @@ import {
   Audio,
   Img,
   interpolate,
-  spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
 import {ErrorBoundary} from '../../../components/ErrorBoundary';
 import {PaperBackground} from '../../../components/sketch/PaperBackground';
+import {SketchPathGroup} from '../../../components/sketch/SketchPathGroup';
+import {SketchText} from '../../../components/sketch/SketchText';
 import {SKETCH_THEME} from '../../../config/sketchTheme';
+import {drawProgress, getFillSweepClipPath} from '../../../lib/drawEngine';
 import type {BoilSeed} from '../../../lib/drawnLogicAnimation';
 import {
   buildBoilVariants,
@@ -104,7 +106,7 @@ export const DrawnLogicSubscribeOutro: React.FC<DrawnLogicSubscribeOutroProps> =
   fadeOut = false,
 }) => {
   const frame = useCurrentFrame();
-  const {fps, durationInFrames} = useVideoConfig();
+  const {durationInFrames} = useVideoConfig();
 
   const subLocal = Math.max(0, frame - startFrame);
   const boilSeed = (1 + (Math.floor(subLocal / 5) % 3)) as BoilSeed;
@@ -145,7 +147,12 @@ export const DrawnLogicSubscribeOutro: React.FC<DrawnLogicSubscribeOutroProps> =
     []
   );
 
-  const subEnter = spring({frame: subLocal, fps, config: {damping: 14, stiffness: 135}});
+  const borderP = drawProgress(subLocal, 0, 18);
+  const badgeHlP = drawProgress(subLocal, 4, 14);
+  const badgeTextP = drawProgress(subLocal, 6, 14);
+  const shotSweepP = drawProgress(subLocal, 8, 14);
+  const shotClip = getFillSweepClipPath(shotSweepP, 'ltr');
+
   const clickAt = Math.max(1, Math.round(clickAtFrame));
   const clicked = subLocal >= clickAt;
 
@@ -160,11 +167,9 @@ export const DrawnLogicSubscribeOutro: React.FC<DrawnLogicSubscribeOutroProps> =
       : 1;
 
   const rippleP = clicked ? interpolate(subLocal, [clickAt, clickAt + 20], [0, 1], CLAMP) : 0;
-  const toastEnter = spring({
-    frame: Math.max(0, subLocal - Math.max(0, Math.round(toastDelayFrames))),
-    fps,
-    config: {damping: 14, stiffness: 145},
-  });
+  const toastStart = Math.max(0, Math.round(toastDelayFrames));
+  const toastP = drawProgress(subLocal, toastStart, 18);
+  const toastClip = getFillSweepClipPath(toastP, 'ltr');
 
   const fadeOutStart = Math.max(0, durationInFrames - 10);
   const outroOpacity = fadeOut
@@ -184,13 +189,7 @@ export const DrawnLogicSubscribeOutro: React.FC<DrawnLogicSubscribeOutroProps> =
         alignItems: 'center',
         justifyContent: 'center',
         fontFamily: SKETCH_FONTS.hand,
-        opacity: interpolate(subEnter, [0, 1], [0, 1], CLAMP) * outroOpacity,
-        transform: `translateY(${interpolate(subEnter, [0, 1], [28, 0])}px) scale(${interpolate(
-          subEnter,
-          [0, 1],
-          [0.94, 1],
-          CLAMP
-        )})`,
+        opacity: outroOpacity,
       }}
     >
       {withAudio ? (
@@ -199,7 +198,16 @@ export const DrawnLogicSubscribeOutro: React.FC<DrawnLogicSubscribeOutroProps> =
 
       {showBrandHeader || hasBadge ? (
         <div style={{marginBottom: 30, display: 'flex', alignItems: 'center', gap: 28}}>
-          {showBrandHeader ? <DrawnLogicBrandMark size={52} opacity={1} /> : null}
+          {showBrandHeader ? (
+            <div
+              style={{
+                visibility: shotSweepP <= 0.001 ? 'hidden' : 'visible',
+                ...(shotClip ? {clipPath: shotClip} : {}),
+              }}
+            >
+              <DrawnLogicBrandMark size={52} opacity={1} />
+            </div>
+          ) : null}
           {hasBadge ? (
             <div style={{position: 'relative', display: 'inline-flex', alignItems: 'center', padding: '6px 24px'}}>
               <svg
@@ -210,21 +218,18 @@ export const DrawnLogicSubscribeOutro: React.FC<DrawnLogicSubscribeOutroProps> =
                 preserveAspectRatio="none"
                 style={{position: 'absolute', inset: 0, overflow: 'visible'}}
               >
-                {badgeHighlightVariants[boilSeed].map((entry) => (
-                  <path
-                    key={entry.key}
-                    d={entry.d}
-                    stroke={entry.stroke}
-                    strokeWidth={entry.strokeWidth}
-                    strokeOpacity={SKETCH_THEME.colors.amberHighlightOpacity}
-                    strokeLinecap="round"
-                    fill="none"
-                  />
-                ))}
+                <SketchPathGroup
+                  strokePaths={badgeHighlightVariants[boilSeed]}
+                  progress={badgeHlP}
+                  strokeOpacity={SKETCH_THEME.colors.amberHighlightOpacity}
+                />
               </svg>
-              <span
+              <SketchText
+                as="span"
+                progress={badgeTextP}
                 style={{
                   position: 'relative',
+                  display: 'inline-block',
                   fontFamily: SKETCH_FONTS.number,
                   fontSize: 24,
                   fontWeight: 700,
@@ -233,7 +238,7 @@ export const DrawnLogicSubscribeOutro: React.FC<DrawnLogicSubscribeOutroProps> =
                 }}
               >
                 {badgeText}
-              </span>
+              </SketchText>
             </div>
           ) : null}
         </div>
@@ -257,17 +262,11 @@ export const DrawnLogicSubscribeOutro: React.FC<DrawnLogicSubscribeOutroProps> =
           viewBox={`0 0 ${FRAME_W + 28} ${FRAME_H + 28}`}
           style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}
         >
-          {borderVariants[boilSeed].strokePaths.map((entry) => (
-            <path
-              key={entry.key}
-              d={entry.d}
-              stroke={clicked ? SKETCH_THEME.colors.green : entry.stroke}
-              strokeWidth={entry.strokeWidth}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              fill="none"
-            />
-          ))}
+          <SketchPathGroup
+            strokePaths={borderVariants[boilSeed].strokePaths}
+            progress={borderP}
+            strokeColorOverride={clicked ? SKETCH_THEME.colors.green : undefined}
+          />
         </svg>
 
         <div
@@ -278,6 +277,8 @@ export const DrawnLogicSubscribeOutro: React.FC<DrawnLogicSubscribeOutroProps> =
             borderRadius: 16,
             overflow: 'hidden',
             backgroundColor: '#0F0F0F',
+            visibility: shotSweepP <= 0.001 ? 'hidden' : 'visible',
+            ...(shotClip ? {clipPath: shotClip} : {}),
           }}
         >
           <Img
@@ -376,11 +377,13 @@ export const DrawnLogicSubscribeOutro: React.FC<DrawnLogicSubscribeOutroProps> =
             fontWeight: 700,
             letterSpacing: '0.05em',
             color: SKETCH_THEME.colors.ink,
-            opacity: interpolate(toastEnter, [0, 1], [0, 1], CLAMP),
-            transform: `translateY(${interpolate(toastEnter, [0, 1], [14, 0])}px)`,
+            visibility: toastP <= 0.001 ? 'hidden' : 'visible',
+            ...(toastClip ? {clipPath: toastClip} : {}),
           }}
         >
-          {toastText}
+          <SketchText as="span" progress={drawProgress(subLocal, toastStart + 4, 14)} style={{display: 'inline-block'}}>
+            {toastText}
+          </SketchText>
         </div>
       ) : null}
     </section>

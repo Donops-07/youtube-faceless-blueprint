@@ -3,7 +3,10 @@ import {Easing, Img, interpolate, spring, staticFile} from 'remotion';
 import {CLAMP, DRAWN_AIRPLANE_THEME} from '../config/drawnAirplaneTheme';
 import {DRAWN_LOGIC_BRAND} from '../config/drawnLogicBrand';
 import type {BoilSeed} from '../lib/drawnLogicAnimation';
+import {drawProgress, getFillSweepClipPath, stageProgress} from '../lib/drawEngine';
 import {buildBoilVariants, buildRoughRectPaths} from '../lib/roughPaths';
+import {SketchPathGroup} from './sketch/SketchPathGroup';
+import {SketchText} from './sketch/SketchText';
 
 export interface SubscribeOutroCardProps {
   readonly frame: number;
@@ -24,11 +27,18 @@ export const SubscribeOutroCard: React.FC<SubscribeOutroCardProps> = ({
   const sub = DRAWN_LOGIC_BRAND.subscribeButton;
 
   const local = Math.max(0, frame - startFrame);
-  const cardIn = spring({
-    frame: local,
-    fps,
-    config: {damping: 14, stiffness: 155, mass: 0.85},
-  });
+
+  const headerP = drawProgress(local, 0, 18);
+  const borderP = drawProgress(local, 4, 18);
+  const frameSweepP = drawProgress(local, 10, 16);
+  const tapeP = drawProgress(local, 16, 10);
+  const tapBadgeP = drawProgress(local, 18, 10);
+  const bottomP = drawProgress(local, 46, 16);
+
+  const frameClip = getFillSweepClipPath(frameSweepP, 'ltr');
+  const tapeClip = getFillSweepClipPath(tapeP, 'ltr');
+  const tapClip = getFillSweepClipPath(tapBadgeP, 'ltr');
+  const bottomClip = getFillSweepClipPath(bottomP, 'ltr');
 
   // Exact native 1129:404 aspect ratio so our measured Subscribe box aligns pixel-for-pixel
   const shotW = portrait ? 940 : 1260;
@@ -81,12 +91,6 @@ export const SubscribeOutroCard: React.FC<SubscribeOutroCardProps> = ({
     ? Math.sin((local - 42) * 0.85) * 18 * Math.exp(-(local - 42) * 0.045)
     : 0;
 
-  const badgeIn = spring({
-    frame: Math.max(0, local - 48),
-    fps,
-    config: {damping: 13, stiffness: 165, mass: 0.8},
-  });
-
   const cxPx = (sub.centerXPct / 100) * shotW;
   const cyPx = (sub.centerYPct / 100) * shotH;
 
@@ -99,24 +103,25 @@ export const SubscribeOutroCard: React.FC<SubscribeOutroCardProps> = ({
         justifyContent: 'center',
         gap: portrait ? 28 : 26,
         width: '100%',
-        opacity: Math.min(1, cardIn * 1.4),
-        transform: `translateY(${((1 - cardIn) * 44).toFixed(1)}px) scale(${(0.92 + 0.08 * Math.min(1.04, cardIn)).toFixed(3)})`,
       }}
     >
       {/* Header prompt */}
       <div style={{textAlign: 'center'}}>
-        <div
+        <SketchText
+          progress={stageProgress(headerP, 0, 0.72)}
           style={{
             fontFamily: fonts.hand,
-            fontSize: portrait ? 28 : 28,
+            fontSize: 28,
             letterSpacing: '0.1em',
             color: colors.inkMuted,
             textTransform: 'uppercase',
           }}
         >
           Enjoyed This Visual Breakdown?
-        </div>
-        <h2
+        </SketchText>
+        <SketchText
+          as="h2"
+          progress={stageProgress(headerP, 0.25, 1.0)}
           style={{
             margin: '4px 0 0',
             fontFamily: fonts.headline,
@@ -127,7 +132,7 @@ export const SubscribeOutroCard: React.FC<SubscribeOutroCardProps> = ({
           }}
         >
           Subscribe to <span style={{color: colors.red}}>Drawn Logic</span>
-        </h2>
+        </SketchText>
       </div>
 
       {/* Exact YouTube Channel Profile Screenshot inside Sketchbook Browser Mockup */}
@@ -136,41 +141,61 @@ export const SubscribeOutroCard: React.FC<SubscribeOutroCardProps> = ({
           position: 'relative',
           width: frameW,
           height: frameH,
-          backgroundColor: '#0F0F0F',
           borderRadius: 16,
           padding: '42px 12px 12px 12px',
           boxSizing: 'border-box',
         }}
       >
+        {/* Swept dark browser backing */}
+        {frameSweepP > 0.001 ? (
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              backgroundColor: '#0F0F0F',
+              borderRadius: 16,
+              pointerEvents: 'none',
+              ...(frameClip ? {clipPath: frameClip} : {}),
+            }}
+          />
+        ) : null}
+
         {/* Masking tape strips holding the browser screenshot onto sketchbook paper */}
-        <div
-          style={{
-            position: 'absolute',
-            top: -14,
-            left: 86,
-            width: 120,
-            height: 24,
-            backgroundColor: 'rgba(245, 232, 188, 0.88)',
-            border: '1.5px solid rgba(31,35,40,0.22)',
-            borderRadius: 2,
-            transform: 'rotate(-3deg)',
-            zIndex: 8,
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            top: -14,
-            right: 86,
-            width: 120,
-            height: 24,
-            backgroundColor: 'rgba(245, 232, 188, 0.88)',
-            border: '1.5px solid rgba(31,35,40,0.22)',
-            borderRadius: 2,
-            transform: 'rotate(3deg)',
-            zIndex: 8,
-          }}
-        />
+        {tapeP > 0.001 ? (
+          <>
+            <div
+              style={{
+                position: 'absolute',
+                top: -14,
+                left: 86,
+                width: 120,
+                height: 24,
+                backgroundColor: 'rgba(245, 232, 188, 0.88)',
+                border: '1.5px solid rgba(31,35,40,0.22)',
+                borderRadius: 2,
+                transform: 'rotate(-3deg)',
+                zIndex: 8,
+                ...(tapeClip ? {clipPath: tapeClip} : {}),
+              }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                top: -14,
+                right: 86,
+                width: 120,
+                height: 24,
+                backgroundColor: 'rgba(245, 232, 188, 0.88)',
+                border: '1.5px solid rgba(31,35,40,0.22)',
+                borderRadius: 2,
+                transform: 'rotate(3deg)',
+                zIndex: 8,
+                ...(tapeClip ? {clipPath: tapeClip} : {}),
+              }}
+            />
+          </>
+        ) : null}
 
         {/* Browser top chrome bar */}
         <div
@@ -183,6 +208,8 @@ export const SubscribeOutroCard: React.FC<SubscribeOutroCardProps> = ({
             display: 'flex',
             alignItems: 'center',
             gap: 10,
+            visibility: frameSweepP <= 0.001 ? 'hidden' : 'visible',
+            ...(frameClip ? {clipPath: frameClip} : {}),
           }}
         >
           <div style={{display: 'flex', gap: 6}}>
@@ -215,6 +242,8 @@ export const SubscribeOutroCard: React.FC<SubscribeOutroCardProps> = ({
             height: shotH,
             borderRadius: 8,
             overflow: 'hidden',
+            visibility: frameSweepP <= 0.001 ? 'hidden' : 'visible',
+            ...(frameClip ? {clipPath: frameClip} : {}),
           }}
         >
           <Img
@@ -227,7 +256,7 @@ export const SubscribeOutroCard: React.FC<SubscribeOutroCardProps> = ({
           />
 
           {/* Before click: Amber curved pointer & TAP SUBSCRIBE badge */}
-          {!isSubscribed && local >= 8 ? (
+          {!isSubscribed && tapBadgeP > 0.001 ? (
             <div
               style={{
                 position: 'absolute',
@@ -246,9 +275,12 @@ export const SubscribeOutroCard: React.FC<SubscribeOutroCardProps> = ({
                 fontWeight: 700,
                 transform: `translateX(${(Math.sin(local * 0.35) * 4).toFixed(1)}px)`,
                 whiteSpace: 'nowrap',
+                ...(tapClip ? {clipPath: tapClip} : {}),
               }}
             >
-              ← TAP SUBSCRIBE!
+              <SketchText as="span" progress={stageProgress(tapBadgeP, 0.25, 1.0)} style={{display: 'inline-block'}}>
+                ← TAP SUBSCRIBE!
+              </SketchText>
             </div>
           ) : null}
 
@@ -389,17 +421,10 @@ export const SubscribeOutroCard: React.FC<SubscribeOutroCardProps> = ({
           style={{position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 5}}
           aria-hidden="true"
         >
-          {borderVariants[boilSeed].strokePaths.map((p) => (
-            <path
-              key={p.key}
-              d={p.d}
-              fill="none"
-              stroke={p.stroke}
-              strokeWidth={p.strokeWidth}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          ))}
+          <SketchPathGroup
+            strokePaths={borderVariants[boilSeed].strokePaths}
+            progress={borderP}
+          />
         </svg>
       </div>
 
@@ -411,8 +436,8 @@ export const SubscribeOutroCard: React.FC<SubscribeOutroCardProps> = ({
           justifyContent: 'center',
           flexWrap: portrait ? 'wrap' : 'nowrap',
           gap: portrait ? 18 : 28,
-          opacity: local >= 48 ? Math.min(1, badgeIn * 1.4) : 0.9,
-          transform: `translateY(${((1 - badgeIn) * 14).toFixed(1)}px)`,
+          visibility: bottomP <= 0.001 ? 'hidden' : 'visible',
+          ...(bottomClip ? {clipPath: bottomClip} : {}),
         }}
       >
         <div
@@ -437,12 +462,12 @@ export const SubscribeOutroCard: React.FC<SubscribeOutroCardProps> = ({
             }}
           />
           <div>
-            <div style={{fontFamily: fonts.number, fontSize: portrait ? 24 : 26, fontWeight: 700, color: colors.ink, lineHeight: 1.05}}>
+            <SketchText progress={stageProgress(bottomP, 0.15, 0.85)} style={{fontFamily: fonts.number, fontSize: portrait ? 24 : 26, fontWeight: 700, color: colors.ink, lineHeight: 1.05}}>
               {DRAWN_LOGIC_BRAND.name} <span style={{color: colors.inkMuted, fontSize: 18}}>{DRAWN_LOGIC_BRAND.handle}</span>
-            </div>
-            <div style={{fontFamily: fonts.hand, fontSize: portrait ? 20 : 22, color: colors.inkMuted}}>
+            </SketchText>
+            <SketchText progress={stageProgress(bottomP, 0.3, 1.0)} style={{fontFamily: fonts.hand, fontSize: portrait ? 20 : 22, color: colors.inkMuted}}>
               New visual explainers every week
-            </div>
+            </SketchText>
           </div>
         </div>
 
@@ -458,7 +483,9 @@ export const SubscribeOutroCard: React.FC<SubscribeOutroCardProps> = ({
             color: colors.ink,
           }}
         >
-          UP NEXT: <span style={{color: colors.red}}>&ldquo;0% Interest&rdquo; BNPL →</span>
+          <SketchText as="span" progress={stageProgress(bottomP, 0.35, 1.0)} style={{display: 'inline-block'}}>
+            UP NEXT: <span style={{color: colors.red}}>&ldquo;0% Interest&rdquo; BNPL →</span>
+          </SketchText>
         </div>
       </div>
     </div>

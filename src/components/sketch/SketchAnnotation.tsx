@@ -1,5 +1,6 @@
 import React, {useMemo} from 'react';
 import {SKETCH_THEME} from '../../config/sketchTheme';
+import {computeSequentialStrokes, evolvePathFast} from '../../lib/drawEngine';
 import type {BoilSeed} from '../../lib/drawnLogicAnimation';
 import {
   buildBoilVariants,
@@ -8,7 +9,6 @@ import {
   buildRoughHighlighterPath,
   buildRoughRectPaths,
   buildRoughStrikeXPaths,
-  evolveRoughStroke,
   type SketchPathEntry,
 } from '../../lib/roughPaths';
 
@@ -127,11 +127,12 @@ export const SketchAnnotation: React.FC<SketchAnnotationProps> = ({
 
   const paths = variants[boilSeed];
   const isMarker = variant === 'highlight' || variant === 'underline';
+  const sequenced = computeSequentialStrokes(paths, progress, 0.12);
 
   return (
     <g opacity={opacity}>
-      {paths.map((entry) => {
-        const evolved = evolveRoughStroke(entry.d, progress);
+      {sequenced.map(({entry, progress: localP}) => {
+        const evolved = evolvePathFast(entry.d, localP);
         if (!evolved.visible) {
           return null;
         }
@@ -142,8 +143,12 @@ export const SketchAnnotation: React.FC<SketchAnnotationProps> = ({
             fill="none"
             stroke={entry.stroke}
             strokeWidth={entry.strokeWidth}
-            strokeDasharray={evolved.strokeDasharray}
-            strokeDashoffset={evolved.strokeDashoffset}
+            {...(evolved.strokeDasharray !== 'none'
+              ? {
+                  strokeDasharray: evolved.strokeDasharray,
+                  strokeDashoffset: evolved.strokeDashoffset,
+                }
+              : {})}
             strokeLinecap={isMarker ? 'butt' : 'round'}
             strokeLinejoin="round"
           />

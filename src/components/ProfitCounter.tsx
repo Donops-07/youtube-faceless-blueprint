@@ -2,8 +2,11 @@ import React, {useMemo} from 'react';
 import {DRAWN_AIRPLANE_THEME, TABULAR_NUMS} from '../config/drawnAirplaneTheme';
 import {formatCents} from '../data/flightMath';
 import type {BoilSeed} from '../lib/drawnLogicAnimation';
-import {buildBoilVariants, buildRoughRectPaths, evolveRoughStroke} from '../lib/roughPaths';
+import {getFillSweepClipPath, stageProgress} from '../lib/drawEngine';
+import {buildBoilVariants, buildRoughRectPaths} from '../lib/roughPaths';
 import {SketchAnnotation} from './sketch/SketchAnnotation';
+import {SketchPathGroup} from './sketch/SketchPathGroup';
+import {SketchText} from './sketch/SketchText';
 
 export interface ProfitCounterProps {
   readonly cents: number;
@@ -38,6 +41,13 @@ export const ProfitCounter: React.FC<ProfitCounterProps> = ({
   const intCents = Math.round(cents);
   const flash = Math.max(0, Math.min(1, breakEvenFlash));
   const prog = Math.max(0, Math.min(1, drawProgress));
+
+  const outlineP = stageProgress(prog, 0, 0.58);
+  const bgSweepP = stageProgress(prog, 0.25, 0.65);
+  const hachureP = stageProgress(prog, 0.36, 0.84);
+  const textP = stageProgress(prog, 0.42, 0.96);
+  const highlightP = stageProgress(prog, 0.46, 0.9);
+  const bgClip = getFillSweepClipPath(bgSweepP, 'diag');
 
   let valueColor: string = colors.ink;
   let strokeColor: string = colors.ink;
@@ -109,12 +119,12 @@ export const ProfitCounter: React.FC<ProfitCounterProps> = ({
   );
 
   const scaleTransform = flash > 0 ? 1 + Math.sin(flash * Math.PI) * 0.04 : 1;
+  const badgeClip = getFillSweepClipPath(stageProgress(textP, 0.15, 0.78), 'ltr');
 
   return (
     <div
       style={{
         position: 'relative',
-        backgroundColor: flash > 0.1 && mode === 'pnl' && intCents >= 0 ? '#E8F5EC' : colors.cardBg,
         borderRadius: 6,
         padding: dims.pad,
         display: 'flex',
@@ -126,7 +136,22 @@ export const ProfitCounter: React.FC<ProfitCounterProps> = ({
         ...style,
       }}
     >
-      {/* RoughJS ink border & optional red hachure fill */}
+      {/* Swept cream card backing strictly behind border & text */}
+      {bgSweepP > 0.001 ? (
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 4,
+            backgroundColor: flash > 0.1 && mode === 'pnl' && intCents >= 0 ? '#E8F5EC' : colors.cardBg,
+            borderRadius: 4,
+            pointerEvents: 'none',
+            ...(bgClip ? {clipPath: bgClip} : {}),
+          }}
+        />
+      ) : null}
+
+      {/* RoughJS ink border & scribbled red hachure fill */}
       <svg
         width="100%"
         height="100%"
@@ -135,34 +160,13 @@ export const ProfitCounter: React.FC<ProfitCounterProps> = ({
         aria-hidden="true"
         style={{position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'visible'}}
       >
-        {roughBorder[boilSeed].fillPaths.map((p) => (
-          <path
-            key={p.key}
-            d={p.d}
-            fill="none"
-            stroke={p.stroke}
-            strokeWidth={p.strokeWidth}
-            strokeLinecap="round"
-            opacity={0.72 * prog}
-          />
-        ))}
-        {roughBorder[boilSeed].strokePaths.map((p) => {
-          const ev = evolveRoughStroke(p.d, prog);
-          if (!ev.visible) return null;
-          return (
-            <path
-              key={p.key}
-              d={p.d}
-              fill="none"
-              stroke={p.stroke}
-              strokeWidth={p.strokeWidth}
-              strokeDasharray={ev.strokeDasharray}
-              strokeDashoffset={ev.strokeDashoffset}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          );
-        })}
+        <SketchPathGroup
+          strokePaths={roughBorder[boilSeed].strokePaths}
+          fillPaths={roughBorder[boilSeed].fillPaths}
+          progress={outlineP}
+          fillProgress={hachureP}
+          fillOpacity={0.72}
+        />
       </svg>
 
       {/* Content */}
@@ -175,8 +179,11 @@ export const ProfitCounter: React.FC<ProfitCounterProps> = ({
           gap: 12,
         }}
       >
-        <span
+        <SketchText
+          as="span"
+          progress={stageProgress(textP, 0, 0.65)}
           style={{
+            display: 'inline-block',
             fontFamily: fonts.hand,
             fontSize: dims.labelSize,
             letterSpacing: '0.07em',
@@ -185,7 +192,7 @@ export const ProfitCounter: React.FC<ProfitCounterProps> = ({
           }}
         >
           {label}
-        </span>
+        </SketchText>
 
         <div style={{display: 'flex', alignItems: 'center', gap: 6}}>
           {mode === 'pnl' && intCents >= 0 && flash > 0.05 ? (
@@ -215,6 +222,8 @@ export const ProfitCounter: React.FC<ProfitCounterProps> = ({
               padding: '0 8px',
               backgroundColor: colors.paper,
               whiteSpace: 'nowrap',
+              visibility: stageProgress(textP, 0.15, 0.78) <= 0.001 ? 'hidden' : 'visible',
+              ...(badgeClip ? {clipPath: badgeClip} : {}),
             }}
           >
             {badgeText}
@@ -241,12 +250,13 @@ export const ProfitCounter: React.FC<ProfitCounterProps> = ({
             height={36}
             color={highlightColor}
             opacity={mode === 'pnl' && intCents >= 0 ? 0.24 : 0.28}
-            progress={prog}
+            progress={highlightP}
             boilSeed={boilSeed}
             strokeWidth={36}
           />
         </svg>
-        <div
+        <SketchText
+          progress={stageProgress(textP, 0.18, 0.88)}
           style={{
             position: 'relative',
             fontFamily: fonts.number,
@@ -259,11 +269,12 @@ export const ProfitCounter: React.FC<ProfitCounterProps> = ({
           }}
         >
           {formatCents(intCents, {showSign, showDecimals})}
-        </div>
+        </SketchText>
       </div>
 
       {sublabel ? (
-        <div
+        <SketchText
+          progress={stageProgress(textP, 0.38, 1.0)}
           style={{
             position: 'relative',
             fontFamily: fonts.hand,
@@ -273,7 +284,7 @@ export const ProfitCounter: React.FC<ProfitCounterProps> = ({
           }}
         >
           {sublabel}
-        </div>
+        </SketchText>
       ) : null}
     </div>
   );

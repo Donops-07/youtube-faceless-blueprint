@@ -2,6 +2,7 @@ import React, {useMemo} from 'react';
 import type {DrawnLogicNodeSpec} from '../../config/drawnLogic';
 import {SKETCH_THEME} from '../../config/sketchTheme';
 import {formatUsdFromCents} from '../../lib/animation';
+import {stageProgress} from '../../lib/drawEngine';
 import type {BoilSeed} from '../../lib/drawnLogicAnimation';
 import {
   buildBoilVariants,
@@ -9,13 +10,13 @@ import {
   buildRoughCoinPaths,
   buildRoughLinePaths,
   buildRoughRectPaths,
-  evolveRoughStroke,
   sampleSpinePoint,
   type CurvedArrowVariant,
-  type SketchPathEntry,
 } from '../../lib/roughPaths';
 import {SKETCH_FONTS} from '../../lib/sketchFonts';
 import {SketchAnnotation} from './SketchAnnotation';
+import {SketchPathGroup} from './SketchPathGroup';
+import {SketchText} from './SketchText';
 
 interface SketchMoneyFlowProps {
   readonly nodes: readonly [DrawnLogicNodeSpec, DrawnLogicNodeSpec, DrawnLogicNodeSpec];
@@ -58,31 +59,6 @@ function getCardBoxes(): readonly [CardBox, CardBox, CardBox] {
     {x: x1, y: diagramTopY, width: cardWidth, height: cardHeight},
     {x: x2, y: diagramTopY, width: cardWidth, height: cardHeight},
   ];
-}
-
-function renderEvolvedPaths(paths: readonly SketchPathEntry[], progress: number): React.ReactNode {
-  if (progress <= 0.001) {
-    return null;
-  }
-  return paths.map((entry) => {
-    const evolved = evolveRoughStroke(entry.d, progress);
-    if (!evolved.visible) {
-      return null;
-    }
-    return (
-      <path
-        key={entry.key}
-        d={entry.d}
-        fill={entry.fill === 'none' ? 'none' : entry.fill}
-        stroke={entry.stroke === 'none' ? 'none' : entry.stroke}
-        strokeWidth={entry.strokeWidth}
-        strokeDasharray={evolved.strokeDasharray}
-        strokeDashoffset={evolved.strokeDashoffset}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    );
-  });
 }
 
 export const SketchMoneyFlow: React.FC<SketchMoneyFlowProps> = ({
@@ -264,35 +240,29 @@ export const SketchMoneyFlow: React.FC<SketchMoneyFlowProps> = ({
         aria-label="Hand-sketched payment cards connected by curved ink arrows and traveling dollar coin"
         style={{position: 'absolute', inset: 0}}
       >
-        {/* Card 2 red hachure fill tint underneath text */}
-        {card2FillOpacity > 0.001 ? (
-          <g opacity={card2FillOpacity}>
-            {sketchCache.card2[boilSeed].fillPaths.map((entry) => (
-              <path
-                key={entry.key}
-                d={entry.d}
-                fill="none"
-                stroke={entry.stroke}
-                strokeWidth={entry.strokeWidth}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            ))}
-          </g>
-        ) : null}
-
-        {/* Rough card borders drawn via evolvePath */}
-        {renderEvolvedPaths(sketchCache.card1[boilSeed].strokePaths, card1Progress)}
-        {renderEvolvedPaths(sketchCache.card2[boilSeed].strokePaths, card2Progress)}
-        {renderEvolvedPaths(sketchCache.card3[boilSeed].strokePaths, card3Progress)}
+        {/* Rough card borders drawn sequentially; Card 2 red hachure scribbles stroke-by-stroke */}
+        <SketchPathGroup
+          strokePaths={sketchCache.card1[boilSeed].strokePaths}
+          progress={card1Progress}
+        />
+        <SketchPathGroup
+          strokePaths={sketchCache.card2[boilSeed].strokePaths}
+          fillPaths={sketchCache.card2[boilSeed].fillPaths}
+          progress={card2Progress}
+          fillProgress={card2FillOpacity}
+        />
+        <SketchPathGroup
+          strokePaths={sketchCache.card3[boilSeed].strokePaths}
+          progress={card3Progress}
+        />
 
         {/* Curved ink arrow 1 + arrowhead */}
-        {renderEvolvedPaths(arrow1Cur.shaftPaths, arrow1Progress)}
-        {renderEvolvedPaths(arrow1Cur.headPaths, arrow1HeadProgress)}
+        <SketchPathGroup strokePaths={arrow1Cur.shaftPaths} progress={arrow1Progress} />
+        <SketchPathGroup strokePaths={arrow1Cur.headPaths} progress={arrow1HeadProgress} />
 
         {/* Curved ink arrow 2 + arrowhead */}
-        {renderEvolvedPaths(arrow2Cur.shaftPaths, arrow2Progress)}
-        {renderEvolvedPaths(arrow2Cur.headPaths, arrow2HeadProgress)}
+        <SketchPathGroup strokePaths={arrow2Cur.shaftPaths} progress={arrow2Progress} />
+        <SketchPathGroup strokePaths={arrow2Cur.headPaths} progress={arrow2HeadProgress} />
 
         {/* Red marker circle + underline accent emphasizing "2.9%" on Card 2 */}
         <SketchAnnotation
@@ -307,10 +277,10 @@ export const SketchMoneyFlow: React.FC<SketchMoneyFlowProps> = ({
           boilSeed={boilSeed}
           strokeWidth={3.2}
         />
-        {renderEvolvedPaths(
-          sketchCache.feeSlash[boilSeed],
-          Math.max(0, Math.min(1, (feeMarkProgress - 0.45) / 0.55))
-        )}
+        <SketchPathGroup
+          strokePaths={sketchCache.feeSlash[boilSeed]}
+          progress={Math.max(0, Math.min(1, (feeMarkProgress - 0.45) / 0.55))}
+        />
 
         {/* Forest green checkmark sketching inside Card 3 top-right corner */}
         <SketchAnnotation
@@ -399,7 +369,11 @@ export const SketchMoneyFlow: React.FC<SketchMoneyFlowProps> = ({
           if (!box || progress === undefined) {
             throw new Error(`Missing box or progress for DrawnLogic node index ${idx} (${node.id}).`);
           }
-          const textOpacity = Math.max(0, Math.min(1, (progress - 0.15) / 0.55));
+          const textP = Math.max(0, Math.min(1, (progress - 0.15) / 0.55));
+          const stepWriteP = stageProgress(textP, 0, 0.45);
+          const titleWriteP = stageProgress(textP, 0.14, 0.65);
+          const amountWriteP = stageProgress(textP, 0.34, 0.85);
+          const subWriteP = stageProgress(textP, 0.52, 1.0);
           const accentColor =
             node.kind === 'fee'
               ? SKETCH_THEME.colors.red
@@ -427,11 +401,12 @@ export const SketchMoneyFlow: React.FC<SketchMoneyFlowProps> = ({
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                opacity: textOpacity,
               }}
             >
               <div>
-                <span
+                <SketchText
+                  as="span"
+                  progress={stepWriteP}
                   style={{
                     display: 'block',
                     fontFamily: SKETCH_FONTS.hand,
@@ -442,8 +417,10 @@ export const SketchMoneyFlow: React.FC<SketchMoneyFlowProps> = ({
                   }}
                 >
                   {node.stepLabel}
-                </span>
-                <h2
+                </SketchText>
+                <SketchText
+                  as="h2"
+                  progress={titleWriteP}
                   style={{
                     margin: '6px 0 0 0',
                     fontFamily: SKETCH_FONTS.hand,
@@ -455,10 +432,12 @@ export const SketchMoneyFlow: React.FC<SketchMoneyFlowProps> = ({
                   }}
                 >
                   {node.title}
-                </h2>
+                </SketchText>
               </div>
 
-              <p
+              <SketchText
+                as="p"
+                progress={amountWriteP}
                 style={{
                   margin: 0,
                   fontFamily: SKETCH_FONTS.number,
@@ -470,10 +449,11 @@ export const SketchMoneyFlow: React.FC<SketchMoneyFlowProps> = ({
                 }}
               >
                 {amountDisplay}
-              </p>
+              </SketchText>
 
               {node.kind === 'fee' ? (
-                <div
+                <SketchText
+                  progress={subWriteP}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -505,9 +485,11 @@ export const SketchMoneyFlow: React.FC<SketchMoneyFlowProps> = ({
                   >
                     NETWORK CUT
                   </span>
-                </div>
+                </SketchText>
               ) : (
-                <span
+                <SketchText
+                  as="span"
+                  progress={subWriteP}
                   style={{
                     display: 'block',
                     height: 36,
@@ -520,7 +502,7 @@ export const SketchMoneyFlow: React.FC<SketchMoneyFlowProps> = ({
                   }}
                 >
                   {node.subLabel}
-                </span>
+                </SketchText>
               )}
             </li>
           );

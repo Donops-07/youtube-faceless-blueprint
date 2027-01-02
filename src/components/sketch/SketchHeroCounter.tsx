@@ -4,6 +4,7 @@ import {formatUsdFromCents} from '../../lib/animation';
 import type {BoilSeed} from '../../lib/drawnLogicAnimation';
 import {SKETCH_FONTS} from '../../lib/sketchFonts';
 import {SketchAnnotation} from './SketchAnnotation';
+import {SketchText} from './SketchText';
 
 interface SketchHeroCounterProps {
   readonly eyebrow: string;
@@ -39,6 +40,9 @@ export const SketchHeroCounter: React.FC<SketchHeroCounterProps> = ({
   heroCircleProgress,
 }) => {
   const {width, height, heroBox} = SKETCH_THEME.layout;
+  const headerGlideY = headlineOpacity < 0.999 ? 0 : headlineTranslateY;
+  const counterWriteP = heroCounterY === 0 ? heroCounterOpacity : 1;
+  const counterSlideFade = heroCounterY < 0 ? heroCounterOpacity : 1;
 
   return (
     <section
@@ -59,7 +63,7 @@ export const SketchHeroCounter: React.FC<SketchHeroCounterProps> = ({
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          transform: `translateY(${headlineTranslateY}px) scale(${headlineScale})`,
+          transform: `translateY(${headerGlideY}px) scale(${headlineScale})`,
           transformOrigin: 'center top',
         }}
       >
@@ -69,7 +73,6 @@ export const SketchHeroCounter: React.FC<SketchHeroCounterProps> = ({
             display: 'inline-flex',
             flexDirection: 'column',
             alignItems: 'center',
-            opacity: eyebrowOpacity,
             padding: '0 24px 8px 24px',
           }}
         >
@@ -100,7 +103,9 @@ export const SketchHeroCounter: React.FC<SketchHeroCounterProps> = ({
               strokeWidth={16}
             />
           </svg>
-          <p
+          <SketchText
+            as="p"
+            progress={eyebrowOpacity}
             style={{
               position: 'relative',
               margin: 0,
@@ -112,13 +117,14 @@ export const SketchHeroCounter: React.FC<SketchHeroCounterProps> = ({
             }}
           >
             {eyebrow}
-          </p>
+          </SketchText>
         </div>
 
-        <h1
+        <SketchText
+          as="h1"
+          progress={headlineOpacity}
           style={{
             margin: '16px 0 0 0',
-            opacity: headlineOpacity,
             fontFamily: SKETCH_FONTS.headline,
             fontSize: 94,
             fontWeight: 700,
@@ -129,16 +135,16 @@ export const SketchHeroCounter: React.FC<SketchHeroCounterProps> = ({
           }}
         >
           {title}
-        </h1>
+        </SketchText>
       </header>
 
       {/* Hero counter stage: rough box + amber highlight + rough ink circle + dark tabular counter */}
-      {heroCounterOpacity > 0.001 ? (
+      {counterSlideFade > 0.001 && (heroBoxProgress > 0.001 || counterWriteP > 0.001) ? (
         <div
           style={{
             position: 'absolute',
             inset: 0,
-            opacity: heroCounterOpacity,
+            opacity: counterSlideFade,
             transform: `translateY(${heroCounterY}px)`,
           }}
         >
@@ -195,8 +201,8 @@ export const SketchHeroCounter: React.FC<SketchHeroCounterProps> = ({
           </svg>
 
           {/* 4. Crisp dark-ink counter strictly on top of highlight */}
-          <div
-            aria-live="off"
+          <SketchText
+            progress={counterWriteP}
             style={{
               position: 'absolute',
               left: heroBox.x,
@@ -216,7 +222,7 @@ export const SketchHeroCounter: React.FC<SketchHeroCounterProps> = ({
             }}
           >
             {formatUsdFromCents(currentCents)}
-          </div>
+          </SketchText>
         </div>
       ) : null}
     </section>
